@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 let
   inherit (lib) mkOption types;
   str = types.singleLineStr;
@@ -9,13 +9,13 @@ in
     dirs = lib.genAttrs [
       "flake"
       "sync"
-      "music"
       "wallpapers"
       "ludusavi"
       "games"
     ] (_: mkOption { type = str; });
     gitName = mkOption { type = str; };
     gitEmail = mkOption { type = str; };
+    musicDirs = mkOption { type = types.attrsOf str; }; # relative to home
     sshKeys = mkOption { type = types.listOf str; };
     stateVersion = mkOption { type = str; };
     timeZone = mkOption { type = str; };
@@ -31,7 +31,6 @@ in
     dirs = rec {
       flake = "Projects/dotfiles";
       sync = "Sync"; # must contain Syncthing's folders
-      music = "${sync}/a/music";
       wallpapers = "${sync}/a/images/wallpapers/desktop";
       ludusavi = "${sync}/ludusavi";
       games = "${sync}/games";
@@ -39,6 +38,11 @@ in
 
     gitName = "Ray";
     gitEmail = "30580339+uigleki@users.noreply.github.com";
+
+    musicDirs = {
+      a = "${config.user.dirs.sync}/a/music";
+      aa = "${config.user.dirs.sync}/aa/music";
+    };
 
     sshKeys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMTmqHPV6+E/bpC3LuQ/lA6sWB9KuCQ+IQDkj6R8f7rU u@akira"

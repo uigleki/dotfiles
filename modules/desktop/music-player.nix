@@ -10,18 +10,30 @@ in
       pkgs,
       ...
     }:
+    let
+      music = config.xdg.userDirs.music;
+    in
     {
       dconf.settings."com/github/neithern/g4music" = {
-        music-dir = "file://${config.home.homeDirectory}/${user.dirs.music}";
+        music-dir = "file://${music}";
         # track, not album: folders mix songs from different releases
         replay-gain = lib.hm.gvariant.mkUint32 1;
         rotate-cover = false;
       };
 
-      home.packages = with pkgs; [
-        gapless
-        rsgain
-      ];
+      home = {
+        file = lib.mapAttrs' (
+          name: dir:
+          lib.nameValuePair "${music}/${name}" {
+            source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${dir}";
+          }
+        ) user.musicDirs;
+
+        packages = with pkgs; [
+          gapless
+          rsgain
+        ];
+      };
 
       xdg = {
         configFile."rsgain/presets/streaming.ini".text = lib.generators.toINI { } {
