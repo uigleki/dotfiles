@@ -15,6 +15,7 @@ in
         music-dir = "file://${config.home.homeDirectory}/${user.dirs.music}";
         # track, not album: folders mix songs from different releases
         replay-gain = lib.hm.gvariant.mkUint32 1;
+        rotate-cover = false;
       };
 
       home.packages = with pkgs; [
