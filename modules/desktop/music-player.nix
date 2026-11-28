@@ -23,6 +23,21 @@ in
         rsgain
       ];
 
-      xdg.mimeApps.defaultApplicationPackages = [ pkgs.gapless ];
+      xdg = {
+        configFile."rsgain/presets/streaming.ini".text = lib.generators.toINI { } {
+          Global = {
+            Album = false;
+            ClipMode = "a";
+            DualMono = true;
+            ID3v2Version = 4;
+            MaxPeakLevel = -1;
+            # as loud as YouTube and Spotify, which the music alternates with
+            TargetLoudness = -14;
+            TruePeak = true;
+          };
+        };
+
+        mimeApps.defaultApplicationPackages = [ pkgs.gapless ];
+      };
     };
 }
