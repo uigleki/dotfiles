@@ -29,10 +29,8 @@ in
       home = {
         packages = [ pkgs.nautilus ];
 
-        persistence."/persist".directories = [
-          ".local/share/gvfs-metadata" # per-file metadata, e.g. custom icons
-          ".local/share/nautilus" # starred files and scripts
-        ];
+        # per-file metadata, e.g. custom icons
+        persistence."/persist".directories = [ ".local/share/gvfs-metadata" ];
       };
 
       xdg.mimeApps.defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
