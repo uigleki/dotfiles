@@ -22,5 +22,7 @@ in
         gapless
         rsgain
       ];
+
+      xdg.mimeApps.defaultApplicationPackages = [ pkgs.gapless ];
     };
 }
