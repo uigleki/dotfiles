@@ -15,7 +15,9 @@ in
     in
     {
       dconf.settings."com/github/neithern/g4music" = {
+        monitor-changes = true;
         music-dir = "file://${music}";
+        play-background = true;
         # track, not album: folders mix songs from different releases
         replay-gain = lib.hm.gvariant.mkUint32 1;
         rotate-cover = false;
