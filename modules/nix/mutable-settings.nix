@@ -30,10 +30,10 @@
             toml = deepMerge "${lib.getExe' pkgs.yq "tomlq"} -t";
           };
 
-      cfg = config.home.mutableSettings;
+      cfg = config.mutableSettings;
     in
     {
-      options.home.mutableSettings = lib.mkOption {
+      options.mutableSettings = lib.mkOption {
         default = { };
         description = ''
           Settings merged into files the application also writes, keyed by absolute path.

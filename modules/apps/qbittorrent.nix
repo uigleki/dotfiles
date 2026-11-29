@@ -24,18 +24,18 @@ in
     in
     {
       home = {
-        # the same file holds column layouts and transfer stats, so only the declared keys are enforced on it
-        mutableSettings."${config.xdg.configHome}/qBittorrent/qBittorrent.conf" = {
-          format = "ini";
-          inherit settings;
-        };
-
         packages = [ pkgs.qbittorrent-enhanced ];
 
         persistence."/persist".directories = [
           ".config/qBittorrent"
           ".local/share/qBittorrent" # torrents and their resume data
         ];
+      };
+
+      # the same file holds column layouts and transfer stats, so only the declared keys are enforced on it
+      mutableSettings."${config.xdg.configHome}/qBittorrent/qBittorrent.conf" = {
+        format = "ini";
+        inherit settings;
       };
 
       xdg.mimeApps.defaultApplicationPackages = [ pkgs.qbittorrent-enhanced ];

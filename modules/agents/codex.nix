@@ -46,18 +46,18 @@
     in
     {
       home = {
-        # the same file holds project trust, so only the declared keys are enforced on it
-        mutableSettings."${homeDirectory}/.codex/config.toml" = {
-          format = "toml";
-          inherit settings;
-        };
-
         packages = [ pkgs.bubblewrap ];
 
         persistence = {
           "/cache".directories = [ ".codex/packages" ];
           "/persist".directories = [ ".codex" ];
         };
+      };
+
+      # the same file holds project trust, so only the declared keys are enforced on it
+      mutableSettings."${homeDirectory}/.codex/config.toml" = {
+        format = "toml";
+        inherit settings;
       };
     };
 }

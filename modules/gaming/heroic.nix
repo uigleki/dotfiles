@@ -15,8 +15,19 @@ in
       dir = "${config.home.homeDirectory}/.var/app/${heroic}/config/heroic";
     in
     {
+      home.persistence = {
+        "/cache".directories = [
+          ".local/share/umu" # the Steam Runtime that Heroic runs Proton in
+          ".var/app/${heroic}/cache"
+          ".var/app/${heroic}/config/heroic/tools" # Wine, Proton and DXVK builds
+          "Games" # Heroic's install directory
+        ];
+
+        "/persist".directories = [ ".var/app/${heroic}" ]; # store logins and game settings
+      };
+
       # both files also hold store logins, the library and window geometry, so only the declared keys are enforced on them
-      home.mutableSettings = {
+      mutableSettings = {
         "${dir}/config.json" = {
           format = "json";
           settings.defaultSettings = {
@@ -35,17 +46,6 @@ in
             theme = "nord-light";
           };
         };
-      };
-
-      home.persistence = {
-        "/cache".directories = [
-          ".local/share/umu" # the Steam Runtime that Heroic runs Proton in
-          ".var/app/${heroic}/cache"
-          ".var/app/${heroic}/config/heroic/tools" # Wine, Proton and DXVK builds
-          "Games" # Heroic's install directory
-        ];
-
-        "/persist".directories = [ ".var/app/${heroic}" ]; # store logins and game settings
       };
 
       services.ludusavi.settings.roots = [
