@@ -1,12 +1,11 @@
 let
-  bufferSize = 16 * 1024 * 1024; # 16 MiB in bytes
+  bufferSize = 16 * 1024 * 1024; # bytes
 in
 {
   nixos.modules.network =
     { config, ... }:
     {
       boot.kernel.sysctl = {
-        # high-throughput, low-latency networking
         "net.core.default_qdisc" = "cake";
         "net.core.rmem_max" = bufferSize;
         "net.core.wmem_max" = bufferSize;

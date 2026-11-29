@@ -1,6 +1,6 @@
 [default]
 locale = "en-us"
 extend-ignore-re = [
-  # Nix's own spelling of the option.
+  # Nix's own spelling of the option
   "\\bauto-optimise-store\\b",
 ]

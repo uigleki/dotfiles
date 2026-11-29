@@ -7,7 +7,7 @@
       editor = {
         auto-save.after-delay = {
           enable = true;
-          timeout = 1000; # 1 second in ms
+          timeout = 1000; # ms
         };
 
         bufferline = "multiple";

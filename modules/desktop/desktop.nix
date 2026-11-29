@@ -59,7 +59,7 @@ in
     };
 
     xdg = {
-      # each app's file names the types it opens
+      # defaults are declared in each app's module
       mimeApps.enable = true;
       # keeps the default English names under any login locale
       userDirs.enable = true;

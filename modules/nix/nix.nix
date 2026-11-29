@@ -18,7 +18,7 @@ in
     };
 
     nixpkgs.overlays = [
-      # expose unstable packages as pkgs.unstable.*, sharing the unfree allowlist
+      # inheriting config shares the unfree allowlist with unstable
       (final: _: {
         unstable = import inputs.nixpkgs-unstable {
           inherit (final) config;

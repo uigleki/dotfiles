@@ -19,7 +19,7 @@ in
       disko.devices.disk.main.device = "/dev/nvme0n1";
 
       hardware.nvidia = {
-        open = true; # only set to false if older than RTX 20 series
+        open = true;
 
         powerManagement = {
           enable = true;
@@ -31,7 +31,7 @@ in
           nvidiaBusId = "PCI:1:0:0";
 
           offload = {
-            enable = true; # most games auto-use dGPU
+            enable = true; # Proton games pick the dGPU through DXVK and VKD3D without nvidia-offload
             enableOffloadCmd = true;
           };
         };

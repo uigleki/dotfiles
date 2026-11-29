@@ -42,8 +42,8 @@
 
         defaultProfiles = [ "high-quality" ];
 
-        # Written by hand, as `bindings` sorts keys and would scramble the order of
-        # the uosc menu, which is built from the `#!` comments below.
+        # written by hand, as `bindings` sorts keys and would scramble the order of
+        # the uosc menu, which is built from the `#!` comments below
         extraInput = ''
           mbtn_right  script-binding uosc/menu
           menu        script-binding uosc/menu

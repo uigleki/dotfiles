@@ -19,7 +19,7 @@
         ];
 
         shellHook = ''
-          # git-hooks.nix sets core.hooksPath to .git/hooks, so linked worktrees skip every hook.
+          # git-hooks.nix sets core.hooksPath to .git/hooks, so linked worktrees skip every hook
           git config --local --unset-all core.hooksPath || true
         '';
       };
@@ -31,7 +31,7 @@
           betterleaks = {
             enable = true;
             package = pkgs.betterleaks;
-            # Scans the files it is given; the official `git --staged` would ignore them.
+            # scans the files it is given; the official `git --staged` would ignore them
             entry = "${lib.getExe pkgs.betterleaks} dir --redact --no-banner --verbose";
             types = [ "text" ];
           };
@@ -52,7 +52,7 @@
             enable = true;
             package = pkgs.tombi;
             entry = "${lib.getExe pkgs.tombi} format --offline";
-            # Not `types = [ "toml" ]`: some lock files are tagged toml too.
+            # not `types = [ "toml" ]`: some lock files are tagged toml too
             files = "\\.toml$";
           };
           typos.enable = true;

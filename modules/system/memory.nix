@@ -31,7 +31,7 @@
 
       zramSwap = {
         enable = true;
-        memoryMax = 8 * 1024 * 1024 * 1024; # 8 GiB in bytes
+        memoryMax = 8 * 1024 * 1024 * 1024; # bytes
         memoryPercent = 100;
       };
     };

@@ -1,4 +1,4 @@
-# curl -fsSL https://claude.ai/install.sh | bash
+# installed outside Nix (package = null): curl -fsSL https://claude.ai/install.sh | bash
 {
   homeManager.modules.base =
     {

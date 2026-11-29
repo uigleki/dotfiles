@@ -1,5 +1,5 @@
-# Hardening options based on kernel-hardening-checker recommendations.
-# Excludes settings that impact normal usage or performance.
+# hardening options based on kernel-hardening-checker recommendations
+# excludes settings that impact normal usage or performance
 {
   nixos.modules.hardening = {
     boot = {

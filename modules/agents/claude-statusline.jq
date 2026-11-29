@@ -1,5 +1,5 @@
-# Codex status_line_style.rs: Catppuccin Latte scope colors, softened to 85% saturation.
-# Matches this repository's light terminal theme; no runtime theme detection.
+# Codex status_line_style.rs: Catppuccin Latte scope colors, softened to 85% saturation;
+# matches this repository's light terminal theme; no runtime theme detection
 def color($kind):
   {model: "213;144;48", mode: "131;64;218", usage: "236;105;30",
    limit: "190;24;60", path: "72;154;54"}[$kind] as $rgb
