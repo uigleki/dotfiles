@@ -10,46 +10,32 @@ in
   };
 
   homeManager.modules.desktop =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, ... }:
     let
       dir = "${config.home.homeDirectory}/.var/app/${heroic}/config/heroic";
-
-      merge =
-        file: settings:
-        let
-          json = pkgs.writeText "heroic-settings.json" (builtins.toJSON settings);
-        in
-        ''
-          if [ -e ${lib.escapeShellArg file} ]; then
-            run ${pkgs.runtimeShell} -c '${lib.getExe pkgs.jq} -s ".[0] * .[1]" "$1" "$2" > "$1.tmp" && mv "$1.tmp" "$1"' \
-              _ ${lib.escapeShellArg file} ${json}
-          else
-            run install -D -m 644 ${json} ${lib.escapeShellArg file}
-          fi
-        '';
     in
     {
       # both files also hold store logins, the library and window geometry, so only the declared keys are enforced on them
-      home.activation.heroicSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] (
-        merge "${dir}/config.json" {
-          defaultSettings = {
+      home.mutableSettings = {
+        "${dir}/config.json" = {
+          format = "json";
+          settings.defaultSettings = {
             addStartMenuShortcuts = true;
             autoUpdateGames = true;
             exitToTray = true;
             language = "zh_Hans";
           };
-        }
+        };
+
         # the frontend and Epic's --language read the language from here, not from config.json
-        + merge "${dir}/store/config.json" {
-          language = "zh_Hans";
-          theme = "nord-light";
-        }
-      );
+        "${dir}/store/config.json" = {
+          format = "json";
+          settings = {
+            language = "zh_Hans";
+            theme = "nord-light";
+          };
+        };
+      };
 
       home.persistence = {
         "/cache".directories = [

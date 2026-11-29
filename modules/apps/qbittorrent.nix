@@ -8,14 +8,8 @@ in
   };
 
   homeManager.modules.desktop =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, pkgs, ... }:
     let
-      dir = "${config.xdg.configHome}/qBittorrent";
       settings = {
         BitTorrent = {
           "Session\\AddExtensionToIncompleteFiles" = true;
@@ -31,12 +25,10 @@ in
     {
       home = {
         # the same file holds column layouts and transfer stats, so only the declared keys are enforced on it
-        activation.qbittorrentSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          run mkdir -p ${lib.escapeShellArg dir}
-          run ${lib.getExe pkgs.crudini} --ini-options=nospace --merge \
-            ${lib.escapeShellArg "${dir}/qBittorrent.conf"} \
-            < ${pkgs.writeText "qbittorrent-settings.ini" (lib.generators.toINI { } settings)}
-        '';
+        mutableSettings."${config.xdg.configHome}/qBittorrent/qBittorrent.conf" = {
+          format = "ini";
+          inherit settings;
+        };
 
         packages = [ pkgs.qbittorrent-enhanced ];
 

@@ -1,12 +1,7 @@
 # installed outside Nix: curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 {
   homeManager.modules.base =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, pkgs, ... }:
     let
       inherit (config.home) homeDirectory;
 
@@ -48,24 +43,14 @@
 
         web_search = "live";
       };
-
-      declaredSettings = (pkgs.formats.toml { }).generate "codex-settings.toml" settings;
     in
     {
       home = {
-        # Nix settings win; undeclared state such as project trust remains writable,
-        # so a key removed from `settings` stays in config.toml until deleted by hand
-        activation.codexSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-          run ${pkgs.writeShellScript "merge-codex-settings" ''
-            set -eu
-            umask 077
-            mkdir -p ${lib.escapeShellArg "${homeDirectory}/.codex"}
-            target=${lib.escapeShellArg "${homeDirectory}/.codex/config.toml"}
-            touch "$target"
-            merged=$(${lib.getExe' pkgs.yq "tomlq"} -t -s '.[0] * .[1]' "$target" ${declaredSettings})
-            printf '%s\n' "$merged" > "$target"
-          ''}
-        '';
+        # the same file holds project trust, so only the declared keys are enforced on it
+        mutableSettings."${homeDirectory}/.codex/config.toml" = {
+          format = "toml";
+          inherit settings;
+        };
 
         packages = [ pkgs.bubblewrap ];
 
