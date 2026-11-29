@@ -1,8 +1,35 @@
 {
   homeManager.modules.desktop =
-    { pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      dir = "${config.xdg.configHome}/qBittorrent";
+      settings = {
+        BitTorrent = {
+          "Session\\AddExtensionToIncompleteFiles" = true;
+          "Session\\AddTrackersFromURLEnabled" = true;
+          "Session\\AdditionalTrackersURL" = "https://ngosang.github.io/trackerslist/trackers_best.txt";
+          "Session\\AutoBanBTPlayerPeer" = true;
+          "Session\\AutoBanUnknownPeer" = true;
+          "Session\\Port" = 26980;
+        };
+        LegalNotice.Accepted = true;
+      };
+    in
     {
       home = {
+        # the same file holds column layouts and transfer stats, so only the declared keys are enforced on it
+        activation.qbittorrentSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          run mkdir -p ${lib.escapeShellArg dir}
+          run ${lib.getExe pkgs.crudini} --ini-options=nospace --merge \
+            ${lib.escapeShellArg "${dir}/qBittorrent.conf"} \
+            < ${pkgs.writeText "qbittorrent-settings.ini" (lib.generators.toINI { } settings)}
+        '';
+
         packages = [ pkgs.qbittorrent-enhanced ];
 
         persistence."/persist".directories = [
