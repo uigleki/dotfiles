@@ -1,4 +1,12 @@
+let
+  port = 26980;
+in
 {
+  nixos.modules.desktop.networking.firewall = {
+    allowedTCPPorts = [ port ];
+    allowedUDPPorts = [ port ];
+  };
+
   homeManager.modules.desktop =
     {
       config,
@@ -15,7 +23,7 @@
           "Session\\AdditionalTrackersURL" = "https://ngosang.github.io/trackerslist/trackers_best.txt";
           "Session\\AutoBanBTPlayerPeer" = true;
           "Session\\AutoBanUnknownPeer" = true;
-          "Session\\Port" = 26980;
+          "Session\\Port" = port;
         };
         LegalNotice.Accepted = true;
       };
