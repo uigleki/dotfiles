@@ -3,16 +3,8 @@
     { pkgs, ... }:
     {
       home = {
-        packages = with pkgs; [
-          cryptomator
-          freefilesync
-        ];
-
-        persistence."/persist".directories = [
-          ".config/Cryptomator"
-          ".config/FreeFileSync"
-          ".local/share/Cryptomator"
-        ];
+        packages = [ pkgs.freefilesync ];
+        persistence."/persist".directories = [ ".config/FreeFileSync" ];
       };
     };
 }
