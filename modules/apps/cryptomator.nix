@@ -11,7 +11,7 @@
         ];
       };
 
-      # the same file holds the vault list and window geometry, so only the declared keys are enforced on it
+      # the same file holds the vault list and window geometry
       mutableSettings."${config.xdg.configHome}/Cryptomator/settings.json" = {
         format = "json";
         settings = {

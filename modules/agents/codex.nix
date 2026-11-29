@@ -54,7 +54,7 @@
         };
       };
 
-      # the same file holds project trust, so only the declared keys are enforced on it
+      # the same file holds project trust
       mutableSettings."${homeDirectory}/.codex/config.toml" = {
         format = "toml";
         mode = "0600";

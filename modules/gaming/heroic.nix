@@ -13,6 +13,7 @@ in
     { config, ... }:
     let
       dir = "${config.home.homeDirectory}/.var/app/${heroic}/config/heroic";
+      language = "zh_Hans";
     in
     {
       home.persistence = {
@@ -26,15 +27,15 @@ in
         "/persist".directories = [ ".var/app/${heroic}" ]; # store logins and game settings
       };
 
-      # both files also hold store logins, the library and window geometry, so only the declared keys are enforced on them
+      # both files also hold store logins, the library and window geometry
       mutableSettings = {
         "${dir}/config.json" = {
           format = "json";
           settings.defaultSettings = {
+            inherit language;
             addStartMenuShortcuts = true;
             autoUpdateGames = true;
             exitToTray = true;
-            language = "zh_Hans";
           };
         };
 
@@ -42,7 +43,7 @@ in
         "${dir}/store/config.json" = {
           format = "json";
           settings = {
-            language = "zh_Hans";
+            inherit language;
             theme = "nord-light";
           };
         };

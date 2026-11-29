@@ -32,7 +32,7 @@ in
         ];
       };
 
-      # the same file holds column layouts and transfer stats, so only the declared keys are enforced on it
+      # the same file holds column layouts and transfer stats
       mutableSettings."${config.xdg.configHome}/qBittorrent/qBittorrent.conf" = {
         format = "ini";
         inherit settings;
