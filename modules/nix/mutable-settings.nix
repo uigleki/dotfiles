@@ -12,22 +12,23 @@
         printf '%s\n' "$merged" > "$1"
       '';
 
-      mergers = {
-        ini = ''${lib.getExe pkgs.crudini} --ini-options=nospace --merge "$1" < "$2"'';
-        json = deepMerge (lib.getExe pkgs.jq);
-        toml = deepMerge "${lib.getExe' pkgs.yq "tomlq"} -t";
-      };
-
-      mergeScript = lib.mapAttrs (
-        format: merge:
-        pkgs.writeShellScript "merge-${format}-settings" ''
-          set -eu
-          umask 077
-          mkdir -p "$(dirname "$1")"
-          touch "$1"
-          ${merge}
-        ''
-      ) mergers;
+      formats =
+        lib.mapAttrs
+          (name: merge: {
+            format = pkgs.formats.${name} { };
+            script = pkgs.writeShellScript "merge-${name}-settings" ''
+              set -eu
+              umask 077
+              mkdir -p "''${1%/*}"
+              touch "$1"
+              ${merge}
+            '';
+          })
+          {
+            ini = ''${lib.getExe pkgs.crudini} --ini-options=nospace --merge "$1" < "$2"'';
+            json = deepMerge (lib.getExe pkgs.jq);
+            toml = deepMerge "${lib.getExe' pkgs.yq "tomlq"} -t";
+          };
 
       cfg = config.home.mutableSettings;
     in
@@ -40,12 +41,15 @@
           stays in the file until deleted by hand.
         '';
         type = lib.types.attrsOf (
-          lib.types.submodule {
-            options = {
-              format = lib.mkOption { type = lib.types.enum (lib.attrNames mergers); };
-              settings = lib.mkOption { inherit (pkgs.formats.json { }) type; };
-            };
-          }
+          lib.types.submodule (
+            { config, ... }:
+            {
+              options = {
+                format = lib.mkOption { type = lib.types.enum (lib.attrNames formats); };
+                settings = lib.mkOption { inherit (formats.${config.format}.format) type; };
+              };
+            }
+          )
         );
       };
 
@@ -55,9 +59,10 @@
             lib.mapAttrsToList (
               path:
               { format, settings }:
-              "run ${mergeScript.${format}} ${lib.escapeShellArg path} ${
-                (pkgs.formats.${format} { }).generate (baseNameOf path) settings
-              }"
+              let
+                f = formats.${format};
+              in
+              "run ${f.script} ${lib.escapeShellArg path} ${f.format.generate (baseNameOf path) settings}"
             ) cfg
           )
         )
