@@ -18,7 +18,11 @@ in
   homeManager.modules.desktop =
     { config, pkgs, ... }:
     {
-      dconf.settings."org/gnome/nautilus/preferences".default-folder-viewer = "list-view";
+      dconf.settings = {
+        "org/gnome/nautilus/preferences".default-folder-viewer = "list-view";
+        # GTK4 and Nautilus already sort folders first; GTK3's dialog is the odd one out
+        "org/gtk/settings/file-chooser".sort-directories-first = true;
+      };
 
       gtk.gtk3.bookmarks = map (dir: "file://${dir}") [
         config.xdg.userDirs.download
