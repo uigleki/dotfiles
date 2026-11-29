@@ -18,7 +18,6 @@
             format = pkgs.formats.${name} { };
             script = pkgs.writeShellScript "merge-${name}-settings" ''
               set -eu
-              umask 077
               mkdir -p "''${1%/*}"
               touch "$1"
               ${merge}
@@ -46,6 +45,12 @@
             {
               options = {
                 format = lib.mkOption { type = lib.types.enum (lib.attrNames formats); };
+                mode = lib.mkOption {
+                  type = lib.types.nullOr lib.types.str;
+                  default = null;
+                  example = "0600";
+                  description = "Permissions set on the file on every activation; null leaves them to the application.";
+                };
                 settings = lib.mkOption { inherit (formats.${config.format}.format) type; };
               };
             }
@@ -58,11 +63,16 @@
           lib.concatLines (
             lib.mapAttrsToList (
               path:
-              { format, settings }:
+              {
+                format,
+                mode,
+                settings,
+              }:
               let
                 f = formats.${format};
               in
               "run ${f.script} ${lib.escapeShellArg path} ${f.format.generate (baseNameOf path) settings}"
+              + lib.optionalString (mode != null) "\nrun chmod ${mode} ${lib.escapeShellArg path}"
             ) cfg
           )
         )
