@@ -3,6 +3,8 @@ let
   inherit (config) user;
 in
 {
+  nixos.modules.base.programs.git.enable = true;
+
   homeManager.modules = {
     base = {
       home.persistence."/persist".directories = [ ".local/state/lazygit" ]; # recent repos, popups already seen

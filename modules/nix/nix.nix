@@ -1,4 +1,7 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
+let
+  inherit (config) user;
+in
 {
   nixos.modules.base = {
     nix = {
@@ -24,6 +27,8 @@
       })
     ];
 
+    programs.nix-ld.enable = true;
+    system.stateVersion = user.stateVersion;
     systemd.tmpfiles.settings.remove-channels."/nix/var/nix/profiles/per-user/root/channels*".R = { };
   };
 

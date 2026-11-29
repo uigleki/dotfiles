@@ -4,7 +4,7 @@ let
 in
 {
   nixos.modules.desktop =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       imports = with nixos; [
         base
@@ -16,6 +16,18 @@ in
         libnotify
         wl-clipboard
       ];
+
+      programs.appimage = {
+        enable = true;
+        binfmt = true;
+      };
+
+      # niri's module runs gnome-keyring; with this, passwd re-keys the login keyring too
+      security.pam.services.passwd = {
+        enableGnomeKeyring = true;
+        # upstream makes unix "sufficient", which ends the stack before gnome_keyring runs
+        rules.password.unix.control = lib.mkForce "required";
+      };
     };
 
   homeManager.modules.desktop = {
@@ -34,6 +46,10 @@ in
         ".config/dconf" # settings of GTK apps
         "Desktop"
         "Documents"
+        {
+          directory = ".local/share/keyrings";
+          mode = "0700";
+        }
         "Music"
         "Pictures"
         "Public"

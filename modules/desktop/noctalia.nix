@@ -3,19 +3,6 @@ let
   inherit (config) user;
 in
 {
-  nixos.modules.desktop = {
-    environment.persistence = {
-      "/cache".directories = [ "/var/lib/upower" ]; # battery history, rewritten whole on every save
-      "/persist".directories = [ "/var/lib/power-profiles-daemon" ];
-    };
-
-    # the battery and power profile widgets read these
-    services = {
-      power-profiles-daemon.enable = true;
-      upower.enable = true;
-    };
-  };
-
   homeManager.modules.desktop =
     {
       config,

@@ -1,0 +1,52 @@
+{
+  homeManager.modules.desktop =
+    { config, ... }:
+    {
+      home.persistence."/cache".directories = [ ".config/mozilla" ]; # account sync restores it; snapshots would only keep churn
+
+      programs.firefox = {
+        enable = true;
+
+        policies = {
+          DisableTelemetry = true;
+
+          FirefoxHome = {
+            SponsoredStories = false;
+            SponsoredTopSites = false;
+          };
+
+          FirefoxSuggest = {
+            ImproveSuggest = false;
+            SponsoredSuggestions = false;
+          };
+
+          UserMessaging = {
+            ExtensionRecommendations = false;
+            FeatureRecommendations = false;
+            MoreFromMozilla = false;
+            SkipOnboarding = true;
+          };
+        };
+
+        profiles.default = {
+          search = {
+            default = "ddg";
+            force = true;
+          };
+
+          settings = {
+            "browser.ctrlTab.sortByRecentlyUsed" = true;
+            "browser.startup.page" = 3;
+            "browser.translations.automaticallyPopup" = false;
+            "devtools.cache.disabled" = true;
+            "devtools.toolbox.host" = "right";
+            "font.size.monospace.x-western" = 16;
+            "intl.accept_languages" = "zh-cn,zh-tw,zh,en-us,en";
+            "media.eme.enabled" = true;
+          };
+        };
+      };
+
+      xdg.mimeApps.defaultApplicationPackages = [ config.programs.firefox.finalPackage ];
+    };
+}

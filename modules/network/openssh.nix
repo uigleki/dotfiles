@@ -1,17 +1,7 @@
-{ config, ... }:
-let
-  nixos = config.nixos.modules;
-in
 {
   nixos.modules.server =
     { config, lib, ... }:
     {
-      imports = with nixos; [
-        base
-        hardening
-        network
-      ];
-
       # a new host key breaks known_hosts on every client and deploy
       environment.persistence."/persist".files = lib.concatMap (key: [
         key.path
