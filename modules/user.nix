@@ -24,9 +24,9 @@ in
   };
 
   config.user = {
-    # retuned often: bumped with the release inputs in flake.nix,
-    # as no host runs services whose data depends on it
-    stateVersion = "26.05";
+    # retuned often: bumped by hand after the release inputs in flake.nix, once the defaults it gates change nothing here;
+    # no host runs services whose data depends on it
+    stateVersion = "26.11";
 
     dirs = rec {
       flake = "Projects/dotfiles";
