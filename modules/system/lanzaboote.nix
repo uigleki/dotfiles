@@ -26,6 +26,7 @@ in
           };
 
           autoGenerateKeys.enable = true;
+          bootCounting.initialTries = config.boot.loader.systemd-boot.bootCounting.tries;
           pkiBundle = "/var/lib/sbctl";
         };
 

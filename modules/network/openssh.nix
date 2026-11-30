@@ -8,6 +8,12 @@
         "${key.path}.pub"
       ]) config.services.openssh.hostKeys;
 
+      # a generation that boots without sshd locks us out, so boot counting falls back from it
+      systemd.services.sshd = {
+        before = [ "boot-complete.target" ];
+        requiredBy = [ "boot-complete.target" ];
+      };
+
       # pin defaults that would lock us out of the VPS if they flipped
       services.openssh = {
         enable = true;

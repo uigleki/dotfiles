@@ -33,6 +33,7 @@ in
 
       systemd-boot = {
         enable = true;
+        bootCounting.enable = true;
         configurationLimit = 5; # prevent boot partition running out of space
       };
     };
