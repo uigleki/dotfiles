@@ -5,6 +5,7 @@ in
 {
   nixos.modules.base = {
     nix = {
+      buildLogRetention = "30d";
       channel.enable = false;
 
       settings = {
