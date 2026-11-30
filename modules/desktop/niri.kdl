@@ -28,8 +28,6 @@ overview {
     backdrop-color "#000000"
 }
 
-spawn-at-startup "noctalia"
-
 hotkey-overlay {
     skip-at-startup
 }
