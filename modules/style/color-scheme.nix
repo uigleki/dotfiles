@@ -14,7 +14,7 @@
       programs = {
         bat.config.theme = theme; # bat --list-themes
         bottom.settings = lib.importTOML "${inputs.catppuccin-bottom}/themes/latte.toml";
-        delta.options.syntax-theme = theme; # same as bat
+        delta.options.syntax-theme = theme;
         # every catppuccin theme bundled with fish uses Latte for light mode
         fish.interactiveShellInit = "fish_config theme choose catppuccin-mocha --color-theme=light";
 
@@ -61,17 +61,17 @@
             "catppuccin-icons"
           ];
 
-          userSettings = {
-            icon_theme = {
-              light = theme;
-              dark = "Catppuccin Macchiato";
+          userSettings =
+            let
+              zedTheme = {
+                light = theme;
+                dark = "Catppuccin Macchiato";
+              };
+            in
+            {
+              icon_theme = zedTheme;
+              theme = zedTheme;
             };
-
-            theme = {
-              light = theme;
-              dark = "Catppuccin Macchiato";
-            };
-          };
         };
       };
 

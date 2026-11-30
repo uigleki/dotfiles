@@ -1,3 +1,6 @@
+let
+  urlFile = "/persist/etc/healthcheck-url";
+in
 {
   nixos.modules.server =
     { pkgs, ... }:
@@ -7,12 +10,12 @@
           description = "Report failed units and low disk space to Healthchecks";
           after = [ "network-online.target" ];
           wants = [ "network-online.target" ];
-          unitConfig.ConditionPathExists = "/persist/etc/healthcheck-url";
+          unitConfig.ConditionPathExists = urlFile;
           path = [ pkgs.curl ];
 
           serviceConfig = {
             DynamicUser = true;
-            LoadCredential = "url:/persist/etc/healthcheck-url";
+            LoadCredential = "url:${urlFile}";
             Type = "oneshot";
           };
 

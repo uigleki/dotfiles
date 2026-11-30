@@ -2,20 +2,22 @@
   homeManager.modules.desktop =
     { lib, pkgs, ... }:
     let
+      shaders = lib.concatMapStringsSep ":" (name: "~~/shaders/${name}.glsl");
+
       # Anime4K Mode A (Fast), as in the upstream template
-      anime = lib.concatStringsSep ":" [
-        "~~/shaders/Anime4K_Clamp_Highlights.glsl"
-        "~~/shaders/Anime4K_Restore_CNN_M.glsl" # denoise & restore
-        "~~/shaders/Anime4K_Upscale_CNN_x2_M.glsl"
-        "~~/shaders/Anime4K_AutoDownscalePre_x2.glsl" # fit to screen after the 1st upscale
-        "~~/shaders/Anime4K_AutoDownscalePre_x4.glsl" # fit so the 2nd upscale matches screen
-        "~~/shaders/Anime4K_Upscale_CNN_x2_S.glsl" # 2nd upscale, low-res sources only
+      anime = shaders [
+        "Anime4K_Clamp_Highlights"
+        "Anime4K_Restore_CNN_M" # denoise & restore
+        "Anime4K_Upscale_CNN_x2_M"
+        "Anime4K_AutoDownscalePre_x2" # fit to screen after the 1st upscale
+        "Anime4K_AutoDownscalePre_x4" # fit so the 2nd upscale matches screen
+        "Anime4K_Upscale_CNN_x2_S" # 2nd upscale, low-res sources only
       ];
 
-      film = lib.concatStringsSep ":" [
-        "~~/shaders/FSRCNNX_x2_8-0-4-1.glsl"
-        "~~/shaders/KrigBilateral.glsl"
-        "~~/shaders/SSimDownscaler.glsl"
+      film = shaders [
+        "FSRCNNX_x2_8-0-4-1"
+        "KrigBilateral"
+        "SSimDownscaler"
       ];
     in
     {
