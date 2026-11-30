@@ -38,7 +38,14 @@ in
 
         dnscrypt-proxy = {
           enable = true;
-          settings.require_dnssec = true;
+          settings = {
+            require_dnssec = true;
+            # the lowest-latency pick may egress far away, sending CDNs to distant nodes
+            server_names = [
+              "cloudflare"
+              "quad9-doh-ip4-port443-nofilter-ecs-pri"
+            ];
+          };
         };
       };
     };
