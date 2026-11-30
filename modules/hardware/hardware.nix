@@ -16,8 +16,6 @@
 
     services = {
       fwupd.enable = true;
-      # the graphical-desktop module enables PipeWire itself
-      pipewire.jack.enable = true;
       power-profiles-daemon.enable = true;
       upower.enable = true;
     };

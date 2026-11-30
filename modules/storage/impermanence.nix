@@ -110,13 +110,7 @@ in
             ]
             ++ lib.optional config.networking.dhcpcd.enable "/var/lib/dhcpcd"; # DUID, or each boot is a new DHCP client
 
-            files = [
-              "/etc/machine-id"
-
-              # TODO: on 26.11, drop these; userborn on 26.05 never writes them (NixOS/nixpkgs#508608)
-              "/etc/subgid"
-              "/etc/subuid"
-            ];
+            files = [ "/etc/machine-id" ];
           };
         };
 

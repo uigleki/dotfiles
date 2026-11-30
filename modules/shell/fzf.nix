@@ -6,17 +6,17 @@
     in
     {
       enable = true;
-      changeDirWidgetCommand = fdIn "dir";
-      fileWidgetCommand = fdIn "file";
 
-      changeDirWidgetOptions = [
-        "--preview='eza -TF --level=2 --color=always {}'"
-      ];
+      changeDirWidget = {
+        command = fdIn "dir";
+        options = [ "--preview='eza -TF --level=2 --color=always {}'" ];
+      };
 
       defaultCommand = "fd --type file";
 
-      fileWidgetOptions = [
-        "--preview='bat --color=always --style=numbers --line-range=:100 {}'"
-      ];
+      fileWidget = {
+        command = fdIn "file";
+        options = [ "--preview='bat --color=always --style=numbers --line-range=:100 {}'" ];
+      };
     };
 }

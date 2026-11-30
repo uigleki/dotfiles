@@ -7,10 +7,10 @@ in
     base = {
       documentation.doc.enable = false;
 
-      services.journald.extraConfig = ''
-        SystemMaxUse=1G
-        MaxRetentionSec=1month
-      '';
+      services.journald.settings.Journal = {
+        MaxRetentionSec = "1month";
+        SystemMaxUse = "1G";
+      };
 
       time.timeZone = user.timeZone;
     };
@@ -22,9 +22,9 @@ in
         "zh_TW.UTF-8/UTF-8"
       ];
 
-      services.scx = {
+      services.scx-loader = {
         enable = true;
-        scheduler = "scx_lavd";
+        config.default_sched = "scx_lavd";
       };
     };
 

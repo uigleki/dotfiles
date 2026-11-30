@@ -1,6 +1,6 @@
 {
   homeManager.modules.desktop =
-    { osConfig, pkgs, ... }:
+    { osConfig, ... }:
     let
       inherit (osConfig.fonts.fontconfig) defaultFonts;
     in
@@ -9,7 +9,6 @@
 
       programs.zed-editor = {
         enable = true;
-        package = pkgs.unstable.zed-editor; # TODO: on 26.11, use stable
 
         extensions = [
           # keep-sorted start
