@@ -8,6 +8,8 @@
           # keep-sorted start
           bc
           imagemagick
+          nodejs-slim
+          pnpm
           poppler-utils
           psmisc
           python3Packages.trafilatura
@@ -16,7 +18,17 @@
           # keep-sorted end
         ];
 
-        persistence."/persist".directories = [ ".agents" ]; # skills shared by Claude Code and Codex
+        persistence = {
+          "/cache".directories = [
+            ".local/share/pnpm"
+            ".local/share/uv"
+            ".local/state/pnpm"
+          ];
+
+          "/persist".directories = [ ".agents" ]; # skills shared by Claude Code and Codex
+        };
       };
+
+      programs.uv.enable = true;
     };
 }
