@@ -22,23 +22,13 @@
         inherit iconTheme;
       };
 
-      home = {
-        # file dialog history; Qt replaces it by rename, which a bind-mounted file refuses
-        persistence."/persist".files = [
-          {
-            file = ".config/QtProject.conf";
-            method = "symlink";
-          }
-        ];
-
-        pointerCursor = {
-          enable = true;
-          name = "Bibata-Modern-Classic";
-          package = pkgs.bibata-cursors;
-          size = 24;
-          gtk.enable = true;
-        };
-      };
+      # file dialog history; Qt replaces it by rename, which a bind-mounted file refuses
+      home.persistence."/persist".files = [
+        {
+          file = ".config/QtProject.conf";
+          method = "symlink";
+        }
+      ];
 
       programs = {
         kitty.settings.cursor_blink_interval = 0;

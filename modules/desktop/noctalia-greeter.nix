@@ -1,47 +1,17 @@
 {
-  # TODO: on 26.11, use the native module
   nixos.modules.desktop =
+    { config, ... }:
     {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      package = pkgs.unstable.noctalia-greeter;
-    in
-    {
-      environment = {
-        persistence = {
-          "/cache".directories = [ "/var/lib/noctalia-greeter" ]; # the shell's theme, copied again on every wallpaper change
-          "/persist".directories = [ "/var/lib/AccountsService" ];
-        };
-
-        systemPackages = [ package ]; # the shell looks its sync helper up on PATH
+      environment.persistence = {
+        "/cache".directories = [ "/var/lib/noctalia-greeter" ]; # the shell's theme, copied again on every wallpaper change
+        "/persist".directories = [ "/var/lib/AccountsService" ];
       };
 
-      # the shell copies its theme to the greeter on every wallpaper change, which would prompt each time
-      security.polkit.extraConfig = ''
-        polkit.addRule(function (action, subject) {
-          if (action.id == "org.noctalia.greeter.sync-appearance" &&
-              action.lookup("program") == "${lib.getExe' package "noctalia-greeter-apply-appearance"}" &&
-              action.lookup("user") == "root" &&
-              subject.local && subject.active &&
-              subject.user == "${config.user.username}") {
-            return polkit.Result.YES;
-          }
-        });
-      '';
+      services.displayManager.noctalia-greeter = {
+        enable = true;
 
-      services = {
-        accounts-daemon.enable = true; # the greeter reads users and avatars from it
-
-        greetd = {
-          enable = true;
-          settings.default_session.command = lib.getExe' package "noctalia-greeter-session";
-        };
+        # the shell copies its theme to the greeter on every wallpaper change, which would prompt each time
+        passwordlessSyncUsers = [ config.user.username ];
       };
-
-      systemd.tmpfiles.packages = [ package ]; # its tmpfiles rule makes the greeter's state directory
     };
 }
