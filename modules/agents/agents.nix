@@ -19,6 +19,7 @@
 
         persistence = {
           "/cache".directories = [
+            ".local/bin" # coding agents update themselves and link their binaries here
             ".local/share/pnpm"
             ".local/share/uv"
             ".local/state/pnpm"
@@ -32,5 +33,7 @@
         pnpm.enable = true;
         uv.enable = true;
       };
+
+      xdg.localBinInPath = true;
     };
 }

@@ -6,16 +6,11 @@
 
       config = {
         home = {
-          persistence = {
-            "/cache".directories = [ ".local/bin" ]; # links into installs that are themselves in /cache
+          persistence."/persist".directories = [
+            ".config/fish" # universal variables
+            ".local/share/fish"
+          ];
 
-            "/persist".directories = [
-              ".config/fish" # universal variables
-              ".local/share/fish"
-            ];
-          };
-
-          sessionPath = [ config.xdg.binHome ];
           sessionVariables.COLORTERM = "truecolor"; # SSH drops it and Windows Terminal never sets it
         };
 
