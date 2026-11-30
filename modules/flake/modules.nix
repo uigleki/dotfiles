@@ -11,6 +11,7 @@ let
     "hardening"
     "impermanence"
     "network"
+    "nvidia"
     "secure-boot"
     "server"
     "snapshots"
