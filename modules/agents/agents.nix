@@ -9,7 +9,6 @@
           bc
           imagemagick
           nodejs-slim
-          pnpm
           poppler-utils
           psmisc
           python3Packages.trafilatura
@@ -29,6 +28,9 @@
         };
       };
 
-      programs.uv.enable = true;
+      programs = {
+        pnpm.enable = true;
+        uv.enable = true;
+      };
     };
 }
