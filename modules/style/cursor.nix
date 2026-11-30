@@ -19,11 +19,16 @@ in
     };
 
   homeManager.modules.desktop =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       home.pointerCursor = cursor pkgs // {
         enable = true;
         gtk.enable = true;
+      };
+
+      wayland.windowManager.niri.settings.cursor = {
+        xcursor-size = config.home.pointerCursor.size;
+        xcursor-theme = config.home.pointerCursor.name;
       };
     };
 }
