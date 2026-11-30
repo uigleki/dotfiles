@@ -9,12 +9,14 @@
 
       home = {
         packages = with pkgs; [
+          # keep-sorted start
           _7zz # file-roller extracts encrypted 7z and zip with it
           file-roller
           freefilesync
           loupe
           papers
           unar # file-roller extracts encrypted rar with it
+          # keep-sorted end
         ];
 
         persistence."/persist".directories = [ ".config/FreeFileSync" ];

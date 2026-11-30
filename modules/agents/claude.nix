@@ -61,6 +61,7 @@
             disableWorkflows = true;
 
             env = {
+              # keep-sorted start
               # compacts at 300k (33k below the window): context rot degrades output long before 1M
               CLAUDE_CODE_AUTO_COMPACT_WINDOW = 333000;
               CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY = 1;
@@ -70,6 +71,7 @@
               CLAUDE_CODE_RETRY_WATCHDOG = 1;
               DISABLE_ERROR_REPORTING = 1;
               DISABLE_FEEDBACK_COMMAND = 1;
+              # keep-sorted end
             };
 
             hooks = {
@@ -103,6 +105,7 @@
               defaultMode = "auto";
 
               deny = [
+                # keep-sorted start
                 # denied rather than enableArtifact = false, which also drops the session scratchpad
                 "Artifact"
                 # mid-turn questions either stall unattended runs or time out into a guess
@@ -112,6 +115,7 @@
                 "ExitPlanMode"
                 # makes /code-review fork a fresh reviewer even when driven from the app or claude.ai
                 "ReportFindings"
+                # keep-sorted end
               ];
             };
 

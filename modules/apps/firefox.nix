@@ -35,6 +35,7 @@
           };
 
           settings = {
+            # keep-sorted start
             "browser.ctrlTab.sortByRecentlyUsed" = true;
             "browser.startup.page" = 3;
             "browser.translations.automaticallyPopup" = false;
@@ -43,6 +44,7 @@
             "font.size.monospace.x-western" = 16;
             "intl.accept_languages" = "zh-cn,zh-tw,zh,en-us,en";
             "media.eme.enabled" = true;
+            # keep-sorted end
           };
         };
       };

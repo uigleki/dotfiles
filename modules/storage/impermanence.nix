@@ -98,6 +98,7 @@ in
             enable = true;
 
             directories = [
+              # keep-sorted start
               "/var/lib/lastlog"
               "/var/lib/logrotate"
               "/var/lib/machines"
@@ -105,6 +106,7 @@ in
               "/var/lib/portables"
               "/var/lib/systemd" # whole: credential.secret is created on first use and opened with O_NOFOLLOW, so a per-file symlink never holds it
               "/var/lib/userborn"
+              # keep-sorted end
             ]
             ++ lib.optional config.networking.dhcpcd.enable "/var/lib/dhcpcd"; # DUID, or each boot is a new DHCP client
 
