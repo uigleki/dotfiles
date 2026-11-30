@@ -1,10 +1,31 @@
 { config, lib, ... }:
 let
+  names = [
+    # keep-sorted start
+    "auto-upgrade"
+    "base"
+    "btrfs"
+    "desktop"
+    "disko-btrfs"
+    "disko-btrfs-luks"
+    "hardening"
+    "impermanence"
+    "network"
+    "secure-boot"
+    "server"
+    "snapshots"
+    "systemd-boot"
+    "tpm-unlock"
+    "wsl"
+    # keep-sorted end
+  ];
+
   # the key lets a module imported along two paths apply once
   option =
     name:
     lib.mkOption {
       type = lib.types.deferredModule;
+      default = { };
       apply = module: {
         key = name;
         imports = [ module ];
@@ -13,31 +34,8 @@ let
 in
 {
   options = {
-    nixos.modules = lib.genAttrs [
-      # keep-sorted start
-      "auto-upgrade"
-      "base"
-      "btrfs"
-      "desktop"
-      "disko-btrfs"
-      "disko-btrfs-luks"
-      "hardening"
-      "impermanence"
-      "network"
-      "secure-boot"
-      "server"
-      "snapshots"
-      "systemd-boot"
-      "tpm-unlock"
-      "wsl"
-      # keep-sorted end
-    ] option;
-
-    homeManager.modules = lib.genAttrs [
-      "base"
-      "desktop"
-      "network"
-    ] option;
+    nixos.modules = lib.genAttrs names option;
+    homeManager.modules = lib.genAttrs names option;
   };
 
   config.nixos.modules = lib.mapAttrs (
