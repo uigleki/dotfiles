@@ -19,6 +19,14 @@ let
     "tpm-unlock"
     "wsl"
     # keep-sorted end
+
+    # keep-sorted start
+    "android"
+    "dart"
+    "go"
+    "godot"
+    "rust"
+    # keep-sorted end
   ];
 
   # the key lets a module imported along two paths apply once

@@ -12,6 +12,7 @@
 
         extensions = [
           # keep-sorted start
+          "dart"
           "gdscript"
           "git-firefly"
           "html"

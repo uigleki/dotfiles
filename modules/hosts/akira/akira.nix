@@ -12,6 +12,10 @@ in
       nvidia
       snapshots
       tpm-unlock
+
+      android
+      dart
+      godot
     ];
 
     boot.loader.timeout = 1;
