@@ -12,6 +12,7 @@
   homeManager.modules.base = {
     home = {
       inherit (config.user) stateVersion;
+      preferXdgDirectories = true;
       persistence."/cache".directories = [ ".local/state/home-manager" ]; # the previous generation, so boot restarts only changed units
     };
 

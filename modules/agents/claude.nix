@@ -23,9 +23,6 @@
         '';
       };
 
-      # Claude Code replaces .claude.json by rename, which a bind-mounted file refuses; here it lives inside .claude
-      sessionVariables.CLAUDE_CONFIG_DIR = configDir;
-
       statuslineFilter = pkgs.writeTextFile {
         name = "claude-statusline.jq";
         text = builtins.readFile ./claude-statusline.jq;
@@ -33,13 +30,10 @@
       };
     in
     {
-      home = {
-        inherit sessionVariables;
-
-        persistence = {
-          "/cache".directories = [ ".local/share/claude" ];
-          "/persist".directories = [ (lib.removePrefix "${config.home.homeDirectory}/" configDir) ];
-        };
+      home.persistence = {
+        "/cache".directories = [ ".local/share/claude" ];
+        # also holds .claude.json, which as a bind-mounted file in ~ would refuse Claude Code's replace-by-rename
+        "/persist".directories = [ (lib.removePrefix "${config.home.homeDirectory}/" configDir) ];
       };
 
       programs = {
@@ -142,7 +136,5 @@
           "**/.claude/worktrees/"
         ];
       };
-
-      systemd.user = { inherit sessionVariables; };
     };
 }
