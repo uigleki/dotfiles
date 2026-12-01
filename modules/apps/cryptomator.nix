@@ -1,18 +1,21 @@
+let
+  configDir = ".config/Cryptomator";
+in
 {
   homeManager.modules.desktop =
-    { config, pkgs, ... }:
+    { pkgs, ... }:
     {
       home = {
         packages = [ pkgs.cryptomator ];
 
         persistence."/persist".directories = [
-          ".config/Cryptomator"
+          configDir
           ".local/share/Cryptomator"
         ];
       };
 
       # the same file holds the vault list and window geometry
-      mutableSettings."${config.xdg.configHome}/Cryptomator/settings.json" = {
+      mutableSettings."${configDir}/settings.json" = {
         format = "json";
         settings = {
           autoCloseVaults = true;

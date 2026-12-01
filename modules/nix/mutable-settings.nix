@@ -31,7 +31,7 @@
       options.mutableSettings = lib.mkOption {
         default = { };
         description = ''
-          Settings merged into files the application also writes, keyed by absolute path.
+          Settings merged into files the application also writes, keyed by path relative to the home directory.
           Declared keys win and undeclared keys stay writable, so a key removed here
           stays in the file until deleted by hand.
         '';
@@ -53,7 +53,9 @@
           lib.mapAttrsToList (
             path:
             { format, settings }:
-            merge.${format} path (formats.${format}.generate (baseNameOf path) settings)
+            merge.${format} "${config.home.homeDirectory}/${path}" (
+              formats.${format}.generate (baseNameOf path) settings
+            )
           ) config.mutableSettings
         )
       );

@@ -1,11 +1,10 @@
+let
+  configDir = ".config/heroic";
+  language = "zh_Hans";
+in
 {
   homeManager.modules.desktop =
-    { config, pkgs, ... }:
-    let
-      configDir = ".config/heroic";
-      dir = "${config.xdg.configHome}/heroic";
-      language = "zh_Hans";
-    in
+    { pkgs, ... }:
     {
       home = {
         packages = [ pkgs.heroic ];
@@ -24,7 +23,7 @@
 
       # both files also hold store logins, the library and window geometry
       mutableSettings = {
-        "${dir}/config.json" = {
+        "${configDir}/config.json" = {
           format = "json";
           settings.defaultSettings = {
             inherit language;
@@ -37,7 +36,7 @@
         };
 
         # the frontend and Epic's --language read the language from here, not from config.json
-        "${dir}/store/config.json" = {
+        "${configDir}/store/config.json" = {
           format = "json";
           settings = {
             inherit language;

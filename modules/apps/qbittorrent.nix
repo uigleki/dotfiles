@@ -1,5 +1,18 @@
 let
+  configDir = ".config/qBittorrent";
   port = 26980;
+
+  settings = {
+    BitTorrent = {
+      "Session\\AddExtensionToIncompleteFiles" = true;
+      "Session\\AddTrackersFromURLEnabled" = true;
+      "Session\\AdditionalTrackersURL" = "https://ngosang.github.io/trackerslist/trackers_best.txt";
+      "Session\\AutoBanBTPlayerPeer" = true;
+      "Session\\AutoBanUnknownPeer" = true;
+      "Session\\Port" = port;
+    };
+    LegalNotice.Accepted = true;
+  };
 in
 {
   nixos.modules.desktop.networking.firewall = {
@@ -8,32 +21,19 @@ in
   };
 
   homeManager.modules.desktop =
-    { config, pkgs, ... }:
-    let
-      settings = {
-        BitTorrent = {
-          "Session\\AddExtensionToIncompleteFiles" = true;
-          "Session\\AddTrackersFromURLEnabled" = true;
-          "Session\\AdditionalTrackersURL" = "https://ngosang.github.io/trackerslist/trackers_best.txt";
-          "Session\\AutoBanBTPlayerPeer" = true;
-          "Session\\AutoBanUnknownPeer" = true;
-          "Session\\Port" = port;
-        };
-        LegalNotice.Accepted = true;
-      };
-    in
+    { pkgs, ... }:
     {
       home = {
         packages = [ pkgs.qbittorrent-enhanced ];
 
         persistence."/persist".directories = [
-          ".config/qBittorrent"
+          configDir
           ".local/share/qBittorrent" # torrents and their resume data
         ];
       };
 
       # the same file holds column layouts and transfer stats
-      mutableSettings."${config.xdg.configHome}/qBittorrent/qBittorrent.conf" = {
+      mutableSettings."${configDir}/qBittorrent.conf" = {
         format = "ini";
         inherit settings;
       };
