@@ -1,3 +1,6 @@
+let
+  dataDir = ".local/share/Steam";
+in
 {
   nixos.modules.desktop = {
     nixpkgs.config.allowUnfreePackages = [
@@ -15,16 +18,16 @@
   homeManager.modules.desktop = {
     home.persistence = {
       "/cache".directories = [
-        ".local/share/Steam"
+        dataDir
         ".steam"
       ];
 
-      "/persist".directories = [ ".local/share/Steam/userdata" ]; # local saves and per-game settings
+      "/persist".directories = [ "${dataDir}/userdata" ]; # local saves and per-game settings
     };
 
     services.ludusavi.settings.roots = [
       {
-        path = "~/.local/share/Steam";
+        path = "~/${dataDir}";
         store = "steam";
       }
     ];
