@@ -23,6 +23,7 @@ in
         networkmanager.dns = "none";
 
         firewall.enable = true; # pinned: a flip would expose every listening port
+        nftables.enable = true;
       };
 
       services = {
