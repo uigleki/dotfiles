@@ -17,7 +17,7 @@
         settings = {
           cursor.hide-when-typing = { };
 
-          # lets the shell focus a window it opens from the launcher or a notification
+          # apps such as Discord and Telegram activate themselves with an invalid serial when their tray icon or notification is clicked
           debug.honor-xdg-activation-with-invalid-serial = { };
           gestures.hot-corners.off = { };
           hotkey-overlay.skip-at-startup = { };
@@ -43,9 +43,9 @@
             };
           };
 
-          # Noctalia's stationary wallpaper: its layer sits on the backdrop and shows through the transparent workspaces
+          # lets the backdrop wallpaper show through the workspaces
           layout.background-color = "transparent";
-          # the wallpaper covers the backdrop, so this shows only at login, until Noctalia fades the wallpaper in
+          # hidden behind the wallpaper except while it fades in at login, so the fade starts from black
           overview.backdrop-color = "#000000";
           prefer-no-csd = { };
 
