@@ -1,7 +1,7 @@
 { config, lib, ... }:
 let
   inherit (lib) mkOption types;
-  str = types.singleLineStr;
+  inherit (types) singleLineStr;
 in
 {
   options.user = {
@@ -11,15 +11,15 @@ in
       "sync"
       "wallpapers"
       "ludusavi"
-    ] (_: mkOption { type = str; });
-    gitName = mkOption { type = str; };
-    gitEmail = mkOption { type = str; };
-    musicDirs = mkOption { type = types.attrsOf str; }; # relative to home
-    sshKeys = mkOption { type = types.listOf str; };
-    stateVersion = mkOption { type = str; };
-    timeZone = mkOption { type = str; };
+    ] (_: mkOption { type = singleLineStr; });
+    gitName = mkOption { type = singleLineStr; };
+    gitEmail = mkOption { type = singleLineStr; };
+    musicDirs = mkOption { type = types.attrsOf singleLineStr; }; # relative to home
+    sshKeys = mkOption { type = types.listOf singleLineStr; };
+    stateVersion = mkOption { type = singleLineStr; };
+    timeZone = mkOption { type = singleLineStr; };
     uid = mkOption { type = types.ints.unsigned; };
-    username = mkOption { type = str; };
+    username = mkOption { type = singleLineStr; };
   };
 
   config.user = {
