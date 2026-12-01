@@ -11,7 +11,7 @@ let
     ];
   };
 
-  btrfs = {
+  btrfsContent = {
     type = "btrfs";
     extraArgs = [ "-f" ];
 
@@ -57,7 +57,7 @@ in
 
       disko.devices.disk.main.content.partitions.root = {
         size = "100%";
-        content = btrfs;
+        content = btrfsContent;
       };
     };
 
@@ -76,7 +76,7 @@ in
             bypassWorkqueues = true;
           };
 
-          content = btrfs;
+          content = btrfsContent;
         };
       };
     };
