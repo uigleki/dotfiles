@@ -1,6 +1,6 @@
 {
   homeManager.modules.base =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
       home = {
         # used by coding agents
@@ -34,6 +34,13 @@
         uv.enable = true;
       };
 
-      xdg.localBinInPath = true;
+      xdg = {
+        # pnpm ignores its default store when it can't hard link across bind mounts
+        configFile."pnpm/config.yaml".text = ''
+          storeDir: ${config.programs.pnpm.pnpmHome}/store
+        '';
+
+        localBinInPath = true;
+      };
     };
 }
