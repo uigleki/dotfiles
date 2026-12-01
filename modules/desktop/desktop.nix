@@ -61,6 +61,7 @@ in
     xdg = {
       # defaults are declared in each app's module
       mimeApps.enable = true;
+      terminal-exec.enable = true;
       # keeps the default English names under any login locale
       userDirs.enable = true;
     };
