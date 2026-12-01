@@ -11,4 +11,11 @@
 
       users.users.${config.user.username}.extraGroups = [ "gamemode" ];
     };
+
+  homeManager.modules.desktop.home.persistence."/persist".directories = [
+    ".config/unity3d" # Unity games save here
+
+    # saves of particular games, outside any engine's default
+    ".local/share/freebirdgames"
+  ];
 }

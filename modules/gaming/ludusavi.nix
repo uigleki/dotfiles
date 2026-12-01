@@ -4,16 +4,7 @@ let
 in
 {
   homeManager.modules.desktop = {
-    home.persistence = {
-      "/cache".directories = [ ".config/ludusavi" ]; # the downloaded manifest of save locations
-
-      "/persist".directories = [
-        ".config/unity3d" # Unity games save here
-
-        # saves of particular games, outside any engine's default
-        ".local/share/freebirdgames"
-      ];
-    };
+    home.persistence."/cache".directories = [ ".config/ludusavi" ]; # the downloaded manifest of save locations
 
     services.ludusavi = {
       enable = true;
@@ -33,7 +24,5 @@ in
         restore.path = backups;
       };
     };
-
-    systemd.user.timers.ludusavi.Timer.Persistent = true;
   };
 }
