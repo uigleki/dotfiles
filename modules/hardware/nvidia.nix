@@ -1,8 +1,7 @@
-{ lib, ... }:
 {
   nixos.modules.nvidia = {
     hardware.nvidia = {
-      open = lib.mkDefault true;
+      open = true;
       powerManagement.enable = true;
     };
 

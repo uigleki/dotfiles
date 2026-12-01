@@ -1,12 +1,11 @@
 { config, ... }:
 let
-  inherit (config) user;
   heroic = "com.heroicgameslauncher.hgl";
 in
 {
   nixos.modules.desktop.services.flatpak = {
     packages = [ heroic ];
-    overrides.settings.${heroic}.Context.filesystems = [ "~/${user.dirs.games}" ];
+    overrides.settings.${heroic}.Context.filesystems = [ "~/${config.user.dirs.games}" ];
   };
 
   homeManager.modules.desktop =

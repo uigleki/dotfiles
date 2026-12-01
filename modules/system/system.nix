@@ -1,7 +1,4 @@
 { config, ... }:
-let
-  inherit (config) user;
-in
 {
   nixos.modules = {
     base = {
@@ -12,7 +9,7 @@ in
         SystemMaxUse = "1G";
       };
 
-      time.timeZone = user.timeZone;
+      time.timeZone = config.user.timeZone;
     };
 
     desktop = {

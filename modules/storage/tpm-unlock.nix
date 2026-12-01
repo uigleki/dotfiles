@@ -11,8 +11,6 @@ in
       ...
     }:
     let
-      inherit (config.boot.initrd.luks.devices) root;
-
       tpm-enroll = pkgs.writeShellApplication {
         name = "tpm-enroll";
         runtimeInputs = [ config.systemd.package ];
@@ -24,7 +22,7 @@ in
           fi
 
           exec systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto \
-            --tpm2-pcrs=0+2+7+12+15:sha256=${lib.strings.replicate 64 "0"} ${root.device}
+            --tpm2-pcrs=0+2+7+12+15:sha256=${lib.strings.replicate 64 "0"} ${config.boot.initrd.luks.devices.root.device}
         '';
       };
     in

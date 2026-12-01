@@ -1,13 +1,10 @@
 { config, ... }:
-let
-  inherit (config) user;
-in
 {
   homeManager.modules = {
     network = {
       home.persistence."/persist".directories = [
         ".local/state/syncthing" # device keys; a new identity re-pairs every device
-        user.dirs.sync # the folders it shares
+        config.user.dirs.sync # the folders it shares
       ];
 
       services.syncthing = {

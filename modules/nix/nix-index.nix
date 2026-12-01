@@ -10,9 +10,6 @@
     imports = [ inputs.nix-index-database.homeModules.nix-index ];
     home.persistence."/persist".directories = [ ".local/state/comma" ]; # picks remembered per command
 
-    programs = {
-      nix-index.enable = true;
-      nix-index-database.comma.enable = true;
-    };
+    programs.nix-index-database.comma.enable = true;
   };
 }

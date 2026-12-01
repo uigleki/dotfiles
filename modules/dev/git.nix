@@ -1,7 +1,4 @@
 { config, ... }:
-let
-  inherit (config) user;
-in
 {
   nixos.modules.base.programs.git.enable = true;
 
@@ -65,8 +62,8 @@ in
     };
 
     desktop.programs.git.settings.user = {
-      name = user.gitName;
-      email = user.gitEmail;
+      name = config.user.gitName;
+      email = config.user.gitEmail;
     };
   };
 }
