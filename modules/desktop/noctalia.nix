@@ -1,6 +1,22 @@
 { config, ... }:
 let
   inherit (config) user;
+  barPosition = "bottom";
+
+  lockscreenClock = rec {
+    type = "clock";
+    cx = placement_width / 2;
+    # cx and cy scale from this size to the actual output
+    placement_width = 1920;
+    placement_height = 1080;
+    # clocks have no font size; the content is scaled to fit this box
+    box_width = 800;
+
+    settings = {
+      background = false;
+      color = "#ffffff";
+    };
+  };
 in
 {
   homeManager.modules.desktop =
@@ -10,9 +26,6 @@ in
       pkgs,
       ...
     }:
-    let
-      barPosition = "bottom";
-    in
     {
       home = {
         packages = [ pkgs.adw-gtk3 ]; # the gtk templates select this theme
@@ -90,37 +103,18 @@ in
           lockscreen_widgets = {
             enabled = true;
 
-            widget =
-              let
-                width = 1920;
-
-                clock = {
-                  type = "clock";
-                  cx = width / 2;
-                  # cx and cy scale from this size to the actual output
-                  placement_width = width;
-                  placement_height = 1080;
-                  # clocks have no font size; the content is scaled to fit this box
-                  box_width = 800;
-
-                  settings = {
-                    background = false;
-                    color = "#ffffff";
-                  };
-                };
-              in
-              {
-                time = lib.recursiveUpdate clock {
-                  cy = 330;
-                  box_height = 200;
-                };
-
-                date = lib.recursiveUpdate clock {
-                  cy = 460;
-                  box_height = 40;
-                  settings.format = "{:%A, %B %d}";
-                };
+            widget = {
+              time = lib.recursiveUpdate lockscreenClock {
+                cy = 330;
+                box_height = 200;
               };
+
+              date = lib.recursiveUpdate lockscreenClock {
+                cy = 460;
+                box_height = 40;
+                settings.format = "{:%A, %B %d}";
+              };
+            };
           };
 
           location = {

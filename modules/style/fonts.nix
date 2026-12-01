@@ -1,41 +1,44 @@
+{ lib, ... }:
+let
+  generics = region: rec {
+    monospace = [
+      "Ubuntu Sans Mono"
+      "Noto Sans Mono CJK ${region}"
+      "Symbols Nerd Font Mono"
+    ];
+
+    sans-serif = [
+      "Ubuntu Sans"
+      "Noto Sans CJK ${region}"
+      "Symbols Nerd Font"
+      "Noto Color Emoji"
+    ];
+
+    serif = sans-serif;
+  };
+
+  regions = {
+    ja = "JP";
+    ko = "KR";
+    zh-hk = "HK";
+    zh-tw = "TC";
+  };
+
+  rule = lang: generic: families: ''
+    <match target="pattern">
+      <test name="lang" compare="contains"><string>${lang}</string></test>
+      <test name="family"><string>${generic}</string></test>
+      <edit name="family" mode="prepend" binding="strong">
+        ${lib.concatMapStrings (family: "<string>${family}</string>") families}
+      </edit>
+    </match>
+  '';
+
+  size = 11;
+in
 {
   nixos.modules.desktop =
     { lib, pkgs, ... }:
-    let
-      generics = region: rec {
-        monospace = [
-          "Ubuntu Sans Mono"
-          "Noto Sans Mono CJK ${region}"
-          "Symbols Nerd Font Mono"
-        ];
-
-        sans-serif = [
-          "Ubuntu Sans"
-          "Noto Sans CJK ${region}"
-          "Symbols Nerd Font"
-          "Noto Color Emoji"
-        ];
-
-        serif = sans-serif;
-      };
-
-      regions = {
-        ja = "JP";
-        ko = "KR";
-        zh-hk = "HK";
-        zh-tw = "TC";
-      };
-
-      rule = lang: generic: families: ''
-        <match target="pattern">
-          <test name="lang" compare="contains"><string>${lang}</string></test>
-          <test name="family"><string>${generic}</string></test>
-          <edit name="family" mode="prepend" binding="strong">
-            ${lib.concatMapStrings (family: "<string>${family}</string>") families}
-          </edit>
-        </match>
-      '';
-    in
     {
       fonts = {
         fontconfig = {
@@ -68,9 +71,6 @@
   # generic names leave the family to fontconfig above; sizes follow GNOME's defaults
   homeManager.modules.desktop =
     { osConfig, ... }:
-    let
-      size = 11;
-    in
     {
       dconf.settings."org/gnome/desktop/interface" = {
         document-font-name = "Sans Serif ${toString (size + 1)}";

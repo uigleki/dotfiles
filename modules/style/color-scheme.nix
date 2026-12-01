@@ -1,4 +1,12 @@
 { inputs, ... }:
+let
+  theme = "Catppuccin Latte";
+
+  zedTheme = {
+    light = theme;
+    dark = "Catppuccin Macchiato";
+  };
+in
 {
   homeManager.modules.desktop.programs.noctalia.settings.theme = {
     builtin = "Catppuccin";
@@ -7,9 +15,6 @@
 
   homeManager.modules.base =
     { config, lib, ... }:
-    let
-      theme = "Catppuccin Latte";
-    in
     {
       home.sessionVariables.LG_CONFIG_FILE = lib.concatStringsSep "," [
         "${config.xdg.configHome}/lazygit/config.yml"
@@ -67,17 +72,10 @@
             "catppuccin-icons"
           ];
 
-          userSettings =
-            let
-              zedTheme = {
-                light = theme;
-                dark = "Catppuccin Macchiato";
-              };
-            in
-            {
-              icon_theme = zedTheme;
-              theme = zedTheme;
-            };
+          userSettings = {
+            icon_theme = zedTheme;
+            theme = zedTheme;
+          };
         };
       };
 

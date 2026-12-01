@@ -1,3 +1,6 @@
+let
+  sessionVariables.DOCKER_HOST = "unix://\${XDG_RUNTIME_DIR}/podman/podman.sock";
+in
 {
   nixos.modules.base =
     { pkgs, ... }:
@@ -14,16 +17,12 @@
       };
     };
 
-  homeManager.modules.base =
-    let
-      sessionVariables.DOCKER_HOST = "unix://\${XDG_RUNTIME_DIR}/podman/podman.sock";
-    in
-    {
-      home = {
-        inherit sessionVariables;
-        persistence."/cache".directories = [ ".local/share/containers" ];
-      };
-
-      systemd.user = { inherit sessionVariables; };
+  homeManager.modules.base = {
+    home = {
+      inherit sessionVariables;
+      persistence."/cache".directories = [ ".local/share/containers" ];
     };
+
+    systemd.user = { inherit sessionVariables; };
+  };
 }
