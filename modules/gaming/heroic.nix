@@ -1,31 +1,25 @@
-{ config, ... }:
-let
-  heroic = "com.heroicgameslauncher.hgl";
-in
 {
-  nixos.modules.desktop.services.flatpak = {
-    packages = [ heroic ];
-    overrides.settings.${heroic}.Context.filesystems = [ "~/${config.user.dirs.games}" ];
-  };
-
   homeManager.modules.desktop =
-    { config, ... }:
+    { config, pkgs, ... }:
     let
-      appDir = ".var/app/${heroic}";
-      configDir = "${appDir}/config/heroic";
-      dir = "${config.home.homeDirectory}/${configDir}";
+      configDir = ".config/heroic";
+      dir = "${config.xdg.configHome}/heroic";
       language = "zh_Hans";
     in
     {
-      home.persistence = {
-        "/cache".directories = [
-          ".local/share/umu" # the Steam Runtime that Heroic runs Proton in
-          "${appDir}/cache"
-          "${configDir}/tools" # Wine, Proton and DXVK builds
-          "Games" # Heroic's install directory
-        ];
+      home = {
+        packages = [ pkgs.heroic ];
 
-        "/persist".directories = [ appDir ]; # store logins and game settings
+        persistence = {
+          "/cache".directories = [
+            ".local/share/umu" # the Steam Runtime that Heroic runs Proton in
+            ".local/state/Heroic" # launch logs
+            "${configDir}/tools" # Wine, Proton and DXVK builds
+            "Games" # Heroic's install directory
+          ];
+
+          "/persist".directories = [ configDir ]; # store logins and game settings
+        };
       };
 
       # both files also hold store logins, the library and window geometry
@@ -36,7 +30,9 @@ in
             inherit language;
             addStartMenuShortcuts = true;
             autoUpdateGames = true;
+            checkForUpdatesOnStartup = false;
             exitToTray = true;
+            useGameMode = true;
           };
         };
 

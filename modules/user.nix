@@ -11,7 +11,6 @@ in
       "sync"
       "wallpapers"
       "ludusavi"
-      "games"
     ] (_: mkOption { type = str; });
     gitName = mkOption { type = str; };
     gitEmail = mkOption { type = str; };
@@ -33,7 +32,6 @@ in
       sync = "Sync"; # must contain Syncthing's folders
       wallpapers = "${sync}/a/images/wallpapers/desktop";
       ludusavi = "${sync}/ludusavi";
-      games = "${sync}/games";
     };
 
     gitName = "Ray";

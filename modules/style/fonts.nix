@@ -77,7 +77,7 @@
         monospace-font-name = "Monospace ${toString size}";
       };
 
-      # Steam and Flatpak apps bring their own /etc/fonts and read only the user's configuration
+      # games in the Steam Runtime bring their own /etc/fonts and read only the user's configuration
       fonts.fontconfig = {
         inherit (osConfig.fonts.fontconfig) defaultFonts;
 
