@@ -16,13 +16,13 @@ in
   };
 
   nixos.configurations.nazuna = {
-    imports = [
+    imports = with nixos; [
       ./_hardware-configuration.nix
-      nixos.auto-upgrade
-      nixos.disko-btrfs
-      nixos.impermanence
-      nixos.server
-      nixos.systemd-boot
+      auto-upgrade
+      disko-btrfs
+      impermanence
+      server
+      systemd-boot
     ];
 
     boot = {

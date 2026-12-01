@@ -4,9 +4,9 @@ let
 in
 {
   nixos.configurations.inori = {
-    imports = [
-      nixos.base
-      nixos.wsl
+    imports = with nixos; [
+      base
+      wsl
     ];
 
     nixpkgs.hostPlatform = "x86_64-linux";

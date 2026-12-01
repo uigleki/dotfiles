@@ -4,14 +4,14 @@ let
 in
 {
   nixos.configurations.akira = {
-    imports = [
+    imports = with nixos; [
       ./_hardware-configuration.nix
-      nixos.desktop
-      nixos.disko-btrfs-luks
-      nixos.impermanence
-      nixos.nvidia
-      nixos.snapshots
-      nixos.tpm-unlock
+      desktop
+      disko-btrfs-luks
+      impermanence
+      nvidia
+      snapshots
+      tpm-unlock
     ];
 
     boot.loader.timeout = 1;
