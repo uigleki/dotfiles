@@ -141,18 +141,14 @@ in
             greeter_sync.auto_sync = true;
             offline_mode = true;
 
-            panel = lib.mergeAttrsList (
-              map
-                (name: {
-                  "${name}_placement" = "floating";
-                  "open_near_click_${name}" = true;
-                })
-                [
-                  "control_center"
-                  "session"
-                  "wallpaper"
-                ]
-            );
+            panel = {
+              control_center_placement = "floating";
+              open_near_click_control_center = true;
+              session_placement = "floating";
+              open_near_click_session = true;
+              wallpaper_placement = "floating";
+              open_near_click_wallpaper = true;
+            };
 
             polkit_agent = true;
             readline_shortcuts = true;
@@ -204,6 +200,42 @@ in
         };
 
         systemd.enable = true;
+      };
+
+      wayland.windowManager.niri.settings = {
+        # written by the niri template, so missing until Noctalia first runs
+        include = {
+          _args = [ "noctalia.kdl" ];
+          _props.optional = true;
+        };
+
+        _children = [
+          {
+            layer-rule = {
+              match._props.namespace = "^noctalia-wallpaper";
+              place-within-backdrop = true;
+            };
+          }
+          {
+            layer-rule = {
+              _children = [
+                { match._props.namespace = "^noctalia-notification$"; }
+                # the clipboard history and polkit prompt open as panels
+                { match._props.namespace = "^noctalia-(attached-)?panel$"; }
+              ];
+
+              block-out-from = "screencast";
+            };
+          }
+          {
+            window-rule = {
+              match._props.app-id = "dev.noctalia.Noctalia";
+              default-column-width.fixed = 1080;
+              default-window-height.fixed = 920;
+              open-floating = true;
+            };
+          }
+        ];
       };
 
       # the qt template only writes the palette; qt6ct has to be pointed at it

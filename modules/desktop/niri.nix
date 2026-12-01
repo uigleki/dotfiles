@@ -22,12 +22,6 @@
           gestures.hot-corners.off = { };
           hotkey-overlay.skip-at-startup = { };
 
-          # Noctalia's niri template writes the focus ring colors here, creating the file only at first login
-          include = {
-            _args = [ "noctalia.kdl" ];
-            _props.optional = true;
-          };
-
           input = {
             keyboard = {
               numlock = { };
@@ -50,23 +44,6 @@
           prefer-no-csd = { };
 
           _children = [
-            {
-              layer-rule = {
-                match._props.namespace = "^noctalia-wallpaper";
-                place-within-backdrop = true;
-              };
-            }
-            {
-              # noctalia-panel is matched for the clipboard history and polkit prompt
-              layer-rule = {
-                _children = [
-                  { match._props.namespace = "^noctalia-notification$"; }
-                  { match._props.namespace = "^noctalia-(attached-)?panel$"; }
-                ];
-
-                block-out-from = "screencast";
-              };
-            }
             {
               window-rule = {
                 clip-to-geometry = true;
@@ -99,14 +76,6 @@
                 };
 
                 open-focused = false;
-              };
-            }
-            {
-              window-rule = {
-                match._props.app-id = "dev.noctalia.Noctalia";
-                default-column-width.fixed = 1080;
-                default-window-height.fixed = 920;
-                open-floating = true;
               };
             }
             {
