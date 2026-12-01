@@ -38,7 +38,6 @@
 
           settings = {
             onboarding = false;
-            theme.name = "catppuccin-latte";
 
             ui = {
               sidebar.agents.rows = [

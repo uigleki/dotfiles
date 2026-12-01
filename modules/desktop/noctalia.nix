@@ -155,17 +155,12 @@ in
             setup_wizard_enabled = false;
           };
 
-          theme = {
-            builtin = "Catppuccin";
-            mode = "light";
-
-            templates.builtin_ids = [
-              "gtk3"
-              "gtk4"
-              "niri"
-              "qt"
-            ];
-          };
+          theme.templates.builtin_ids = [
+            "gtk3"
+            "gtk4"
+            "niri"
+            "qt"
+          ];
 
           wallpaper = {
             automation = {

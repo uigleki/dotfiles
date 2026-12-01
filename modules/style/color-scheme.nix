@@ -1,5 +1,10 @@
 { inputs, ... }:
 {
+  homeManager.modules.desktop.programs.noctalia.settings.theme = {
+    builtin = "Catppuccin";
+    mode = "light";
+  };
+
   homeManager.modules.base =
     { config, lib, ... }:
     let
@@ -38,6 +43,7 @@
         };
 
         helix.settings.theme = "catppuccin_latte"; # :theme
+        herdr.settings.theme.name = "catppuccin-latte";
         kitty.themeFile = "Catppuccin-Latte"; # https://github.com/kovidgoyal/kitty-themes/tree/master/themes
         mpv.config.include = "${inputs.catppuccin-mpv}/themes/latte/mauve.conf";
 
