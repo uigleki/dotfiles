@@ -14,11 +14,15 @@
       ".gradle"
     ];
 
-    dart.home.persistence."/cache".directories = [
-      ".dart-tool" # the opt-out written by `dart --disable-analytics`
-      ".dartServer"
-      ".pub-cache"
-    ];
+    dart.home = {
+      file.".config/flutter/tool_state".text = builtins.toJSON { is-bot = false; };
+
+      persistence."/cache".directories = [
+        ".dart-tool" # the opt-out written by `dart --disable-analytics`
+        ".dartServer"
+        ".pub-cache"
+      ];
+    };
 
     go.home = {
       file.".config/go/telemetry/mode".text = "off";
