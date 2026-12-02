@@ -2,7 +2,10 @@
   nixos.modules.desktop =
     { config, ... }:
     {
-      boot.kernel.sysctl."vm.compaction_proactiveness" = 0; # reduce latency spikes in gaming
+      boot = {
+        kernel.sysctl."vm.compaction_proactiveness" = 0; # reduce latency spikes in gaming
+        kernelModules = [ "ntsync" ];
+      };
 
       programs = {
         gamemode = {
@@ -16,10 +19,14 @@
       users.users.${config.user.username}.extraGroups = [ "gamemode" ];
     };
 
-  homeManager.modules.desktop.home.persistence."/persist".directories = [
-    ".config/unity3d" # Unity games save here
+  homeManager.modules.desktop = {
+    home.persistence."/persist".directories = [
+      ".config/unity3d" # Unity games save here
 
-    # saves of particular games, outside any engine's default
-    ".local/share/freebirdgames"
-  ];
+      # saves of particular games, outside any engine's default
+      ".local/share/freebirdgames"
+    ];
+
+    programs.mangohud.enable = true;
+  };
 }
