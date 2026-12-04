@@ -1,4 +1,22 @@
+{ config, lib, ... }:
+let
+  servers = lib.filterAttrs (_: host: host.options ? deploy) config.flake.nixosConfigurations;
+in
 {
+  flake.deploy = {
+    user = "root";
+
+    nodes = lib.mapAttrs (
+      _: host:
+      {
+        hostname = host.config.networking.hostName;
+        profiles.system.path = host.config.system.build.toplevel;
+        sshUser = host.config.user.username;
+      }
+      // host.config.deploy
+    ) servers;
+  };
+
   nixos.modules.server =
     { lib, pkgs, ... }:
     let
@@ -18,8 +36,14 @@
       '';
     in
     {
+      options.deploy = lib.mkOption {
+        type = lib.types.lazyAttrsOf lib.types.raw;
+        default = { };
+        description = "deploy-rs node settings, merged over the ones derived from this host.";
+      };
+
       # a deploy-rs rollback runs the previous generation's hook, and that generation may be the nightly upgrade's
-      system.systemBuilderCommands = ''
+      config.system.systemBuilderCommands = ''
         ln -s ${activate} $out/deploy-rs-activate
         ln -s ${lib.getExe' pkgs.deploy-rs "activate"} $out/activate-rs
       '';
