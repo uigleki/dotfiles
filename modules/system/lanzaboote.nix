@@ -37,6 +37,7 @@ in
       environment = {
         # a missing key directory makes lanzaboote generate keys the firmware has never enrolled
         persistence."/persist".directories = [ config.boot.lanzaboote.pkiBundle ];
+
         systemPackages = [ pkgs.sbctl ];
       };
     };

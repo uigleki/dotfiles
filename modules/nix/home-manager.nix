@@ -13,7 +13,8 @@
     home = {
       inherit (config.user) stateVersion;
       preferXdgDirectories = true;
-      persistence."/cache".directories = [ ".local/state/home-manager" ]; # the previous generation, so boot restarts only changed units
+      # the previous generation, so boot restarts only changed units
+      persistence."/cache".directories = [ ".local/state/home-manager" ];
     };
 
     xdg.enable = true;

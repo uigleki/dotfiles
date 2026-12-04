@@ -4,6 +4,7 @@ let
     # kept like /persist but never snapshotted, for paths whose history is worthless or costly: rebuilt by refetching or recomputing, or churning enough to pin a copy in every snapshot
     # a churning path goes here whole when its irreplaceable part has no fixed subpath to nest in /persist, such as sources beside build outputs or saves inside game prefixes
     "/cache"
+
     "/persist" # anything else worth keeping
   ];
 in
@@ -41,6 +42,7 @@ in
       }:
       let
         inherit (config.fileSystems."/") device;
+
         deviceUnit = "${utils.escapeSystemdPath device}.device";
       in
       {
@@ -82,11 +84,11 @@ in
               "/root/.cache/nix"
               "/var/cache"
 
-              "/var/lib/systemd/coredump"
               {
                 directory = "/tmp";
                 mode = "1777";
               }
+              "/var/lib/systemd/coredump"
               {
                 directory = "/var/tmp";
                 mode = "1777";
@@ -102,13 +104,16 @@ in
               "/var/lib/lastlog"
               "/var/lib/logrotate"
               "/var/lib/machines"
-              "/var/lib/nixos" # unused under userborn; persisted so impermanence's uid/gid warning stays quiet
+              # unused under userborn; persisted so impermanence's uid/gid warning stays quiet
+              "/var/lib/nixos"
               "/var/lib/portables"
-              "/var/lib/systemd" # whole: credential.secret is created on first use and opened with O_NOFOLLOW, so a per-file symlink never holds it
+              # whole: credential.secret is created on first use and opened with O_NOFOLLOW, so a per-file symlink never holds it
+              "/var/lib/systemd"
               "/var/lib/userborn"
               # keep-sorted end
             ]
-            ++ lib.optional config.networking.dhcpcd.enable "/var/lib/dhcpcd"; # DUID, or each boot is a new DHCP client
+            # DUID, or each boot is a new DHCP client
+            ++ lib.optional config.networking.dhcpcd.enable "/var/lib/dhcpcd";
 
             files = [ "/etc/machine-id" ];
           };
@@ -140,8 +145,8 @@ in
   homeManager.modules.base =
     { lib, osConfig, ... }:
     {
-      # a Home Manager root is enabled on its own, even where its NixOS root is off
       home.persistence = lib.mkMerge [
+        # a Home Manager root is enabled on its own, even where its NixOS root is off
         (lib.genAttrs roots (root: {
           inherit (osConfig.environment.persistence.${root}) enable hideMounts;
           allowTrash = true;

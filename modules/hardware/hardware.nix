@@ -11,8 +11,7 @@
     };
 
     hardware.bluetooth.enable = true;
-    # real-time scheduling for PipeWire
-    security.rtkit.enable = true;
+    security.rtkit.enable = true; # real-time scheduling for PipeWire
 
     services = {
       fwupd.enable = true;

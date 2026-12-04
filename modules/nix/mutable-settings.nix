@@ -35,6 +35,7 @@
             {
               options = {
                 format = lib.mkOption { type = lib.types.enum (lib.attrNames merge); };
+
                 settings = lib.mkOption { inherit (formats.${config.format}) type; };
               };
             }

@@ -4,7 +4,8 @@
 
   homeManager.modules = {
     base = {
-      home.persistence."/persist".directories = [ ".local/state/lazygit" ]; # recent repos, popups already seen
+      # recent repos, popups already seen
+      home.persistence."/persist".directories = [ ".local/state/lazygit" ];
 
       programs = {
         delta = {

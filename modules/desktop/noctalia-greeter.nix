@@ -3,7 +3,9 @@
     { config, ... }:
     {
       environment.persistence = {
-        "/cache".directories = [ "/var/lib/noctalia-greeter" ]; # the shell's theme, copied again on every wallpaper change
+        # the shell's theme, copied again on every wallpaper change
+        "/cache".directories = [ "/var/lib/noctalia-greeter" ];
+
         "/persist".directories = [ "/var/lib/AccountsService" ];
       };
 

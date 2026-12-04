@@ -10,7 +10,8 @@
 
   homeManager.modules.desktop = {
     home.persistence = {
-      "/cache".directories = [ ".config/google-chrome" ]; # account sync restores it; snapshots would only keep churn
+      # account sync restores it; snapshots would only keep churn
+      "/cache".directories = [ ".config/google-chrome" ];
 
       "/persist".directories = [
         ".local/share/pki" # NSS certificates and client keys

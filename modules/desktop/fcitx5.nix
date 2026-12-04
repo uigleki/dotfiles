@@ -41,7 +41,8 @@
         };
       };
 
-      nixpkgs.config.allowUnfreePackages = [ "fcitx5-pinyin-moegirl" ]; # dictionary data is CC BY-NC-SA
+      # dictionary data is CC BY-NC-SA
+      nixpkgs.config.allowUnfreePackages = [ "fcitx5-pinyin-moegirl" ];
     };
 
   homeManager.modules.desktop.home.persistence."/persist".directories = [

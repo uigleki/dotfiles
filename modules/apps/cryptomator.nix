@@ -17,6 +17,7 @@ in
       # the same file holds the vault list and window geometry
       mutableSettings."${configDir}/settings.json" = {
         format = "json";
+
         settings = {
           autoCloseVaults = true;
           showTrayIcon = false;

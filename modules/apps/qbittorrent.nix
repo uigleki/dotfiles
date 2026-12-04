@@ -11,6 +11,7 @@ let
       "Session\\AutoBanUnknownPeer" = true;
       "Session\\Port" = port;
     };
+
     LegalNotice.Accepted = true;
   };
 in

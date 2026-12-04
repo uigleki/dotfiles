@@ -3,7 +3,9 @@
     { pkgs, ... }:
     {
       environment = {
-        persistence."/persist".directories = [ "/var/lib/btrfs" ]; # scrub progress, to resume and report
+        # scrub progress, to resume and report
+        persistence."/persist".directories = [ "/var/lib/btrfs" ];
+
         systemPackages = [ pkgs.e2fsprogs ]; # chattr/lsattr, only auto-added for ext filesystems
       };
 

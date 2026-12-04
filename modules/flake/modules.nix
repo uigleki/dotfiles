@@ -44,6 +44,7 @@ in
 {
   options = {
     nixos.modules = lib.genAttrs names option;
+
     homeManager.modules = lib.genAttrs names option;
   };
 

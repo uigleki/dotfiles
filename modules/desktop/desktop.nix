@@ -44,12 +44,12 @@ in
 
       "/persist".directories = [
         ".config/dconf" # settings of GTK apps
-        "Desktop"
-        "Documents"
         {
           directory = ".local/share/keyrings";
           mode = "0700";
         }
+        "Desktop"
+        "Documents"
         "Music"
         "Pictures"
         "Public"
@@ -59,11 +59,9 @@ in
     };
 
     xdg = {
-      # defaults are declared in each app's module
-      mimeApps.enable = true;
+      mimeApps.enable = true; # defaults are declared in each app's module
       terminal-exec.enable = true;
-      # keeps the default English names under any login locale
-      userDirs.enable = true;
+      userDirs.enable = true; # keeps the default English names under any login locale
     };
   };
 }

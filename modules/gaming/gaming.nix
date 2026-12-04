@@ -13,7 +13,8 @@
           settings.general.renice = 10;
         };
 
-        gamescope.enable = true; # no capSysNice: it fails inside Heroic's and Steam's bwrap: "failed to inherit capabilities"
+        # no capSysNice: it fails inside Heroic's and Steam's bwrap: "failed to inherit capabilities"
+        gamescope.enable = true;
       };
 
       users.users.${config.user.username}.extraGroups = [ "gamemode" ];

@@ -49,7 +49,7 @@ in
 
         helix.settings.theme = "catppuccin_latte"; # :theme
         herdr.settings.theme.name = "catppuccin-latte";
-        kitty.themeFile = "Catppuccin-Latte"; # https://github.com/kovidgoyal/kitty-themes/tree/master/themes
+        kitty.themeFile = "Catppuccin-Latte"; # kitty +kitten themes
         mpv.config.include = "${inputs.catppuccin-mpv}/themes/latte/mauve.conf";
 
         starship.settings = {

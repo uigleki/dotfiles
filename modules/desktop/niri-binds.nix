@@ -14,6 +14,15 @@ let
   whenLocked = withProps { allow-when-locked = true; };
   throttled = withProps { cooldown-ms = 150; };
 
+  media =
+    action:
+    once (
+      whenLocked (noctalia [
+        "media"
+        action
+      ])
+    );
+
   directions = {
     Left = "left";
     Down = "down";
@@ -94,30 +103,10 @@ in
       "XF86AudioMicMute" = once (whenLocked (noctalia [ "mic-mute" ]));
       "XF86MonBrightnessUp" = whenLocked (noctalia [ "brightness-up" ]);
       "XF86MonBrightnessDown" = whenLocked (noctalia [ "brightness-down" ]);
-      "XF86AudioPlay" = once (
-        whenLocked (noctalia [
-          "media"
-          "toggle"
-        ])
-      );
-      "XF86AudioStop" = once (
-        whenLocked (noctalia [
-          "media"
-          "stop"
-        ])
-      );
-      "XF86AudioPrev" = once (
-        whenLocked (noctalia [
-          "media"
-          "previous"
-        ])
-      );
-      "XF86AudioNext" = once (
-        whenLocked (noctalia [
-          "media"
-          "next"
-        ])
-      );
+      "XF86AudioPlay" = media "toggle";
+      "XF86AudioStop" = media "stop";
+      "XF86AudioPrev" = media "previous";
+      "XF86AudioNext" = media "next";
 
       "Mod+O" = once { toggle-overview = { }; };
       "Mod+Q" = once { close-window = { }; };

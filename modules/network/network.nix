@@ -41,8 +41,10 @@ in
 
         dnscrypt-proxy = {
           enable = true;
+
           settings = {
             require_dnssec = true;
+
             # the lowest-latency pick may egress far away, sending CDNs to distant nodes
             server_names = [
               "cloudflare"

@@ -9,6 +9,7 @@
     }:
     let
       inherit (config.programs.claude-code) configDir;
+
       jq = lib.getExe pkgs.jq;
 
       # prek needs .pre-commit-config.yaml in each worktree
@@ -130,10 +131,8 @@
         };
 
         git.ignores = [
-          # Claude Code adds it on first writing the file
-          "**/.claude/settings.local.json"
-          # Claude Code adds it only once a scheduled task runs
-          "**/.claude/worktrees/"
+          "**/.claude/settings.local.json" # Claude Code adds it on first writing the file
+          "**/.claude/worktrees/" # Claude Code adds it only once a scheduled task runs
         ];
       };
     };

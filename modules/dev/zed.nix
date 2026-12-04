@@ -5,7 +5,8 @@
       inherit (osConfig.fonts.fontconfig) defaultFonts;
     in
     {
-      home.persistence."/cache".directories = [ ".local/share/zed" ]; # downloads and workspace state; settings come from Nix
+      # downloads and workspace state; settings come from Nix
+      home.persistence."/cache".directories = [ ".local/share/zed" ];
 
       programs.zed-editor = {
         enable = true;

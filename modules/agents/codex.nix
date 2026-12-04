@@ -23,8 +23,7 @@
       programs.codex = {
         enable = true;
         package = null;
-        # the same file holds project trust
-        mutableSettings = true;
+        mutableSettings = true; # the same file holds project trust
 
         settings = {
           # retuned often

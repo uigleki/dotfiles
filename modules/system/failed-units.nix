@@ -26,8 +26,8 @@
       };
     in
     {
+      # repeats until the failure is fixed or cleared with systemctl reset-failed
       systemd.user = {
-        # repeats until the failure is fixed or cleared with systemctl reset-failed
         services.failed-units = {
           Unit.Description = "Notify about failed units";
 

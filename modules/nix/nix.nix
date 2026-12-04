@@ -32,5 +32,6 @@
     systemd.tmpfiles.settings.remove-channels."/nix/var/nix/profiles/per-user/root/channels*".R = { };
   };
 
-  homeManager.modules.base.home.persistence."/persist".directories = [ ".local/share/nix" ]; # repl history
+  # repl history
+  homeManager.modules.base.home.persistence."/persist".directories = [ ".local/share/nix" ];
 }

@@ -11,10 +11,8 @@
 
       git.ignores = [
         ".direnv/"
-        # written by git-hooks.nix dev shells
-        "/.pre-commit-config.yaml"
-        # every dev shell runs rumdl
-        ".rumdl_cache/"
+        "/.pre-commit-config.yaml" # written by git-hooks.nix dev shells
+        ".rumdl_cache/" # every dev shell runs rumdl
       ];
     };
   };

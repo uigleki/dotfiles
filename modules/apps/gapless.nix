@@ -11,15 +11,14 @@ in
       ...
     }:
     let
-      music = config.xdg.userDirs.music;
+      inherit (config.xdg.userDirs) music;
     in
     {
       dconf.settings."com/github/neithern/g4music" = {
         monitor-changes = true;
         music-dir = "file://${music}";
         play-background = true;
-        # track, not album: folders mix songs from different releases
-        replay-gain = lib.hm.gvariant.mkUint32 1;
+        replay-gain = lib.hm.gvariant.mkUint32 1; # track, not album: folders mix releases
         rotate-cover = false;
       };
 
@@ -45,8 +44,7 @@ in
             DualMono = true;
             ID3v2Version = 4;
             MaxPeakLevel = -1;
-            # as loud as YouTube and Spotify, which the music alternates with
-            TargetLoudness = -14;
+            TargetLoudness = -14; # as loud as YouTube and Spotify, which the music alternates with
             TruePeak = true;
           };
         };

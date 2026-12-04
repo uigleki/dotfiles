@@ -2,7 +2,8 @@
   homeManager.modules.desktop =
     { config, ... }:
     {
-      home.persistence."/cache".directories = [ ".config/mozilla" ]; # account sync restores it; snapshots would only keep churn
+      # account sync restores it; snapshots would only keep churn
+      home.persistence."/cache".directories = [ ".config/mozilla" ];
 
       programs.firefox = {
         enable = true;

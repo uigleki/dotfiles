@@ -1,6 +1,7 @@
 { config, ... }:
 let
   inherit (config) user;
+
   barPosition = "bottom";
 
   lockscreenClock = rec {
@@ -9,8 +10,7 @@ let
     # cx and cy scale from this size to the actual output
     placement_width = 1920;
     placement_height = 1080;
-    # clocks have no font size; the content is scaled to fit this box
-    box_width = 800;
+    box_width = 800; # clocks have no font size; the content is scaled to fit this box
 
     settings = {
       background = false;
@@ -29,7 +29,8 @@ in
     {
       home = {
         packages = [ pkgs.adw-gtk3 ]; # the gtk templates select this theme
-        persistence."/persist".directories = [ ".local/state/noctalia" ]; # settings, clipboard and notification history
+        # settings, clipboard and notification history
+        persistence."/persist".directories = [ ".local/state/noctalia" ];
       };
 
       programs.noctalia = {

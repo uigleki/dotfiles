@@ -11,9 +11,9 @@ in
 
         persistence = {
           "/cache".directories = [
+            "${configDir}/tools" # Wine, Proton and DXVK builds
             ".local/share/umu" # the Steam Runtime that Heroic runs Proton in
             ".local/state/Heroic" # launch logs
-            "${configDir}/tools" # Wine, Proton and DXVK builds
             "Games" # Heroic's install directory
           ];
 
@@ -25,6 +25,7 @@ in
       mutableSettings = {
         "${configDir}/config.json" = {
           format = "json";
+
           settings.defaultSettings = {
             inherit language;
             addStartMenuShortcuts = true;
@@ -38,6 +39,7 @@ in
         # the frontend and Epic's --language read the language from here, not from config.json
         "${configDir}/store/config.json" = {
           format = "json";
+
           settings = {
             inherit language;
             theme = "nord-light";
