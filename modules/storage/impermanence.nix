@@ -113,7 +113,7 @@ in
               # keep-sorted end
             ]
             # DUID, or each boot is a new DHCP client
-            ++ lib.optional config.networking.dhcpcd.enable "/var/lib/dhcpcd";
+            ++ lib.optional (config.systemd.services ? dhcpcd) "/var/lib/dhcpcd";
 
             files = [ "/etc/machine-id" ];
           };
