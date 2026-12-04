@@ -4,6 +4,7 @@ let
 in
 {
   flake.deploy = {
+    interactiveSudo = true;
     user = "root";
 
     nodes = lib.mapAttrs (

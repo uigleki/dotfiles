@@ -20,8 +20,6 @@ in
           }
         ];
 
-        security.sudo.wheelNeedsPassword = false;
-
         users.users.${config.user.username} = {
           inherit (user) uid;
           isNormalUser = true;
