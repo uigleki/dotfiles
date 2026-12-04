@@ -29,12 +29,6 @@
     in
     {
       options.mutableSettings = lib.mkOption {
-        default = { };
-        description = ''
-          Settings merged into files the application also writes, keyed by path relative to the home directory.
-          Declared keys win and undeclared keys stay writable, so a key removed here
-          stays in the file until deleted by hand.
-        '';
         type = lib.types.attrsOf (
           lib.types.submodule (
             { config, ... }:
@@ -46,6 +40,12 @@
             }
           )
         );
+        default = { };
+        description = ''
+          Settings merged into files the application also writes, keyed by path relative to the home directory.
+          Declared keys win and undeclared keys stay writable, so a key removed here
+          stays in the file until deleted by hand.
+        '';
       };
 
       config.home.activation.mutableSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
