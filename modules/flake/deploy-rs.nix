@@ -1,24 +1,6 @@
 { config, lib, ... }:
 let
-  servers = lib.filterAttrs (_: host: host.options ? deploy) config.flake.nixosConfigurations;
-in
-{
-  flake.deploy = {
-    interactiveSudo = true;
-    user = "root";
-
-    nodes = lib.mapAttrs (
-      _: host:
-      {
-        hostname = host.config.networking.hostName;
-        profiles.system.path = host.config.system.build.toplevel;
-        sshUser = host.config.user.username;
-      }
-      // host.config.deploy
-    ) servers;
-  };
-
-  nixos.modules.server =
+  hooks =
     { lib, pkgs, ... }:
     let
       # the mode variables are set by deploy-rs's activate binary and specified only in its source
@@ -37,16 +19,39 @@ in
       '';
     in
     {
-      options.deploy = lib.mkOption {
-        type = lib.types.lazyAttrsOf lib.types.raw;
-        default = { };
-        description = "deploy-rs node settings, merged over the ones derived from this host.";
-      };
-
       # a deploy-rs rollback runs the previous generation's hook, and that generation may be the nightly upgrade's
-      config.system.systemBuilderCommands = ''
+      system.systemBuilderCommands = ''
         ln -s ${activate} $out/deploy-rs-activate
         ln -s ${lib.getExe' pkgs.deploy-rs "activate"} $out/activate-rs
       '';
     };
+in
+{
+  options.deploy.nodes = lib.mkOption {
+    type = lib.types.lazyAttrsOf (lib.types.lazyAttrsOf lib.types.raw);
+    default = { };
+    description = "deploy-rs node settings by host name, merged over the ones derived from that host.";
+  };
+
+  config = {
+    flake.deploy = {
+      interactiveSudo = true;
+      user = "root";
+
+      nodes = lib.mapAttrs (
+        name: settings:
+        let
+          host = config.flake.nixosConfigurations.${name};
+        in
+        {
+          hostname = host.config.networking.hostName;
+          profiles.system.path = host.config.system.build.toplevel;
+          sshUser = host.config.user.username;
+        }
+        // settings
+      ) config.deploy.nodes;
+    };
+
+    nixos.configurations = lib.mapAttrs (_: _: hooks) config.deploy.nodes;
+  };
 }

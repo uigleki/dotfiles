@@ -3,6 +3,8 @@ let
   nixos = config.nixos.modules;
 in
 {
+  deploy.nodes.nazuna.remoteBuild = true; # the desktop cannot build aarch64
+
   nixos.configurations.nazuna = {
     imports = with nixos; [
       ./_hardware-configuration.nix
@@ -18,7 +20,6 @@ in
       loader.timeout = 0;
     };
 
-    deploy.remoteBuild = true; # the desktop cannot build aarch64
     disko.devices.disk.main.device = "/dev/sda";
   };
 }
