@@ -19,8 +19,6 @@ in
       };
     };
 
-  # build times nix-output-monitor estimates from
-  homeManager.modules.base.home.persistence."/cache".directories = [
-    ".local/state/nix-output-monitor"
-  ];
+  # build times rom, nh's build monitor, estimates from
+  homeManager.modules.base.home.persistence."/cache".directories = [ ".local/state/rom" ];
 }
