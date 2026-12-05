@@ -7,7 +7,6 @@ in
 
   nixos.configurations.nazuna = {
     imports = with nixos; [
-      ./_hardware-configuration.nix
       auto-upgrade
       disko-btrfs
       impermanence
@@ -21,5 +20,6 @@ in
     };
 
     disko.devices.disk.main.device = "/dev/sda";
+    hardware.facter.reportPath = ./nazuna.facter.json;
   };
 }

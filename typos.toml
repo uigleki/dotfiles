@@ -4,3 +4,12 @@ extend-ignore-re = [
   # Nix's own spelling of the option
   "\\bauto-optimise-store\\b",
 ]
+
+[default.extend-words]
+facter = "facter"
+
+[files]
+extend-exclude = [
+  # generated hardware reports
+  "*.facter.json",
+]

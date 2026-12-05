@@ -5,7 +5,6 @@ in
 {
   nixos.configurations.akira = {
     imports = with nixos; [
-      ./_hardware-configuration.nix
       desktop
       disko-btrfs-luks
       impermanence
@@ -20,6 +19,7 @@ in
 
     boot.loader.timeout = 1;
     disko.devices.disk.main.device = "/dev/nvme0n1";
+    hardware.facter.reportPath = ./akira.facter.json;
 
     hardware.nvidia = {
       powerManagement.finegrained = true;
