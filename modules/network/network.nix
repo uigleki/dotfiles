@@ -2,6 +2,8 @@ let
   bufferSize = 16 * 1024 * 1024; # bytes
 in
 {
+  nixos.modules.server.networking.useNetworkd = true;
+
   nixos.modules.network =
     { config, ... }:
     {
@@ -18,15 +20,15 @@ in
       environment.persistence."/persist".directories = [ config.services.chrony.directory ];
 
       networking = {
-        # keep DHCP and NetworkManager from overriding dnscrypt-proxy in resolv.conf
-        dhcpcd.extraConfig = "nohook resolv.conf";
-        networkmanager.dns = "none";
-
         firewall.enable = true; # pinned: a flip would expose every listening port
+        networkmanager.dns = "none"; # keep NetworkManager from overriding dnscrypt-proxy in resolv.conf
         nftables.enable = true;
       };
 
       services = {
+        # networkd turns it on, and it would also query the DHCP-provided servers alongside dnscrypt-proxy
+        resolved.enable = false;
+
         chrony = {
           enable = true;
           enableNTS = true;
