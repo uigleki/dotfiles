@@ -116,6 +116,21 @@
         "type": "github"
       }
     },
+    "flake-file": {
+      "locked": {
+        "lastModified": 1796241694,
+        "narHash": "sha256-AShOpvtpN9K0AfevWIlV6yjnL6Nb2tUsp4gjPVqs6t8=",
+        "owner": "denful",
+        "repo": "flake-file",
+        "rev": "14e9d8273253aaa23477b3b2ac039db6922f307a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "denful",
+        "repo": "flake-file",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -182,13 +197,13 @@
       "locked": {
         "lastModified": 1788467110,
         "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
-        "owner": "vic",
+        "owner": "denful",
         "repo": "import-tree",
         "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
         "type": "github"
       },
       "original": {
-        "owner": "vic",
+        "owner": "denful",
         "repo": "import-tree",
         "type": "github"
       }
@@ -322,6 +337,7 @@
         "catppuccin-starship": "catppuccin-starship",
         "disko": "disko",
         "eza-themes": "eza-themes",
+        "flake-file": "flake-file",
         "flake-parts": "flake-parts",
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",

@@ -8,6 +8,38 @@ let
   };
 in
 {
+  flake-file.inputs = {
+    catppuccin-bottom = {
+      url = "github:catppuccin/bottom";
+      flake = false;
+    };
+
+    catppuccin-lazygit = {
+      url = "github:catppuccin/lazygit";
+      flake = false;
+    };
+
+    catppuccin-mpv = {
+      url = "github:catppuccin/mpv";
+      flake = false;
+    };
+
+    catppuccin-starship = {
+      url = "github:catppuccin/starship";
+      flake = false;
+    };
+
+    eza-themes = {
+      url = "github:eza-community/eza-themes";
+      flake = false;
+    };
+
+    yazi-flavors = {
+      url = "github:yazi-rs/flavors";
+      flake = false;
+    };
+  };
+
   homeManager.modules.desktop.programs.noctalia.settings.theme = {
     builtin = "Catppuccin";
     mode = "light";

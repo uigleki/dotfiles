@@ -1,5 +1,10 @@
 { config, inputs, ... }:
 {
+  flake-file.inputs.home-manager = {
+    url = "github:nix-community/home-manager/release-26.11";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   nixos.modules.base = {
     imports = [ inputs.home-manager.nixosModules.home-manager ];
 

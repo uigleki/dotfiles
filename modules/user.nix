@@ -28,7 +28,7 @@
   };
 
   config.user = {
-    # retuned often: bumped by hand after the release inputs in flake.nix, once the defaults it gates change nothing here;
+    # retuned often: bumped by hand after the nixpkgs and home-manager release inputs, once the defaults it gates change nothing here;
     # no host runs services whose data depends on it
     stateVersion = "26.11";
 

@@ -7,6 +7,7 @@ A NixOS and home-manager configuration flake.
 ## Commands
 
 - Verify an edit: `prek run --files <file>` — the same hooks the commit will run.
+- Regenerate `flake.nix` after changing any `flake-file.inputs`: `nix run .#write-flake` — `flake.nix` is generated; `nix flake check` fails while it is stale.
 - Eval a host without building it: `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath`
   - Hosts importing `auto-upgrade` change drvPath on every edit, since it embeds the flake source.
 

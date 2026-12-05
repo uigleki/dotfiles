@@ -1,5 +1,10 @@
 { inputs, ... }:
 {
+  flake-file.inputs.nix-index-database = {
+    url = "github:nix-community/nix-index-database";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   nixos.modules.base = {
     # the package picked when several provide a command
     preservation.preserveAt."/persist".users.root.directories = [ ".local/state/comma" ];

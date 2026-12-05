@@ -3,6 +3,13 @@ let
   nixos = config.nixos.modules;
 in
 {
+  # retuned often: pinned release tag
+  # no binary cache serves lzbt; pinned to a tag and on its own nixpkgs, it rebuilds only when the tag moves
+  flake-file.inputs.lanzaboote = {
+    url = "github:nix-community/lanzaboote/v1.2.0";
+    inputs.pre-commit.follows = "";
+  };
+
   nixos.modules.secure-boot =
     {
       config,

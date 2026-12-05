@@ -9,6 +9,8 @@ let
   ];
 in
 {
+  flake-file.inputs.preservation.url = "github:nix-community/preservation";
+
   nixos.modules = {
     base =
       { config, lib, ... }:

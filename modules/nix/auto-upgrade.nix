@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
 {
   nixos.modules.auto-upgrade.system.autoUpgrade = {
     enable = true;
@@ -8,7 +8,7 @@
     flags = [
       "--override-input"
       "nixpkgs"
-      (import "${inputs.self}/flake.nix").inputs.nixpkgs.url
+      config.flake-file.inputs.nixpkgs.url
     ];
 
     flake = inputs.self.outPath;

@@ -1,5 +1,14 @@
 { inputs, ... }:
 {
+  flake-file.inputs.nixos-wsl = {
+    url = "github:nix-community/NixOS-WSL/main"; # TODO: move to release-26.11 once it is cut
+
+    inputs = {
+      nixpkgs.follows = "nixpkgs";
+      flake-compat.follows = "";
+    };
+  };
+
   nixos.modules.wsl =
     { config, pkgs, ... }:
     {
