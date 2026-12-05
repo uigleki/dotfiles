@@ -1,4 +1,7 @@
 { config, ... }:
+let
+  inherit (config) user;
+in
 {
   nixos.modules.base.programs.git.enable = true;
 
@@ -62,9 +65,26 @@
       };
     };
 
-    desktop.programs.git.settings.user = {
-      name = config.user.gitName;
-      email = config.user.gitEmail;
-    };
+    desktop =
+      { config, lib, ... }:
+      {
+        programs.git = {
+          settings.user = {
+            name = user.gitName;
+            email = user.gitEmail;
+          };
+
+          signing = {
+            allowedSigners = lib.concatMapStrings (key: ''
+              ${user.gitEmail} namespaces="git" ${key}
+            '') user.sshKeys;
+
+            format = "ssh";
+            # the public key, so ssh-keygen signs through the agent holding the unlocked private key
+            key = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
+            signByDefault = true;
+          };
+        };
+      };
   };
 }
