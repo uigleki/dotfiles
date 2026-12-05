@@ -31,19 +31,26 @@ in
     };
 
   homeManager.modules.desktop = {
-    home.persistence = {
+    home.preservation = {
       "/cache".directories = [
         "Downloads"
 
         # launchers and icons that installers such as Steam and Wine write
         ".local/share/applications"
         ".local/share/icons"
-        ".local/share/mime"
+        {
+          directory = ".local/share/mime";
+          mode = "0700";
+        }
         ".local/share/vulkan"
       ];
 
       "/persist".directories = [
-        ".config/dconf" # settings of GTK apps
+        # settings of GTK apps
+        {
+          directory = ".config/dconf";
+          mode = "0700";
+        }
         {
           directory = ".local/share/keyrings";
           mode = "0700";

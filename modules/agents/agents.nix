@@ -17,7 +17,7 @@
           # keep-sorted end
         ];
 
-        persistence = {
+        preservation = {
           "/cache".directories = [
             ".local/bin" # coding agents update themselves and link their binaries here
             ".local/share/pnpm"

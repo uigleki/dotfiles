@@ -1,6 +1,6 @@
 {
   homeManager.modules.base = {
-    home.persistence."/persist".directories = [ ".local/share/direnv" ]; # the allowed .envrc hashes
+    home.preservation."/persist".directories = [ ".local/share/direnv" ]; # the allowed .envrc hashes
 
     programs = {
       direnv = {

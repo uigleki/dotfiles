@@ -21,7 +21,7 @@
     };
 
   homeManager.modules.desktop = {
-    home.persistence."/persist".directories = [
+    home.preservation."/persist".directories = [
       ".config/unity3d" # Unity games save here
 
       # saves of particular games, outside any engine's default

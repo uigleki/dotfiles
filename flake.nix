@@ -45,21 +45,13 @@
 
     import-tree.url = "github:vic/import-tree";
 
-    impermanence = {
-      url = "github:nix-community/impermanence";
-
-      inputs = {
-        nixpkgs.follows = "";
-        home-manager.follows = "";
-      };
-    };
-
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    preservation.url = "github:nix-community/preservation";
     systems.url = "github:nix-systems/default";
 
     # Catppuccin Latte ports

@@ -3,7 +3,7 @@
     { config, lib, ... }:
     {
       home = {
-        persistence."/persist".directories = [
+        preservation."/persist".directories = [
           ".config/fish" # universal variables
           ".local/share/fish"
         ];

@@ -3,7 +3,7 @@
     { config, ... }:
     {
       # account sync restores it; snapshots would only keep churn
-      home.persistence."/cache".directories = [ ".config/mozilla" ];
+      home.preservation."/cache".directories = [ ".config/mozilla" ];
 
       programs.firefox = {
         enable = true;

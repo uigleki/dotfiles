@@ -34,11 +34,9 @@ in
         loader.systemd-boot.enable = lib.mkForce false;
       };
 
-      environment = {
-        # a missing key directory makes lanzaboote generate keys the firmware has never enrolled
-        persistence."/persist".directories = [ config.boot.lanzaboote.pkiBundle ];
+      environment.systemPackages = [ pkgs.sbctl ];
 
-        systemPackages = [ pkgs.sbctl ];
-      };
+      # a missing key directory makes lanzaboote generate keys the firmware has never enrolled
+      preservation.preserveAt."/persist".directories = [ config.boot.lanzaboote.pkiBundle ];
     };
 }

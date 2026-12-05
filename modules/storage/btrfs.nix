@@ -2,12 +2,10 @@
   nixos.modules.btrfs =
     { pkgs, ... }:
     {
-      environment = {
-        # scrub progress, to resume and report
-        persistence."/persist".directories = [ "/var/lib/btrfs" ];
+      environment.systemPackages = [ pkgs.e2fsprogs ]; # chattr/lsattr, only auto-added for ext filesystems
 
-        systemPackages = [ pkgs.e2fsprogs ]; # chattr/lsattr, only auto-added for ext filesystems
-      };
+      # scrub progress, to resume and report
+      preservation.preserveAt."/persist".directories = [ "/var/lib/btrfs" ];
 
       services.btrfs.autoScrub.enable = true;
 

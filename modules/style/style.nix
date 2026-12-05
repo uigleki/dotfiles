@@ -23,10 +23,10 @@
       };
 
       # file dialog history; Qt replaces it by rename, which a bind-mounted file refuses
-      home.persistence."/persist".files = [
+      home.preservation."/persist".files = [
         {
           file = ".config/QtProject.conf";
-          method = "symlink";
+          how = "symlink";
         }
       ];
 

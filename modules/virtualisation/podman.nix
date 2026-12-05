@@ -5,10 +5,9 @@ in
   nixos.modules.base =
     { pkgs, ... }:
     {
-      environment = {
-        persistence."/cache".directories = [ "/var/lib/containers" ];
-        systemPackages = [ pkgs.podman-compose ];
-      };
+      environment.systemPackages = [ pkgs.podman-compose ];
+
+      preservation.preserveAt."/cache".directories = [ "/var/lib/containers" ];
 
       virtualisation.podman = {
         enable = true;
@@ -20,7 +19,12 @@ in
   homeManager.modules.base = {
     home = {
       inherit sessionVariables;
-      persistence."/cache".directories = [ ".local/share/containers" ];
+      preservation."/cache".directories = [
+        {
+          directory = ".local/share/containers";
+          mode = "0700";
+        }
+      ];
     };
 
     systemd.user = { inherit sessionVariables; };

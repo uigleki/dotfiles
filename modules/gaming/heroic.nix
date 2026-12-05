@@ -9,7 +9,7 @@ in
       home = {
         packages = [ pkgs.heroic ];
 
-        persistence = {
+        preservation = {
           "/cache".directories = [
             "${configDir}/tools" # Wine, Proton and DXVK builds
             ".local/share/umu" # the Steam Runtime that Heroic runs Proton in

@@ -13,5 +13,5 @@
     services.xserver.videoDrivers = [ "nvidia" ];
   };
 
-  homeManager.modules.nvidia.home.persistence."/persist".files = [ ".nvidia-settings-rc" ];
+  homeManager.modules.nvidia.home.preservation."/persist".files = [ ".nvidia-settings-rc" ];
 }

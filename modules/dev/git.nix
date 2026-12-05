@@ -8,7 +8,12 @@ in
   homeManager.modules = {
     base = {
       # recent repos, popups already seen
-      home.persistence."/persist".directories = [ ".local/state/lazygit" ];
+      home.preservation."/persist".directories = [
+        {
+          directory = ".local/state/lazygit";
+          mode = "0700";
+        }
+      ];
 
       programs = {
         delta = {

@@ -22,7 +22,7 @@ in
   homeManager.modules.desktop =
     { lib, pkgs, ... }:
     {
-      home.persistence."/persist".directories = [ ".local/state/mpv" ]; # watch-later positions
+      home.preservation."/persist".directories = [ ".local/state/mpv" ]; # watch-later positions
 
       programs.mpv = {
         enable = true;

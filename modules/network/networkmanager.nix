@@ -2,8 +2,11 @@
   nixos.modules.desktop =
     { config, ... }:
     {
-      environment.persistence."/persist".directories = [
-        "/etc/NetworkManager/system-connections"
+      preservation.preserveAt."/persist".directories = [
+        {
+          directory = "/etc/NetworkManager/system-connections";
+          mode = "0700";
+        }
         "/var/lib/NetworkManager"
       ];
 

@@ -8,7 +8,7 @@ in
       home = {
         packages = [ pkgs.cryptomator ];
 
-        persistence."/persist".directories = [
+        preservation."/persist".directories = [
           configDir
           ".local/share/Cryptomator"
         ];

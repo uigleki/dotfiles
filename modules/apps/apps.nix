@@ -19,7 +19,7 @@
           # keep-sorted end
         ];
 
-        persistence."/persist".directories = [ ".config/FreeFileSync" ];
+        preservation."/persist".directories = [ ".config/FreeFileSync" ];
       };
 
       xdg.mimeApps = {

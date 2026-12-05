@@ -13,7 +13,7 @@
           force = true;
         };
 
-        persistence."/persist".directories = [
+        preservation."/persist".directories = [
           ".config/herdr" # sessions and logs beside the declared config
           ".local/state/herdr"
         ];

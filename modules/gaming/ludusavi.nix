@@ -5,7 +5,7 @@ in
 {
   homeManager.modules.desktop = {
     # the downloaded manifest of save locations
-    home.persistence."/cache".directories = [ ".config/ludusavi" ];
+    home.preservation."/cache".directories = [ ".config/ludusavi" ];
 
     services.ludusavi = {
       enable = true;

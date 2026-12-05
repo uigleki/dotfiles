@@ -7,8 +7,8 @@ in
     imports = with nixos; [
       desktop
       disko-btrfs-luks
-      impermanence
       nvidia
+      preservation
       snapshots
       tpm-unlock
 

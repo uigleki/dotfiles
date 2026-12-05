@@ -34,7 +34,12 @@ in
         packages = [ pkgs.nautilus ];
 
         # per-file metadata, e.g. custom icons
-        persistence."/persist".directories = [ ".local/share/gvfs-metadata" ];
+        preservation."/persist".directories = [
+          {
+            directory = ".local/share/gvfs-metadata";
+            mode = "0700";
+          }
+        ];
       };
 
       xdg.mimeApps.defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";

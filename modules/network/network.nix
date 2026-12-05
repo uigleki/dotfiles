@@ -17,7 +17,14 @@ in
         # keep-sorted end
       };
 
-      environment.persistence."/persist".directories = [ config.services.chrony.directory ];
+      preservation.preserveAt."/persist".directories = [
+        {
+          directory = config.services.chrony.directory;
+          user = "chrony";
+          group = "chrony";
+          mode = "0750";
+        }
+      ];
 
       networking = {
         firewall.enable = true; # pinned: a flip would expose every listening port

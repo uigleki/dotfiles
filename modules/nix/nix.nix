@@ -33,5 +33,5 @@
   };
 
   # repl history
-  homeManager.modules.base.home.persistence."/persist".directories = [ ".local/share/nix" ];
+  homeManager.modules.base.home.preservation."/persist".directories = [ ".local/share/nix" ];
 }

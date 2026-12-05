@@ -45,8 +45,16 @@
       nixpkgs.config.allowUnfreePackages = [ "fcitx5-pinyin-moegirl" ];
     };
 
-  homeManager.modules.desktop.home.persistence."/persist".directories = [
-    ".config/mozc" # learned conversions
-    ".local/share/fcitx5" # learned pinyin and user dictionaries
+  homeManager.modules.desktop.home.preservation."/persist".directories = [
+    # learned conversions
+    {
+      directory = ".config/mozc";
+      mode = "0700";
+    }
+    # learned pinyin and user dictionaries
+    {
+      directory = ".local/share/fcitx5";
+      mode = "0700";
+    }
   ];
 }

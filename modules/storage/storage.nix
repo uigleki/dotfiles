@@ -1,7 +1,7 @@
 {
   nixos.modules.desktop = {
     boot.supportedFilesystems = [ "ntfs" ];
-    environment.persistence."/persist".directories = [ "/var/lib/udisks2" ];
+    preservation.preserveAt."/persist".directories = [ "/var/lib/udisks2" ];
 
     services = {
       smartd = {

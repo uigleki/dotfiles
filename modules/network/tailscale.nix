@@ -3,7 +3,12 @@
     network =
       { config, lib, ... }:
       {
-        environment.persistence."/persist".directories = [ "/var/lib/tailscale" ];
+        preservation.preserveAt."/persist".directories = [
+          {
+            directory = "/var/lib/tailscale";
+            mode = "0700";
+          }
+        ];
 
         services.tailscale = {
           enable = true;

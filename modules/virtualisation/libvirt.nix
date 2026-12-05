@@ -2,8 +2,13 @@
   nixos.modules.desktop =
     { config, ... }:
     {
-      environment.persistence = {
-        "/cache".directories = [ "/var/lib/libvirt/images" ];
+      preservation.preserveAt = {
+        "/cache".directories = [
+          {
+            directory = "/var/lib/libvirt/images";
+            mode = "0711";
+          }
+        ];
 
         "/persist".directories = [
           "/var/lib/libvirt"

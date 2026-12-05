@@ -9,7 +9,7 @@ in
     imports = with nixos; [
       auto-upgrade
       disko-btrfs
-      impermanence
+      preservation
       server
       systemd-boot
     ];

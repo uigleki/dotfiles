@@ -4,8 +4,8 @@ let
 in
 {
   nixos.modules.snapshots = {
-    # btrbk reaches system state only through impermanence's binds into /persist
-    imports = [ nixos.impermanence ];
+    # btrbk reaches system state only through what preservation keeps in /persist
+    imports = [ nixos.preservation ];
 
     services.btrbk.instances.btrbk = {
       onCalendar = "hourly";

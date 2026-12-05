@@ -30,7 +30,12 @@ in
       home = {
         packages = [ pkgs.adw-gtk3 ]; # the gtk templates select this theme
         # settings, clipboard and notification history
-        persistence."/persist".directories = [ ".local/state/noctalia" ];
+        preservation."/persist".directories = [
+          {
+            directory = ".local/state/noctalia";
+            mode = "0700";
+          }
+        ];
       };
 
       programs.noctalia = {

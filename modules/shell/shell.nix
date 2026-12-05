@@ -11,7 +11,7 @@
     };
 
   homeManager.modules.base = {
-    home.persistence."/persist".directories = [ ".local/share/zoxide" ];
+    home.preservation."/persist".directories = [ ".local/share/zoxide" ];
 
     programs = {
       bat.enable = true;

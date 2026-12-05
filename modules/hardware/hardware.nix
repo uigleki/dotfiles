@@ -1,11 +1,18 @@
 {
   nixos.modules.desktop = {
-    environment.persistence = {
+    preservation.preserveAt = {
       "/cache".directories = [ "/var/lib/upower" ]; # battery history, rewritten whole on every save
 
       "/persist".directories = [
-        "/var/lib/bluetooth"
-        "/var/lib/fwupd"
+        {
+          directory = "/var/lib/bluetooth";
+          mode = "0700";
+        }
+        {
+          directory = "/var/lib/fwupd";
+          user = "fwupd-refresh";
+          group = "fwupd-refresh";
+        }
         "/var/lib/power-profiles-daemon"
       ];
     };
@@ -20,7 +27,11 @@
     };
   };
 
-  homeManager.modules.desktop.home.persistence."/persist".directories = [
-    ".local/state/wireplumber" # volumes and default devices
+  homeManager.modules.desktop.home.preservation."/persist".directories = [
+    # volumes and default devices
+    {
+      directory = ".local/state/wireplumber";
+      mode = "0700";
+    }
   ];
 }

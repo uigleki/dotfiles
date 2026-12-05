@@ -2,11 +2,23 @@
   nixos.modules.desktop =
     { config, ... }:
     {
-      environment.persistence = {
+      preservation.preserveAt = {
         # the shell's theme, copied again on every wallpaper change
-        "/cache".directories = [ "/var/lib/noctalia-greeter" ];
+        "/cache".directories = [
+          {
+            directory = "/var/lib/noctalia-greeter";
+            user = "greeter";
+            group = "greeter";
+            mode = "0750";
+          }
+        ];
 
-        "/persist".directories = [ "/var/lib/AccountsService" ];
+        "/persist".directories = [
+          {
+            directory = "/var/lib/AccountsService";
+            mode = "0775";
+          }
+        ];
       };
 
       services.displayManager.noctalia-greeter = {

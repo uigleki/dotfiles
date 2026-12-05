@@ -27,7 +27,7 @@ in
       home = {
         packages = [ pkgs.qbittorrent-enhanced ];
 
-        persistence."/persist".directories = [
+        preservation."/persist".directories = [
           configDir
           ".local/share/qBittorrent" # torrents and their resume data
         ];

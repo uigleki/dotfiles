@@ -16,7 +16,7 @@ in
   };
 
   homeManager.modules.desktop = {
-    home.persistence = {
+    home.preservation = {
       "/cache".directories = [
         dataDir
         ".steam"

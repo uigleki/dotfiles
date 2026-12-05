@@ -9,13 +9,25 @@
   };
 
   homeManager.modules.desktop = {
-    home.persistence = {
+    home.preservation = {
       # account sync restores it; snapshots would only keep churn
-      "/cache".directories = [ ".config/google-chrome" ];
+      "/cache".directories = [
+        {
+          directory = ".config/google-chrome";
+          mode = "0700";
+        }
+      ];
 
       "/persist".directories = [
-        ".local/share/pki" # NSS certificates and client keys
-        ".pki"
+        # NSS certificates and client keys
+        {
+          directory = ".local/share/pki";
+          mode = "0700";
+        }
+        {
+          directory = ".pki";
+          mode = "0700";
+        }
       ];
     };
 

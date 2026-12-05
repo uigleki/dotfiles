@@ -2,11 +2,21 @@
   nixos.modules.server =
     { config, lib, ... }:
     {
-      # a new host key breaks known_hosts on every client and deploy
-      environment.persistence."/persist".files = lib.concatMap (key: [
-        key.path
-        "${key.path}.pub"
-      ]) config.services.openssh.hostKeys;
+      # a new host key breaks known_hosts on every client and deploy;
+      # a symlink leaves the key's mode alone, where a bind mount would reset it and sshd would refuse a readable key
+      preservation.preserveAt."/persist".files = lib.concatMap (
+        key:
+        map
+          (file: {
+            inherit file;
+            how = "symlink";
+            configureParent = true;
+          })
+          [
+            key.path
+            "${key.path}.pub"
+          ]
+      ) config.services.openssh.hostKeys;
 
       # a generation that boots without sshd locks us out, so boot counting falls back from it
       systemd.services.sshd = {

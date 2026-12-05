@@ -31,7 +31,7 @@
       };
     in
     {
-      home.persistence = {
+      home.preservation = {
         "/cache".directories = [ ".local/share/claude" ];
         # also holds .claude.json, which as a bind-mounted file in ~ would refuse Claude Code's replace-by-rename
         "/persist".directories = [ (lib.removePrefix "${config.home.homeDirectory}/" configDir) ];

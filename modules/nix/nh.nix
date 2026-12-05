@@ -20,5 +20,5 @@ in
     };
 
   # build times rom, nh's build monitor, estimates from
-  homeManager.modules.base.home.persistence."/cache".directories = [ ".local/state/rom" ];
+  homeManager.modules.base.home.preservation."/cache".directories = [ ".local/state/rom" ];
 }

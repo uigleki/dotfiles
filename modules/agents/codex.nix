@@ -14,7 +14,7 @@
       home = {
         packages = [ pkgs.bubblewrap ];
 
-        persistence = {
+        preservation = {
           "/cache".directories = [ "${codexHome}/packages" ];
           "/persist".directories = [ codexHome ];
         };
