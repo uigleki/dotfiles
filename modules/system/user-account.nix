@@ -12,13 +12,7 @@ in
       };
 
       config = {
-        # the first-use lecture record; whole, or impermanence creates the parent 0755
-        environment.persistence."/persist".directories = [
-          {
-            directory = "/var/db/sudo";
-            mode = "0711";
-          }
-        ];
+        security.sudo-rs.enable = true;
 
         users.users.${config.user.username} = {
           inherit (user) uid;
