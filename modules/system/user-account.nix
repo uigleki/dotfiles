@@ -18,10 +18,20 @@ in
           inherit (user) uid;
           isNormalUser = true;
           extraGroups = [ "wheel" ];
-          initialPassword = config.user.username;
           linger = true;
           openssh.authorizedKeys.keys = user.sshKeys;
         };
+      };
+    };
+
+  nixos.modules.secrets =
+    { config, ... }:
+    {
+      sops.secrets.password.neededForUsers = true;
+
+      users = {
+        mutableUsers = false;
+        users.${config.user.username}.hashedPasswordFile = config.sops.secrets.password.path;
       };
     };
 }

@@ -12,6 +12,7 @@ let
     "network"
     "nvidia"
     "preservation"
+    "secrets"
     "secure-boot"
     "server"
     "snapshots"

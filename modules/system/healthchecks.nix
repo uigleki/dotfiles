@@ -1,21 +1,19 @@
-let
-  urlFile = "/persist/etc/healthcheck-url";
-in
 {
   nixos.modules.server =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
+      sops.secrets.healthcheck-url.sopsFile = ../../secrets/${config.networking.hostName}.yaml;
+
       systemd = {
         services.healthcheck = {
           description = "Report failed units and low disk space to Healthchecks";
           after = [ "network-online.target" ];
           wants = [ "network-online.target" ];
-          unitConfig.ConditionPathExists = urlFile;
           path = [ pkgs.curl ];
 
           serviceConfig = {
             DynamicUser = true;
-            LoadCredential = "url:${urlFile}";
+            LoadCredential = "url:${config.sops.secrets.healthcheck-url.path}";
             Type = "oneshot";
           };
 

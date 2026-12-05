@@ -1,0 +1,16 @@
+keys:
+  - &u ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMTmqHPV6+E/bpC3LuQ/lA6sWB9KuCQ+IQDkj6R8f7rU u@akira
+  - &akira age1w3sfg29q6x4dh2ye6fe08tnlppng25refe7xr52k0sjzvwszhv9smttcfe
+  - &nazuna age17w67lfsd8hgzz3xrqfvmxey8faey206gv0m6jcsws9zdvuevt4ksukf9xf
+
+creation_rules:
+  - path_regex: ^secrets/common\.yaml$
+    age:
+      - *u
+      - *akira
+      - *nazuna
+
+  - path_regex: ^secrets/nazuna\.yaml$
+    age:
+      - *u
+      - *nazuna

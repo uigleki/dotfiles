@@ -4,12 +4,13 @@ let
 in
 {
   nixos.modules.desktop =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     {
       imports = with nixos; [
         base
         hardening
         network
+        secrets
       ];
 
       environment.systemPackages = with pkgs; [
@@ -20,13 +21,6 @@ in
       programs.appimage = {
         enable = true;
         binfmt = true;
-      };
-
-      # niri's module runs gnome-keyring; with this, passwd re-keys the login keyring too
-      security.pam.services.passwd = {
-        enableGnomeKeyring = true;
-        # upstream makes unix "sufficient", which ends the stack before gnome_keyring runs
-        rules.password.unix.control = lib.mkForce "required";
       };
     };
 

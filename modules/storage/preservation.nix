@@ -147,7 +147,8 @@ in
             "/var/lib/logrotate/logrotate.status"
           ];
 
-          # passwd renames a new /etc/shadow into place, which fails on a bind-mounted file; userborn's symlink is resolved first
+          # the previous files keep allocated IDs stable across the root wipe;
+          # userborn replaces them by rename, which a bind-mounted file refuses but its symlink allows
           userborn = {
             enable = true;
             passwordFilesLocation = "/persist/etc";

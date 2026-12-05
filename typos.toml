@@ -12,4 +12,6 @@ facter = "facter"
 extend-exclude = [
   # generated hardware reports
   "*.facter.json",
+  # sops-encrypted
+  "secrets/",
 ]

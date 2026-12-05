@@ -7,5 +7,6 @@ in
     base
     hardening
     network
+    secrets
   ];
 }

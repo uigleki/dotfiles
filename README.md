@@ -45,17 +45,18 @@ System updates cannot break your workflow.
 ### For server
 
 ```bash
-nix run github:nix-community/nixos-anywhere -- --flake ~/Projects/dotfiles#nazuna --target-host <user>@<host>
+# Give the host its key before its first boot: see Secrets for adding a host
+keys=$(mktemp -d)
+chmod 755 "$keys" # its mode becomes the target's /
+install -d -m 700 "$keys/persist/var/lib/sops-nix"
+age-keygen -o "$keys/persist/var/lib/sops-nix/key.txt"
+
+nix run github:nix-community/nixos-anywhere -- --flake ~/Projects/dotfiles#nazuna --target-host <user>@<host> --extra-files "$keys"
+rm -r "$keys"
 
 # On the server:
-# The initial password is the username, which is public
-passwd
-
 # Join the tailnet, then disable key expiry for it in the admin console
 tailscale up
-
-# Save the check's ping URL from healthchecks.io
-sudo install -m 600 /dev/stdin /persist/etc/healthcheck-url <<< '<ping URL>'
 ```
 
 ### For desktop (Secure Boot + TPM)
@@ -67,14 +68,15 @@ nmtui
 # Partition disk (will prompt for LUKS encryption password)
 nix-shell -p disko --run "sudo disko --mode destroy,format,mount --flake github:uigleki/dotfiles#akira"
 
+# Give the host its key before its first boot: see Secrets for adding a host
+sudo install -d -m 700 /mnt/persist/var/lib/sops-nix
+nix-shell -p age --run age-keygen | sudo install -m 600 /dev/stdin /mnt/persist/var/lib/sops-nix/key.txt
+
 # Install system
 sudo nixos-install --no-root-passwd --flake github:uigleki/dotfiles#akira
 
 # Reboot, enter BIOS, set Secure Boot to "Setup Mode", then boot
 # Lanzaboote will auto-enroll Secure Boot keys and reboot
-
-# The initial password is the username, which is public
-passwd
 
 # Enroll TPM for automatic LUKS unlock
 # Re-run after BIOS or Secure Boot (dbx) updates, which change the bound PCRs
@@ -83,6 +85,16 @@ sudo tpm-enroll
 # Join the tailnet
 tailscale up
 ```
+
+### Secrets
+
+Encrypted with [sops-nix](https://github.com/Mic92/sops-nix) in `secrets/`, to the keys in `.sops.yaml`: your SSH key, and each host's age key at `/persist/var/lib/sops-nix/key.txt`.
+`sops` decrypts with `~/.ssh/id_ed25519`, asking for its passphrase.
+
+- `sops secrets/common.yaml` — edit; `password` is the login password, from `mkpasswd`
+- Adding a host: put the public key `age-keygen` printed into `.sops.yaml`, then `sops updatekeys secrets/*.yaml`, and commit before installing
+
+A host without its key boots without a login password.
 
 ### For WSL
 
