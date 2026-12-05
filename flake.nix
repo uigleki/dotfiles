@@ -63,7 +63,6 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     preservation.url = "github:nix-community/preservation";
-    systems.url = "github:nix-systems/default";
     yazi-flavors = {
       url = "github:yazi-rs/flavors";
       flake = false;
