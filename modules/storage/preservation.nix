@@ -152,6 +152,11 @@ in
           };
         };
 
+        system = {
+          etc.overlay.enable = true;
+          nixos-init.enable = true;
+        };
+
         # PID 1 mounts the transient ID over the symlink's target, so the stock unit's /etc/machine-id is never a mount point
         systemd.services.systemd-machine-id-commit = {
           unitConfig.ConditionPathIsMountPoint = [
