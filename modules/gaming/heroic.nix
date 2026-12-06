@@ -7,6 +7,32 @@ in
     { pkgs, ... }:
     {
       home = {
+        # both files also hold store logins, the library and window geometry
+        mutableSettings = {
+          "${configDir}/config.json" = {
+            format = "json";
+
+            settings.defaultSettings = {
+              inherit language;
+              addStartMenuShortcuts = true;
+              autoUpdateGames = true;
+              checkForUpdatesOnStartup = false;
+              exitToTray = true;
+              useGameMode = true;
+            };
+          };
+
+          # the frontend and Epic's --language read the language from here, not from config.json
+          "${configDir}/store/config.json" = {
+            format = "json";
+
+            settings = {
+              inherit language;
+              theme = "nord-light";
+            };
+          };
+        };
+
         packages = [ pkgs.heroic ];
 
         preservation = {
@@ -18,32 +44,6 @@ in
           ];
 
           "/persist".directories = [ configDir ]; # store logins and game settings
-        };
-      };
-
-      # both files also hold store logins, the library and window geometry
-      mutableSettings = {
-        "${configDir}/config.json" = {
-          format = "json";
-
-          settings.defaultSettings = {
-            inherit language;
-            addStartMenuShortcuts = true;
-            autoUpdateGames = true;
-            checkForUpdatesOnStartup = false;
-            exitToTray = true;
-            useGameMode = true;
-          };
-        };
-
-        # the frontend and Epic's --language read the language from here, not from config.json
-        "${configDir}/store/config.json" = {
-          format = "json";
-
-          settings = {
-            inherit language;
-            theme = "nord-light";
-          };
         };
       };
 

@@ -25,18 +25,18 @@ in
     { pkgs, ... }:
     {
       home = {
+        # the same file holds column layouts and transfer stats
+        mutableSettings."${configDir}/qBittorrent.conf" = {
+          format = "ini";
+          inherit settings;
+        };
+
         packages = [ pkgs.qbittorrent-enhanced ];
 
         preservation."/persist".directories = [
           configDir
           ".local/share/qBittorrent" # torrents and their resume data
         ];
-      };
-
-      # the same file holds column layouts and transfer stats
-      mutableSettings."${configDir}/qBittorrent.conf" = {
-        format = "ini";
-        inherit settings;
       };
 
       xdg.mimeApps.defaultApplicationPackages = [ pkgs.qbittorrent-enhanced ];

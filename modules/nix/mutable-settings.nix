@@ -28,7 +28,7 @@
       formats = lib.mapAttrs (name: _: pkgs.formats.${name} { }) merge;
     in
     {
-      options.mutableSettings = lib.mkOption {
+      options.home.mutableSettings = lib.mkOption {
         type = lib.types.attrsOf (
           lib.types.submodule (
             { config, ... }:
@@ -57,7 +57,7 @@
             merge.${format} "${config.home.homeDirectory}/${path}" (
               formats.${format}.generate (baseNameOf path) settings
             )
-          ) config.mutableSettings
+          ) config.home.mutableSettings
         )
       );
     };
