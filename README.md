@@ -4,6 +4,7 @@ Maximum efficiency, minimum complexity development environment using Nix flakes.
 
 **⚠️ Fork First**: This is my personal configuration.
 Fork it and modify `modules/user.nix` and `modules/hosts/` before using.
+Then replace the keys in `.sops.yaml` with your SSH key, and recreate `secrets/` with `sops`.
 
 ## The Problem
 
@@ -45,11 +46,15 @@ System updates cannot break your workflow.
 ### For server
 
 ```bash
-# Give the host its key before its first boot: see Secrets for adding a host
 keys=$(mktemp -d)
 chmod 755 "$keys" # its mode becomes the target's /
 install -d -m 700 "$keys/persist/var/lib/sops-nix"
 age-keygen -o "$keys/persist/var/lib/sops-nix/key.txt"
+
+# Add the printed public key to .sops.yaml, then:
+sops updatekeys secrets/common.yaml
+sops secrets/nazuna.yaml # set healthcheck-url
+git add .sops.yaml secrets && git commit -m "chore(secrets): add nazuna"
 
 nix run github:nix-community/nixos-anywhere -- --flake ~/Projects/dotfiles#nazuna --target-host <user>@<host> --extra-files "$keys"
 rm -r "$keys"
@@ -68,12 +73,14 @@ nmtui
 # Partition disk (will prompt for LUKS encryption password)
 nix-shell -p disko --run "sudo disko --mode destroy,format,mount --flake github:uigleki/dotfiles#akira"
 
-# Give the host its key before its first boot: see Secrets for adding a host
 sudo install -d -m 700 /mnt/persist/var/lib/sops-nix
 nix-shell -p age --run age-keygen | sudo install -m 600 /dev/stdin /mnt/persist/var/lib/sops-nix/key.txt
 
-# Install system
-sudo nixos-install --no-root-passwd --flake github:uigleki/dotfiles#akira
+# On a machine with your SSH key: add the printed public key to .sops.yaml, then
+#   sops updatekeys secrets/common.yaml && git commit -am "chore(secrets): add akira" && git push
+
+# tarball-ttl 0: install the pushed commit, not the one Nix cached for disko
+sudo nixos-install --no-root-passwd --option tarball-ttl 0 --flake github:uigleki/dotfiles#akira
 
 # Reboot, enter BIOS, set Secure Boot to "Setup Mode", then boot
 # Lanzaboote will auto-enroll Secure Boot keys and reboot
@@ -85,16 +92,6 @@ sudo tpm-enroll
 # Join the tailnet
 tailscale up
 ```
-
-### Secrets
-
-Encrypted with [sops-nix](https://github.com/Mic92/sops-nix) in `secrets/`, to the keys in `.sops.yaml`: your SSH key, and each host's age key at `/persist/var/lib/sops-nix/key.txt`.
-`sops` decrypts with `~/.ssh/id_ed25519`, asking for its passphrase.
-
-- `sops secrets/common.yaml` — edit; `password` is the login password, from `mkpasswd`
-- Adding a host: put the public key `age-keygen` printed into `.sops.yaml`, then `sops updatekeys secrets/*.yaml`, and commit before installing
-
-A host without its key boots without a login password.
 
 ### For WSL
 
@@ -110,6 +107,7 @@ sudo nixos-rebuild switch --flake github:uigleki/dotfiles#inori
 - `u` — Rebuild and switch
 - `uu` — Update flake inputs and rebuild
 - `nh clean all --keep-one && nh os boot` — Clean old generations
+- `sops secrets/common.yaml` — Edit secrets; `password` is the login password, from `mkpasswd`
 
 ### Core Tools
 
