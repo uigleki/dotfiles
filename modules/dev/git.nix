@@ -43,7 +43,6 @@ in
 
             init.defaultBranch = "main";
             log.date = "iso";
-            merge.conflictStyle = "zdiff3";
             pull.rebase = true;
 
             push = {
@@ -66,6 +65,11 @@ in
           enable = true;
           settings.git.diffRenderers = [ { command = "delta --paging=never"; } ];
           shellWrapperName = "g";
+        };
+
+        mergiraf = {
+          enable = true;
+          enableGitIntegration = true;
         };
       };
     };
