@@ -19,6 +19,7 @@ in
   homeManager.modules.base = {
     home = {
       inherit sessionVariables;
+
       preservation."/cache".directories = [
         {
           directory = ".local/share/containers";

@@ -1,13 +1,4 @@
 {
-  nixos.modules.base = {
-    hardware.facter.detected = {
-      # it turns on DHCP for every detected NIC; hosts declare their own networking
-      dhcp.enable = false;
-      # it loads GPU drivers into the initrd, and enables graphics for any monitor, a VPS's virtual one included
-      graphics.enable = false;
-    };
-  };
-
   perSystem =
     { lib, pkgs, ... }:
     let
@@ -45,4 +36,13 @@
         '';
       };
     };
+
+  nixos.modules.base = {
+    hardware.facter.detected = {
+      # it turns on DHCP for every detected NIC; hosts declare their own networking
+      dhcp.enable = false;
+      # it loads GPU drivers into the initrd, and enables graphics for any monitor, a VPS's virtual one included
+      graphics.enable = false;
+    };
+  };
 }

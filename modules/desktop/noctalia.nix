@@ -197,6 +197,13 @@ in
         systemd.enable = true;
       };
 
+      # the qt template only writes the palette; qt6ct has to be pointed at it
+      qt.qt6ctSettings.Appearance = {
+        color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/noctalia.conf";
+        custom_palette = true;
+        style = "Fusion";
+      };
+
       wayland.windowManager.niri.settings = {
         # written by the niri template, so missing until Noctalia first runs
         include = {
@@ -231,13 +238,6 @@ in
             };
           }
         ];
-      };
-
-      # the qt template only writes the palette; qt6ct has to be pointed at it
-      qt.qt6ctSettings.Appearance = {
-        color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/noctalia.conf";
-        custom_palette = true;
-        style = "Fusion";
       };
     };
 }

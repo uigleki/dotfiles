@@ -2,14 +2,6 @@
   nixos.modules.desktop =
     { config, ... }:
     {
-      preservation.preserveAt."/persist".directories = [
-        {
-          directory = "/etc/NetworkManager/system-connections";
-          mode = "0700";
-        }
-        "/var/lib/NetworkManager"
-      ];
-
       networking = {
         # a NetworkManager hotspot serves DHCP and DNS to the devices that join it
         firewall = {
@@ -31,6 +23,14 @@
           wifi.macAddress = "stable";
         };
       };
+
+      preservation.preserveAt."/persist".directories = [
+        {
+          directory = "/etc/NetworkManager/system-connections";
+          mode = "0700";
+        }
+        "/var/lib/NetworkManager"
+      ];
 
       users.users.${config.user.username}.extraGroups = [ "networkmanager" ];
     };

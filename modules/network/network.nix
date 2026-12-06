@@ -17,6 +17,12 @@ in
         # keep-sorted end
       };
 
+      networking = {
+        firewall.enable = true; # pinned: a flip would expose every listening port
+        networkmanager.dns = "none"; # keep NetworkManager from overriding dnscrypt-proxy in resolv.conf
+        nftables.enable = true;
+      };
+
       preservation.preserveAt."/persist".directories = [
         {
           directory = config.services.chrony.directory;
@@ -26,16 +32,7 @@ in
         }
       ];
 
-      networking = {
-        firewall.enable = true; # pinned: a flip would expose every listening port
-        networkmanager.dns = "none"; # keep NetworkManager from overriding dnscrypt-proxy in resolv.conf
-        nftables.enable = true;
-      };
-
       services = {
-        # networkd turns it on, and it would also query the DHCP-provided servers alongside dnscrypt-proxy
-        resolved.enable = false;
-
         chrony = {
           enable = true;
           enableNTS = true;
@@ -61,6 +58,9 @@ in
             ];
           };
         };
+
+        # networkd turns it on, and it would also query the DHCP-provided servers alongside dnscrypt-proxy
+        resolved.enable = false;
       };
     };
 }

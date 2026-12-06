@@ -1,5 +1,7 @@
 {
   nixos.modules.desktop = {
+    hardware.bluetooth.enable = true;
+
     preservation.preserveAt = {
       "/cache".directories = [ "/var/lib/upower" ]; # battery history, rewritten whole on every save
 
@@ -17,7 +19,6 @@
       ];
     };
 
-    hardware.bluetooth.enable = true;
     security.rtkit.enable = true; # real-time scheduling for PipeWire
 
     services = {

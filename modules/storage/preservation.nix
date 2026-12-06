@@ -29,9 +29,8 @@ in
           commonMountOptions = [ "x-gvfs-hide" ];
 
           users.${config.user.username} = {
-            commonMountOptions = [ "x-gvfs-trash" ];
-
             inherit (home) directories files;
+            commonMountOptions = [ "x-gvfs-trash" ];
           };
         }) config.home-manager.users.${config.user.username}.home.preservation;
       };
