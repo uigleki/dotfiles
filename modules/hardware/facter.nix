@@ -9,22 +9,14 @@
   };
 
   perSystem =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     let
-      # identifiers found in reports so far; NixOS's facter modules read none of them
-      sanitize = pkgs.writeText "facter-sanitize.jq" ''
-        walk(
-          if type == "object" then
-            del(.serial)
-            | if .unix_device_names then
-                .unix_device_names |= map(select(test("^/dev/disk/by-(id|label|partlabel|partuuid|uuid)/") | not))
-              end
-            | if .resources then
-                .resources |= map(select(.type | IN("hwaddr", "phwaddr") | not))
-              end
-          end
-        )
-      '';
+      # the report may only say which hardware the machine is made of: identifiers, classes, and the kernel modules driving it
+      reduce = pkgs.writeTextFile {
+        name = "facter-reduce.jq";
+        text = builtins.readFile ./facter-reduce.jq;
+        checkPhase = ''${lib.getExe pkgs.jq} -f "$target" <<< '{"hardware": {}}' '';
+      };
     in
     {
       packages.facter-report = pkgs.writeShellApplication {
@@ -37,8 +29,7 @@
           openssh
         ];
 
-        # the report is published with the flake, so it may hold only what every unit of the same model shares;
-        # review each new report for anything else, such as attached peripherals or identifiers sanitize does not know
+        # a USB drive or dongle plugged in while it runs is reported like built-in hardware
         text = ''
           host=$1
           target=''${2:-$host}
@@ -50,7 +41,7 @@
             report=$(ssh "$target" 'cat ~/facter.json && rm ~/facter.json')
           fi
 
-          jq --from-file ${sanitize} <<< "$report" > "$(git rev-parse --show-toplevel)/modules/hosts/$host.facter.json"
+          jq --from-file ${reduce} <<< "$report" > "$(git rev-parse --show-toplevel)/modules/hosts/$host.facter.json"
         '';
       };
     };
