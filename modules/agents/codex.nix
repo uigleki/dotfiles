@@ -1,22 +1,14 @@
 # installed outside Nix: curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 {
   homeManager.modules.base =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      codexHome = lib.removePrefix "${config.home.homeDirectory}/" config.home.sessionVariables.CODEX_HOME;
-    in
+    { pkgs, ... }:
     {
       home = {
         packages = [ pkgs.bubblewrap ];
 
         preservation = {
-          "/cache".directories = [ "${codexHome}/packages" ];
-          "/persist".directories = [ codexHome ];
+          "/cache".directories = [ ".codex/packages" ];
+          "/persist".directories = [ ".codex" ];
         };
       };
 

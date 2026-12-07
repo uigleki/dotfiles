@@ -24,6 +24,9 @@
         '';
       };
 
+      # unset, Claude Code keeps .claude.json in ~, where a bind-mounted file would refuse its replace-by-rename
+      sessionVariables.CLAUDE_CONFIG_DIR = configDir;
+
       statuslineFilter = pkgs.writeTextFile {
         name = "claude-statusline.jq";
         text = builtins.readFile ./claude-statusline.jq;
@@ -31,10 +34,13 @@
       };
     in
     {
-      home.preservation = {
-        "/cache".directories = [ ".local/share/claude" ];
-        # also holds .claude.json, which as a bind-mounted file in ~ would refuse Claude Code's replace-by-rename
-        "/persist".directories = [ (lib.removePrefix "${config.home.homeDirectory}/" configDir) ];
+      home = {
+        inherit sessionVariables;
+
+        preservation = {
+          "/cache".directories = [ ".local/share/claude" ];
+          "/persist".directories = [ (lib.removePrefix "${config.home.homeDirectory}/" configDir) ];
+        };
       };
 
       programs = {
@@ -135,5 +141,7 @@
           "**/.claude/worktrees/" # Claude Code adds it only once a scheduled task runs
         ];
       };
+
+      systemd.user = { inherit sessionVariables; };
     };
 }
