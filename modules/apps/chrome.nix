@@ -4,7 +4,11 @@
 
     programs.chromium = {
       enable = true;
-      extraOpts.MetricsReportingEnabled = false;
+
+      extraOpts = {
+        DefaultBrowserSettingEnabled = false;
+        MetricsReportingEnabled = false;
+      };
     };
   };
 
