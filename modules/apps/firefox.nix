@@ -21,6 +21,8 @@
             SponsoredSuggestions = false;
           };
 
+          NoDefaultBookmarks = true;
+
           UserMessaging = {
             ExtensionRecommendations = false;
             FeatureRecommendations = false;
