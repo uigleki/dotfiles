@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake-file.inputs.nixos-wsl = {
-    url = "github:nix-community/NixOS-WSL/main"; # TODO: move to release-26.11 once it is cut
+    url = "github:nix-community/NixOS-WSL/release-26.11";
 
     inputs = {
       nixpkgs.follows = "nixpkgs";
