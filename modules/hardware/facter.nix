@@ -6,7 +6,7 @@
       reduce = pkgs.writeTextFile {
         name = "facter-reduce.jq";
         text = builtins.readFile ./facter-reduce.jq;
-        checkPhase = ''${lib.getExe pkgs.jq} -f "$target" <<< '{"hardware": {}}' '';
+        checkPhase = ''${lib.getExe pkgs.jq} --from-file "$target" <<< '{"hardware": {}}' '';
       };
     in
     {

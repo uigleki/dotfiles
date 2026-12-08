@@ -19,9 +19,9 @@
 
           script = ''
             problems=$(
-              systemctl --failed --plain --no-legend | cut -d ' ' -f 1
+              systemctl --failed --plain --no-legend | cut --delimiter=' ' --fields=1
 
-              avail=$(df --output=avail --block-size=1G / | tail -n 1 | tr -dc 0-9)
+              avail=$(df --output=avail --block-size=1G / | tail --lines=1 | tr --delete --complement 0-9)
               if ((avail < 10)); then
                 echo "/ has only ''${avail}G free"
               fi

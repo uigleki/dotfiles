@@ -21,8 +21,8 @@ let
     {
       # a deploy-rs rollback runs the previous generation's hook, and that generation may be the nightly upgrade's
       system.systemBuilderCommands = ''
-        ln -s ${activate} $out/deploy-rs-activate
-        ln -s ${lib.getExe' pkgs.deploy-rs "activate"} $out/activate-rs
+        ln --symbolic ${activate} $out/deploy-rs-activate
+        ln --symbolic ${lib.getExe' pkgs.deploy-rs "activate"} $out/activate-rs
       '';
     };
 in

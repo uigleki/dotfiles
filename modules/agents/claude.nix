@@ -19,7 +19,7 @@
         command = ''
           main=''${PWD%%/.claude/worktrees/*}
           if [ "''${PWD%/*}" = "$main/.claude/worktrees" ] && [ -L "$main/.pre-commit-config.yaml" ] && [ ! -L .pre-commit-config.yaml ]; then
-            ln -s ../../../.pre-commit-config.yaml .
+            ln --symbolic ../../../.pre-commit-config.yaml .
           fi
         '';
       };
@@ -30,7 +30,7 @@
       statuslineFilter = pkgs.writeTextFile {
         name = "claude-statusline.jq";
         text = builtins.readFile ./claude-statusline.jq;
-        checkPhase = ''${jq} -n -f "$target"'';
+        checkPhase = ''${jq} --null-input --from-file "$target"'';
       };
     in
     {
@@ -102,7 +102,7 @@
             inputNeededNotifEnabled = true;
 
             permissions = {
-              # only claude -p needs this: interactive sessions already default to auto
+              # only claude --print needs this: interactive sessions already default to auto
               defaultMode = "auto";
 
               deny = [
@@ -127,7 +127,7 @@
 
             statusLine = {
               type = "command";
-              command = "${jq} -r -f ${statuslineFilter}";
+              command = "${jq} --raw-output --from-file ${statuslineFilter}";
             };
 
             syncClaudeAiSkills = false;

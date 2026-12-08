@@ -43,7 +43,7 @@
             gl = "git pull";
             h = "herdr";
             k = "btm";
-            l = "eza -la";
+            l = "eza --long --all";
             u = "nh os switch";
             uu = "nh os switch --update";
           };

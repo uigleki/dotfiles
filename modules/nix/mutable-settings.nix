@@ -19,7 +19,7 @@
 
         # jaq, which mkImpureConfigMerger parses with, has no INI support
         ini = path: staticSettings: ''
-          run mkdir -p ${lib.escapeShellArg (dirOf path)}
+          run mkdir --parents ${lib.escapeShellArg (dirOf path)}
           run touch ${lib.escapeShellArg path}
           run ${lib.getExe pkgs.crudini} --ini-options=nospace --merge ${lib.escapeShellArg path} < ${staticSettings}
         '';

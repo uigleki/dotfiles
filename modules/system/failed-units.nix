@@ -16,7 +16,7 @@
             {
               systemctl --failed --plain --no-legend
               systemctl --user --failed --plain --no-legend
-            } | cut -d ' ' -f 1
+            } | cut --delimiter=' ' --fields=1
           )
 
           if [[ -n $failed ]]; then

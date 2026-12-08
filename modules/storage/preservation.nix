@@ -67,8 +67,8 @@ in
               mount ${device} /btrfs_tmp
               trap 'umount /btrfs_tmp' EXIT
               if [[ -e /btrfs_tmp/root ]]; then
-                  mkdir -p /btrfs_tmp/old_roots
-                  timestamp=$(date --date="@$(stat -c %Y /btrfs_tmp/root)" "+%Y-%m-%-d_%H:%M:%S")
+                  mkdir --parents /btrfs_tmp/old_roots
+                  timestamp=$(date --date="@$(stat --format=%Y /btrfs_tmp/root)" "+%Y-%m-%-d_%H:%M:%S")
                   mv /btrfs_tmp/root "/btrfs_tmp/old_roots/$timestamp"
               fi
               for i in $(find /btrfs_tmp/old_roots/ -maxdepth 1 -mtime +30); do

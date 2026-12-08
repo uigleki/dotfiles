@@ -46,18 +46,18 @@ System updates cannot break your workflow.
 ### For server
 
 ```bash
-keys=$(mktemp -d)
+keys=$(mktemp --directory)
 chmod 755 "$keys" # its mode becomes the target's /
-install -d -m 700 "$keys/persist/var/lib/sops-nix"
-age-keygen -o "$keys/persist/var/lib/sops-nix/key.txt"
+install --directory --mode=700 "$keys/persist/var/lib/sops-nix"
+age-keygen --output "$keys/persist/var/lib/sops-nix/key.txt"
 
 # Add the printed public key to .sops.yaml, then:
 sops updatekeys secrets/common.yaml
 sops secrets/nazuna.yaml # set healthcheck-url
-git add .sops.yaml secrets && git commit -m "chore(secrets): add nazuna"
+git add .sops.yaml secrets && git commit --message "chore(secrets): add nazuna"
 
 nix run github:nix-community/nixos-anywhere -- --flake ~/Projects/dotfiles#nazuna --target-host <user>@<host> --extra-files "$keys"
-rm -r "$keys"
+rm --recursive "$keys"
 
 # On the server:
 # Join the tailnet, then disable key expiry for it in the admin console
@@ -71,13 +71,13 @@ tailscale up
 nmtui
 
 # Partition disk (will prompt for LUKS encryption password)
-nix-shell -p disko --run "sudo disko --mode destroy,format,mount --flake github:uigleki/dotfiles#akira"
+nix-shell --packages disko --run "sudo disko --mode destroy,format,mount --flake github:uigleki/dotfiles#akira"
 
-sudo install -d -m 700 /mnt/persist/var/lib/sops-nix
-nix-shell -p age --run age-keygen | sudo install -m 600 /dev/stdin /mnt/persist/var/lib/sops-nix/key.txt
+sudo install --directory --mode=700 /mnt/persist/var/lib/sops-nix
+nix-shell --packages age --run age-keygen | sudo install --mode=600 /dev/stdin /mnt/persist/var/lib/sops-nix/key.txt
 
 # On a machine with your SSH key: add the printed public key to .sops.yaml, then
-#   sops updatekeys secrets/common.yaml && git commit -am "chore(secrets): add akira" && git push
+#   sops updatekeys secrets/common.yaml && git commit --all --message "chore(secrets): add akira" && git push
 
 # tarball-ttl 0: install the pushed commit, not the one Nix cached for disko
 sudo nixos-install --no-root-passwd --option tarball-ttl 0 --flake github:uigleki/dotfiles#akira

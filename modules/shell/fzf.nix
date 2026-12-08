@@ -1,6 +1,6 @@
 let
   # fzf runs the widget commands through $SHELL, so fish itself unescapes the fish-escaped $dir; \$ defers it past hm-session-vars.sh
-  fdIn = type: "fish --no-config -c 'fd --type ${type} . (string unescape -- \\$dir)'";
+  fdIn = type: "fish --no-config --command 'fd --type ${type} . (string unescape -- \\$dir)'";
 in
 {
   homeManager.modules.base.programs.fzf = {
@@ -8,7 +8,7 @@ in
 
     changeDirWidget = {
       command = fdIn "dir";
-      options = [ "--preview='eza -TF --level=2 --color=always {}'" ];
+      options = [ "--preview='eza --tree --classify --level=2 --color=always {}'" ];
     };
 
     defaultCommand = "fd --type file";
