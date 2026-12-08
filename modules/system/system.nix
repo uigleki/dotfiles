@@ -13,11 +13,8 @@
     };
 
     desktop = {
-      i18n.extraLocales = [
-        "ja_JP.UTF-8/UTF-8"
-        "zh_CN.UTF-8/UTF-8"
-        "zh_TW.UTF-8/UTF-8"
-      ];
+      # a locale subset is built locally; the full set comes from the binary cache, and steam-run already pulls it in
+      i18n.extraLocales = "all";
 
       services.scx-loader = {
         enable = true;
