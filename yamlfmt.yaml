@@ -1,6 +1,2 @@
-# sops-encrypted, laid out by sops
-exclude:
-  - secrets/
-
 formatter:
   retain_line_breaks_single: true

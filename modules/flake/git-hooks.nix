@@ -29,6 +29,8 @@
       };
 
       pre-commit.settings = {
+        excludes = [ "^secrets/" ]; # written by sops
+
         hooks = {
           # keep-sorted start block=yes
           actionlint.enable = true;
