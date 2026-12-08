@@ -176,7 +176,7 @@ in
           weather.enabled = false; # its card only shows "No location set"
 
           widget = {
-            battery.hide_when_full = true;
+            battery.hide_when_plugged = true;
             brightness.show_label = false;
             clock.tooltip_format = "{:%Y-%m-%d %A}";
 
