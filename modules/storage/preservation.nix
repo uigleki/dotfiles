@@ -93,7 +93,6 @@ in
             "/cache" = {
               directories = [
                 "/var/cache"
-
                 {
                   directory = "/tmp";
                   mode = "1777";
