@@ -1,7 +1,7 @@
 {
   homeManager.modules = {
     base = {
-      home.preservation."/persist".directories = [ ".config/gh" ]; # the login token
+      home.preservation."/persist".directories = [ ".config/gh" ];
 
       programs.gh = {
         enable = true;
@@ -10,7 +10,7 @@
     };
 
     android.home.preservation."/cache".directories = [
-      ".android" # debug keystore and ADB keys
+      ".android"
       ".gradle"
     ];
 

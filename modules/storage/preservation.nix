@@ -92,7 +92,7 @@ in
           preserveAt = {
             "/cache" = {
               directories = [
-                "/var/cache" # e.g. fwupd metadata, to skip refetching
+                "/var/cache"
 
                 {
                   directory = "/tmp";
@@ -195,7 +195,7 @@ in
       config.home.preservation = {
         "/cache".directories = [
           ".cache"
-          "Projects" # the XDG projects directory, where the flake lives
+          "Projects"
         ];
 
         "/persist".directories = [

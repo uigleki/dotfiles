@@ -40,7 +40,6 @@ in
       ];
 
       "/persist".directories = [
-        # settings of GTK apps
         {
           directory = ".config/dconf";
           mode = "0700";

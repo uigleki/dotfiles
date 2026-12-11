@@ -22,7 +22,7 @@
         inherit iconTheme;
       };
 
-      # file dialog history; Qt replaces it by rename, which a bind-mounted file refuses
+      # Qt replaces it by rename, which a bind-mounted file refuses
       home.preservation."/persist".files = [
         {
           file = ".config/QtProject.conf";

@@ -3,7 +3,7 @@
     hardware.bluetooth.enable = true;
 
     preservation.preserveAt = {
-      "/cache".directories = [ "/var/lib/upower" ]; # battery history, rewritten whole on every save
+      "/cache".directories = [ "/var/lib/upower" ]; # rewritten whole on every save
 
       "/persist".directories = [
         {
@@ -29,7 +29,6 @@
   };
 
   homeManager.modules.desktop.home.preservation."/persist".directories = [
-    # volumes and default devices
     {
       directory = ".local/state/wireplumber";
       mode = "0700";

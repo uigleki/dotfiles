@@ -8,7 +8,7 @@
           directory = ".local/state/syncthing";
           mode = "0700";
         }
-        config.user.dirs.sync # the folders it shares
+        config.user.dirs.sync
       ];
 
       services.syncthing = {

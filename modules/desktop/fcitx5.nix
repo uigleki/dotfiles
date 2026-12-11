@@ -46,12 +46,10 @@
     };
 
   homeManager.modules.desktop.home.preservation."/persist".directories = [
-    # learned conversions
     {
       directory = ".config/mozc";
       mode = "0700";
     }
-    # learned pinyin and user dictionaries
     {
       directory = ".local/share/fcitx5";
       mode = "0700";

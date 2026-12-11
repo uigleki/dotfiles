@@ -33,7 +33,6 @@ in
       home = {
         packages = [ pkgs.nautilus ];
 
-        # per-file metadata, e.g. custom icons
         preservation."/persist".directories = [
           {
             directory = ".local/share/gvfs-metadata";

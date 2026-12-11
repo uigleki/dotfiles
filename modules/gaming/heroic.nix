@@ -37,13 +37,13 @@ in
 
         preservation = {
           "/cache".directories = [
-            "${configDir}/tools" # Wine, Proton and DXVK builds
+            "${configDir}/tools"
             ".local/share/umu" # the Steam Runtime that Heroic runs Proton in
-            ".local/state/Heroic" # launch logs
+            ".local/state/Heroic"
             "Games" # Heroic's install directory
           ];
 
-          "/persist".directories = [ configDir ]; # store logins and game settings
+          "/persist".directories = [ configDir ];
         };
       };
 

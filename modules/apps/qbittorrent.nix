@@ -35,7 +35,7 @@ in
 
         preservation."/persist".directories = [
           configDir
-          ".local/share/qBittorrent" # torrents and their resume data
+          ".local/share/qBittorrent"
         ];
       };
 

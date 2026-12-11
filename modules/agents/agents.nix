@@ -25,7 +25,7 @@
             ".local/state/pnpm"
           ];
 
-          "/persist".directories = [ ".agents" ]; # skills shared by Claude Code and Codex
+          "/persist".directories = [ ".agents" ];
         };
       };
 
