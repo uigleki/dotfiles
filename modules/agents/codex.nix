@@ -7,7 +7,11 @@
         packages = [ pkgs.bubblewrap ];
 
         preservation = {
-          "/cache".directories = [ ".codex/packages" ];
+          "/cache".directories = [
+            ".codex/cache"
+            ".codex/packages"
+          ];
+
           "/persist".directories = [ ".codex" ];
         };
       };
