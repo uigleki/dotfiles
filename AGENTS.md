@@ -1,7 +1,5 @@
 # AGENTS.md
 
-## Project
-
 A NixOS and home-manager configuration flake.
 
 ## Commands
@@ -10,6 +8,11 @@ A NixOS and home-manager configuration flake.
 - Regenerate `flake.nix` after changing any `flake-file.inputs`: `nix run .#write-flake` — `flake.nix` is generated; `nix flake check` fails while it is stale.
 - Eval a host without building it: `nix eval .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath`
   - Hosts importing `auto-upgrade` change drvPath on every edit, since it embeds the flake source.
+
+## Git
+
+- Make atomic commits as you go, without asking.
+- After the whole task is committed, run `/code-review medium` once (never for docs or tests) and fix the real problems.
 
 ## Conventions
 
