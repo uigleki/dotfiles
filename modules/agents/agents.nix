@@ -6,13 +6,14 @@
         # used by coding agents
         packages = with pkgs; [
           # keep-sorted start
-          bc
+          ffmpeg-headless
+          file
           imagemagick
+          jq
           nodejs-slim
           poppler-utils
-          psmisc
-          python3Packages.trafilatura
-          tree
+          python3
+          unstable.agent-browser
           unzip
           # keep-sorted end
         ];

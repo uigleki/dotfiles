@@ -1,15 +1,4 @@
 {
-  nixos.modules.base =
-    { pkgs, ... }:
-    {
-      environment.systemPackages = with pkgs; [
-        # already in the closure, just not on PATH
-        file
-        jq
-        python3
-      ];
-    };
-
   homeManager.modules.base = {
     home.preservation."/persist".directories = [ ".local/share/zoxide" ];
 
