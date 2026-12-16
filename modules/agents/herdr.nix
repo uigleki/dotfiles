@@ -1,6 +1,6 @@
 {
   homeManager.modules.base =
-    { config, ... }:
+    { config, pkgs, ... }:
     let
       integration = agent: {
         source = "${config.programs.herdr.package}/share/herdr/integrations/${agent}/herdr-agent-state.sh";
@@ -48,6 +48,7 @@
 
         herdr = {
           enable = true;
+          package = pkgs.unstable.herdr;
 
           settings = {
             onboarding = false;
