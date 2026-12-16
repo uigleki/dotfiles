@@ -26,7 +26,10 @@
             ".local/state/pnpm"
           ];
 
-          "/persist".directories = [ ".agents" ];
+          "/persist".directories = [
+            ".agents"
+            ".local/state/skills"
+          ];
         };
       };
 
