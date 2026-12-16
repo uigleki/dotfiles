@@ -13,7 +13,6 @@
           nodejs-slim
           poppler-utils
           python3
-          unstable.agent-browser
           unzip
           # keep-sorted end
         ];
