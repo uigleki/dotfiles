@@ -41,6 +41,10 @@ in
         ];
       };
 
-      xdg.mimeApps.defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
+      xdg = {
+        # Cryptomator's quick access replaces the link with a regular file
+        configFile."gtk-3.0/bookmarks".force = true;
+        mimeApps.defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
+      };
     };
 }
