@@ -72,6 +72,7 @@
               CLAUDE_CODE_RETRY_WATCHDOG = 1;
               DISABLE_ERROR_REPORTING = 1;
               DISABLE_FEEDBACK_COMMAND = 1;
+              PREK_QUIET = 1;
               # keep-sorted end
             };
 
