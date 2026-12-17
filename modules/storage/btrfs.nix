@@ -6,7 +6,6 @@
 
       # scrub progress, to resume and report
       preservation.preserveAt."/persist".directories = [ "/var/lib/btrfs" ];
-
       services.btrfs.autoScrub.enable = true;
 
       systemd = {

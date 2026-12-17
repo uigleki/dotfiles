@@ -16,7 +16,6 @@
   homeManager.modules.base = {
     imports = [ inputs.nix-index-database.homeModules.nix-index ];
     home.preservation."/persist".directories = [ ".local/state/comma" ];
-
     programs.nix-index-database.comma.enable = true;
   };
 }

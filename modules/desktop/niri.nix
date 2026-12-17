@@ -19,7 +19,6 @@
 
           # apps such as Discord and Telegram activate themselves with an invalid serial when their tray icon or notification is clicked
           debug.honor-xdg-activation-with-invalid-serial = { };
-
           gestures.hot-corners.off = { };
           hotkey-overlay.skip-at-startup = { };
 
@@ -42,7 +41,6 @@
           layout.background-color = "transparent";
           # hidden behind the wallpaper except while it fades in at login, so the fade starts from black
           overview.backdrop-color = "#000000";
-
           prefer-no-csd = { };
 
           _children = [

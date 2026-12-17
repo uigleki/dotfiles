@@ -6,7 +6,6 @@ in
     { pkgs, ... }:
     {
       environment.systemPackages = [ pkgs.podman-compose ];
-
       preservation.preserveAt."/cache".directories = [ "/var/lib/containers" ];
 
       virtualisation.podman = {
