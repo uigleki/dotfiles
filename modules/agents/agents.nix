@@ -13,6 +13,7 @@
           nodejs-slim
           poppler-utils
           python3
+          tokei
           unzip
           # keep-sorted end
         ];
