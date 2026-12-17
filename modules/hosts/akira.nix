@@ -14,7 +14,9 @@ in
 
       android
       dart
+      go
       godot
+      rust
     ];
 
     boot.loader.timeout = 1;
