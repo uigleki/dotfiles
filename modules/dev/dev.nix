@@ -15,7 +15,8 @@
     ];
 
     dart.home = {
-      file.".config/flutter/tool_state".text = builtins.toJSON { is-bot = false; };
+      # skips a network probe on the first run after boot; Flutter adds no subdirectory of its own when XDG_CONFIG_HOME is set
+      file.".config/tool_state".text = builtins.toJSON { is-bot = false; };
 
       preservation."/cache".directories = [
         ".dart-tool" # the opt-out written by `dart --disable-analytics`
