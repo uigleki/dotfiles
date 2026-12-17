@@ -34,6 +34,9 @@
       ".local/share/godot"
     ];
 
-    rust.home.preservation."/cache".directories = [ ".cargo" ];
+    rust.home.preservation."/cache".directories = [
+      ".cargo"
+      ".rustup"
+    ];
   };
 }
