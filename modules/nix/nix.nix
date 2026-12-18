@@ -1,7 +1,7 @@
 { config, inputs, ... }:
 {
   flake-file.inputs = {
-    # Retuned often: release branch; keep in sync with home-manager's.
+    # Retuned often: release branch; keep in sync with home-manager's
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
   };

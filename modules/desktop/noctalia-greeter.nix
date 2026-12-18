@@ -3,7 +3,7 @@
     { config, ... }:
     {
       preservation.preserveAt = {
-        # The shell's theme, copied again on every wallpaper change.
+        # The shell's theme, copied again on every wallpaper change
         "/cache".directories = [
           {
             directory = "/var/lib/noctalia-greeter";

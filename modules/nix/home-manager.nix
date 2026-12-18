@@ -17,7 +17,7 @@
   homeManager.modules.base = {
     home = {
       inherit (config.user) stateVersion;
-      # The previous generation, so boot restarts only changed units.
+      # The previous generation, so boot restarts only changed units
       preservation."/cache".directories = [ ".local/state/home-manager" ];
     };
 

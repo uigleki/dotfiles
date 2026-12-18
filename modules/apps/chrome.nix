@@ -14,7 +14,7 @@
 
   homeManager.modules.desktop = {
     home.preservation = {
-      # Account sync restores it; snapshots would only keep churn.
+      # Account sync restores it; snapshots would only keep churn
       "/cache".directories = [
         {
           directory = ".config/google-chrome";

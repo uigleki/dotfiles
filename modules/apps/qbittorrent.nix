@@ -25,7 +25,7 @@ in
     { pkgs, ... }:
     {
       home = {
-        # The same file holds column layouts and transfer stats.
+        # The same file holds column layouts and transfer stats
         mutableSettings."${configDir}/qBittorrent.conf" = {
           format = "ini";
           inherit settings;

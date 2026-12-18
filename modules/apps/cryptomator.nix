@@ -6,7 +6,7 @@ in
     { pkgs, ... }:
     {
       home = {
-        # The same file holds the vault list and window geometry.
+        # The same file holds the vault list and window geometry
         mutableSettings."${configDir}/settings.json" = {
           format = "json";
 

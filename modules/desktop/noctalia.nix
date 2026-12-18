@@ -222,7 +222,7 @@ in
             layer-rule = {
               _children = [
                 { match._props.namespace = "^noctalia-notification$"; }
-                # The clipboard history and polkit prompt open as panels.
+                # The clipboard history and polkit prompt open as panels
                 { match._props.namespace = "^noctalia-(attached-)?panel$"; }
               ];
 

@@ -22,7 +22,7 @@
           (toString (1024 * 1024)) # 1 GiB in KiB
         ];
 
-        # Free swap is not a headroom signal on zram.
+        # Free swap is not a headroom signal on zram
         freeSwapThreshold = 100;
         freeSwapKillThreshold = 100;
       };

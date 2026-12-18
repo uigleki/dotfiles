@@ -5,7 +5,7 @@
   ...
 }:
 {
-  # Host names: nazuna, akira, inori, kurisu, miyabi, hitagi, yuna.
+  # Host names: nazuna, akira, inori, kurisu, miyabi, hitagi, yuna
   options.nixos.configurations = lib.mkOption {
     type = lib.types.lazyAttrsOf lib.types.deferredModule;
     default = { };

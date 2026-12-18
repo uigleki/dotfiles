@@ -10,7 +10,7 @@
       wayland.windowManager.niri = {
         enable = true;
         inherit (osConfig.programs.niri) package;
-        # The NixOS module already installs niri's units and portal config.
+        # The NixOS module already installs niri's units and portal config
         portalPackage = null;
         systemd.enable = false;
 

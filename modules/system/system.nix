@@ -41,7 +41,7 @@
         };
       };
 
-      # A failed stage 2 mount continues the boot instead.
+      # A failed stage 2 mount continues the boot instead
       systemd.enableEmergencyMode = false;
     };
   };
