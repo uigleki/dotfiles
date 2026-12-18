@@ -51,9 +51,11 @@ let
   };
 in
 {
-  # Mod+Space belongs to fcitx5, which switches input methods with it
+  # Kept together because each key can have only one use
   homeManager.modules.desktop.wayland.windowManager.niri.settings.binds = lib.mergeAttrsList [
     {
+      # Mod+Space belongs to fcitx5, which switches input methods with it
+
       "Mod+Shift+Slash".show-hotkey-overlay = { };
 
       "Mod+Return" = titled "Open a Terminal: kitty" {

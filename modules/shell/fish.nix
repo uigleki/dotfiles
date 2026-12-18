@@ -29,6 +29,7 @@
           enable = true;
           interactiveShellInit = "set fish_greeting";
 
+          # Kept together because each name can have only one use
           shellAbbrs = {
             G = {
               expansion = "| rg";

@@ -1,5 +1,6 @@
 { config, lib, ... }:
 {
+  # Only values that would be wrong for anyone else, not preferences
   options.user = {
     # Relative to home
     dirs = lib.genAttrs [
