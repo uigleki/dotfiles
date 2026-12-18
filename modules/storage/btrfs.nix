@@ -2,7 +2,8 @@
   nixos.modules.btrfs =
     { pkgs, ... }:
     {
-      environment.systemPackages = [ pkgs.e2fsprogs ]; # chattr/lsattr, only auto-added for ext filesystems
+      # chattr/lsattr, only auto-added for ext filesystems
+      environment.systemPackages = [ pkgs.e2fsprogs ];
 
       # Scrub progress, to resume and report
       preservation.preserveAt."/persist".directories = [ "/var/lib/btrfs" ];

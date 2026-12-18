@@ -19,7 +19,8 @@ in
 
       networking = {
         firewall.enable = true; # pinned: a flip would expose every listening port
-        networkmanager.dns = "none"; # keep NetworkManager from overriding dnscrypt-proxy in resolv.conf
+        # Keep NetworkManager from overriding dnscrypt-proxy in resolv.conf
+        networkmanager.dns = "none";
         nftables.enable = true;
       };
 
