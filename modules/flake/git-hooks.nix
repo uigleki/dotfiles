@@ -57,7 +57,8 @@
             enable = true;
             package = pkgs.tombi;
             entry = "${lib.getExe pkgs.tombi} format --offline";
-            files = "\\.toml$"; # not `types = [ "toml" ]`: some lock files are tagged toml too
+            # Not `types = [ "toml" ]`: some lock files are tagged toml too.
+            files = "\\.toml$";
           };
           typos.enable = true;
           yamlfmt = {
