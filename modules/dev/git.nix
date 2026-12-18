@@ -7,7 +7,7 @@ in
 
   homeManager.modules = {
     base = {
-      # recent repos, popups already seen
+      # Recent repos, popups already seen
       home.preservation."/persist".directories = [
         {
           directory = ".local/state/lazygit";
@@ -89,7 +89,7 @@ in
             '') user.sshKeys;
 
             format = "ssh";
-            # the public key, so ssh-keygen signs through the agent holding the unlocked private key
+            # The public key, so ssh-keygen signs through the agent holding the unlocked private key.
             key = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
             signByDefault = true;
           };

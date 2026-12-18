@@ -6,7 +6,7 @@ in
   nixos.modules.desktop =
     { pkgs, ... }:
     {
-      # the audio thumbnailer calls ffmpegthumbnailer by name, which Nautilus's sandbox only resolves under /run/current-system
+      # The audio thumbnailer calls ffmpegthumbnailer by name, which Nautilus's sandbox only resolves under /run/current-system.
       environment.systemPackages = [ pkgs.ffmpegthumbnailer ];
 
       services = {
@@ -20,7 +20,7 @@ in
     {
       dconf.settings = {
         "org/gnome/nautilus/preferences".default-folder-viewer = "list-view";
-        # GTK4 and Nautilus already sort folders first; GTK3's dialog is the odd one out
+        # GTK4 and Nautilus already sort folders first; GTK3's dialog is the odd one out.
         "org/gtk/settings/file-chooser".sort-directories-first = true;
       };
 
@@ -42,7 +42,7 @@ in
       };
 
       xdg = {
-        # Cryptomator's quick access replaces the link with a regular file
+        # Cryptomator's quick access replaces the link with a regular file.
         configFile."gtk-3.0/bookmarks".force = true;
         mimeApps.defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
       };

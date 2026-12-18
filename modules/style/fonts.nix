@@ -47,8 +47,7 @@ in
             sansSerif = sans-serif;
           };
 
-          # fontconfig ranks family order above language, so SC's glyphs would render every CJK language;
-          # the regional font outranks SC only by binding strongly and running before the default-fonts alias
+          # fontconfig ranks family order above language, so SC's glyphs would render every CJK language; the regional font outranks SC only by binding strongly and running before the default-fonts alias.
           localConf = ''
             <?xml version="1.0"?>
             <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
@@ -68,7 +67,7 @@ in
       };
     };
 
-  # generic names leave the family to fontconfig above; sizes follow GNOME's defaults
+  # Generic names leave the family to fontconfig above; sizes follow GNOME's defaults.
   homeManager.modules.desktop =
     { osConfig, ... }:
     {
@@ -77,7 +76,7 @@ in
         monospace-font-name = "Monospace ${toString size}";
       };
 
-      # games in the Steam Runtime bring their own /etc/fonts and read only the user's configuration
+      # Games in the Steam Runtime bring their own /etc/fonts and read only the user's configuration.
       fonts.fontconfig = {
         inherit (osConfig.fonts.fontconfig) defaultFonts;
 
@@ -92,7 +91,7 @@ in
         name = "Sans Serif";
       };
 
-      # qt6ct parses the quotes; unquoted, QSettings splits the value at the comma
+      # qt6ct parses the quotes; unquoted, QSettings splits the value at the comma.
       qt.qt6ctSettings.Fonts = {
         fixed = ''"Monospace,${toString size}"'';
         general = ''"Sans Serif,${toString size}"'';

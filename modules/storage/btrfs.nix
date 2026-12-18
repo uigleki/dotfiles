@@ -4,7 +4,7 @@
     {
       environment.systemPackages = [ pkgs.e2fsprogs ]; # chattr/lsattr, only auto-added for ext filesystems
 
-      # scrub progress, to resume and report
+      # Scrub progress, to resume and report
       preservation.preserveAt."/persist".directories = [ "/var/lib/btrfs" ];
       services.btrfs.autoScrub.enable = true;
 

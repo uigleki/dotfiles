@@ -20,7 +20,7 @@
         trim-trailing-whitespace = true;
       };
 
-      # Caps Lock remapped to Home externally; use it to exit insert mode
+      # Caps Lock remapped to Home externally; use it to exit insert mode.
       keys.insert.home = "normal_mode";
     };
   };

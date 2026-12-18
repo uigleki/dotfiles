@@ -37,7 +37,7 @@ in
           enable = true;
           enableNTS = true;
 
-          # three sources let chrony outvote a bad one
+          # Three sources let chrony outvote a bad one
           servers = [
             "nts.netnod.se"
             "ptbtime1.ptb.de"
@@ -51,7 +51,7 @@ in
           settings = {
             require_dnssec = true;
 
-            # the lowest-latency pick may egress far away, sending CDNs to distant nodes
+            # The lowest-latency pick may egress far away, sending CDNs to distant nodes.
             server_names = [
               "cloudflare"
               "quad9-doh-ip4-port443-nofilter-ecs-pri"
@@ -59,7 +59,7 @@ in
           };
         };
 
-        # networkd turns it on, and it would also query the DHCP-provided servers alongside dnscrypt-proxy
+        # networkd turns it on, and it would also query the DHCP-provided servers alongside dnscrypt-proxy.
         resolved.enable = false;
       };
     };

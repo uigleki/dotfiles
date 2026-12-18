@@ -11,7 +11,7 @@ in
 
         clean = {
           enable = true;
-          # without --keep-one, direnv projects lose every gcroot
+          # Without --keep-one, direnv projects lose every gcroot
           extraArgs = "--keep-since 30d --keep-one";
         };
 
@@ -19,6 +19,6 @@ in
       };
     };
 
-  # build times rom, nh's build monitor, estimates from
+  # Build times rom, nh's build monitor, estimates from
   homeManager.modules.base.home.preservation."/cache".directories = [ ".local/state/rom" ];
 }

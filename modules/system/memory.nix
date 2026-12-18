@@ -3,14 +3,14 @@
     base = {
       boot.kernel = {
         sysctl = {
-          # recommended for zramSwap
+          # Recommended for zramSwap
           "vm.page-cluster" = 0;
           "vm.swappiness" = 180;
           "vm.watermark_boost_factor" = 0;
           "vm.watermark_scale_factor" = 125;
         };
 
-        # zram thrashing otherwise pins every CPU indefinitely once working sets outgrow RAM
+        # zram thrashing otherwise pins every CPU indefinitely once working sets outgrow RAM.
         sysfs.kernel.mm.lru_gen.min_ttl_ms = 1000;
       };
 
@@ -22,7 +22,7 @@
           (toString (1024 * 1024)) # 1 GiB in KiB
         ];
 
-        # free swap is not a headroom signal on zram
+        # Free swap is not a headroom signal on zram.
         freeSwapThreshold = 100;
         freeSwapKillThreshold = 100;
       };

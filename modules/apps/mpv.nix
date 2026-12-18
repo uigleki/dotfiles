@@ -2,7 +2,7 @@
 let
   shaders = lib.concatMapStringsSep ":" (name: "~~/shaders/${name}.glsl");
 
-  # Anime4K Mode A (Fast), as in the upstream template
+  # Anime4K Mode A (Fast), as in the upstream template.
   anime = shaders [
     "Anime4K_Clamp_Highlights"
     "Anime4K_Restore_CNN_M" # denoise & restore
@@ -28,12 +28,12 @@ in
         enable = true;
 
         config = {
-          # languages; chs and sc match fansub file suffixes like `.chs.ass`
+          # Languages; chs and sc match fansub file suffixes like `.chs.ass`.
           alang = "ja";
           slang = "zh-Hans,zh-CN,chs,sc,zh";
           sub-auto = "fuzzy";
 
-          # uosc draws its own OSD bars and window border
+          # uosc draws its own OSD bars and window border.
           border = "no";
           osd-bar = "no";
 
@@ -45,8 +45,7 @@ in
 
         defaultProfiles = [ "high-quality" ];
 
-        # written by hand, as `bindings` sorts keys and would scramble the order of
-        # the uosc menu, which is built from the `#!` comments below
+        # Written by hand, as `bindings` sorts keys and would scramble the order of the uosc menu, which is built from the `#!` comments below.
         extraInput = ''
           mbtn_right  script-binding uosc/menu
           menu        script-binding uosc/menu

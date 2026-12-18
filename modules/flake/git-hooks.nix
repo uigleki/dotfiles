@@ -23,7 +23,7 @@
         inputsFrom = [ config.pre-commit.devShell ];
 
         shellHook = ''
-          # git-hooks.nix sets core.hooksPath to .git/hooks, so linked worktrees skip every hook
+          # git-hooks.nix sets core.hooksPath to .git/hooks, so linked worktrees skip every hook.
           git config --local --unset-all core.hooksPath || true
         '';
       };
@@ -37,7 +37,7 @@
           betterleaks = {
             enable = true;
             package = pkgs.betterleaks;
-            # scans the files it is given; the official `git --staged` would ignore them
+            # Scans the files it is given; the official `git --staged` would ignore them.
             entry = "${lib.getExe pkgs.betterleaks} dir --redact --no-banner --verbose";
             types = [ "text" ];
           };

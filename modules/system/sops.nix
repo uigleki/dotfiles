@@ -22,9 +22,9 @@
 
     sops = {
       age = {
-        # the host's identity in .sops.yaml; a host booting without it has no login password
+        # The host's identity in .sops.yaml; a host booting without it has no login password.
         keyFile = "/persist/var/lib/sops-nix/key.txt";
-        # not the SSH host key, so secrets outlive a host key rotation and need no sshd
+        # Not the SSH host key, so secrets outlive a host key rotation and need no sshd.
         sshKeyPaths = [ ];
       };
 

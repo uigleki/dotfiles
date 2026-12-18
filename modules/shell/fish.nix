@@ -15,10 +15,9 @@
         bash = {
           enable = true;
 
-          # before bash-completion at 100, whose loading the exec would discard
+          # Before bash-completion at 100, whose loading the exec would discard.
           initExtra = lib.mkOrder 50 ''
-            # bash stays the login shell so that $SHELL stays POSIX:
-            # fish rejects the sh syntax that programs pass to $SHELL -c or send over SSH
+            # Bash stays the login shell so that $SHELL stays POSIX: fish rejects the sh syntax that programs pass to $SHELL -c or send over SSH.
             if [[ $(< /proc/$PPID/comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]] 2> /dev/null; then
               shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=""
               exec ${lib.getExe config.programs.fish.package} $LOGIN_OPTION

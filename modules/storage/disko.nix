@@ -15,7 +15,7 @@ let
     type = "btrfs";
     extraArgs = [ "--force" ];
 
-    # disko creates these only at install; a host missing one drops to emergency mode at boot
+    # disko creates these only at install; a host missing one drops to emergency mode at boot.
     subvolumes = {
       root = subvol "/";
       nix = subvol "/nix";
@@ -26,7 +26,7 @@ let
     };
   };
 
-  # hosts set disko.devices.disk.main.device
+  # Hosts set disko.devices.disk.main.device
   common = {
     imports = [
       inputs.disko.nixosModules.disko

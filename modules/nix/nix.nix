@@ -1,7 +1,7 @@
 { config, inputs, ... }:
 {
   flake-file.inputs = {
-    # retuned often: release branch; keep in sync with home-manager's
+    # Retuned often: release branch; keep in sync with home-manager's.
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
   };
@@ -24,7 +24,7 @@
     };
 
     nixpkgs.overlays = [
-      # inheriting config shares the unfree allowlist with unstable
+      # Inheriting config shares the unfree allowlist with unstable
       (final: _: {
         unstable = import inputs.nixpkgs-unstable {
           inherit (final) config;
@@ -38,6 +38,6 @@
     systemd.tmpfiles.settings.remove-channels."/nix/var/nix/profiles/per-user/root/channels*".R = { };
   };
 
-  # repl history
+  # REPL history
   homeManager.modules.base.home.preservation."/persist".directories = [ ".local/share/nix" ];
 }

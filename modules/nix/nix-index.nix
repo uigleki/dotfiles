@@ -6,10 +6,10 @@
   };
 
   nixos.modules.base = {
-    # the package picked when several provide a command
+    # The package picked when several provide a command
     preservation.preserveAt."/persist".users.root.directories = [ ".local/state/comma" ];
 
-    # the channel tarball ships programs.sqlite, which turns this on; nix-index answers instead
+    # The channel tarball ships programs.sqlite, which turns this on; nix-index answers instead.
     programs.command-not-found.enable = false;
   };
 

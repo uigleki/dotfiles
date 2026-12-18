@@ -2,8 +2,7 @@
   nixos.modules.server =
     { config, lib, ... }:
     {
-      # a new host key breaks known_hosts on every client and deploy;
-      # a symlink leaves the key's mode alone, where a bind mount would reset it and sshd would refuse a readable key
+      # A new host key breaks known_hosts on every client and deploy; a symlink leaves the key's mode alone, where a bind mount would reset it and sshd would refuse a readable key.
       preservation.preserveAt."/persist".files = lib.concatMap (
         key:
         map
@@ -18,7 +17,7 @@
           ]
       ) config.services.openssh.hostKeys;
 
-      # pin defaults that would lock us out of the VPS if they flipped
+      # Pin defaults that would lock us out of the VPS if they flipped.
       services.openssh = {
         enable = true;
         openFirewall = true;
@@ -31,7 +30,7 @@
         };
       };
 
-      # a generation that boots without sshd locks us out, so boot counting falls back from it
+      # A generation that boots without sshd locks us out, so boot counting falls back from it.
       systemd.services.sshd = {
         before = [ "boot-complete.target" ];
         requiredBy = [ "boot-complete.target" ];

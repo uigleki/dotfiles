@@ -27,13 +27,12 @@ in
       };
     in
     {
-      # the bound PCRs identify the boot chain only while Secure Boot restricts what may boot
+      # The bound PCRs identify the boot chain only while Secure Boot restricts what may boot.
       imports = [ nixos.secure-boot ];
 
       boot.initrd.luks.devices.root.crypttabExtraOpts = [
         "tpm2-device=auto"
-        # tpm-enroll binds the slot to a zeroed PCR 15, which this extends on unlock,
-        # so a system booted from a substituted volume cannot unseal the key
+        # tpm-enroll binds the slot to a zeroed PCR 15, which this extends on unlock, so a system booted from a substituted volume cannot unseal the key.
         "tpm2-measure-pcr=yes"
       ];
 

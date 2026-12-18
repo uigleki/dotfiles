@@ -30,7 +30,7 @@ let
     # keep-sorted end
   ];
 
-  # the key lets a module imported along two paths apply once
+  # The key lets a module imported along two paths apply once.
   option =
     name:
     lib.mkOption {

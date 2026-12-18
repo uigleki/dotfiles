@@ -17,7 +17,7 @@
             jqOperation = "$dynamic * $static";
           };
 
-        # jaq, which mkImpureConfigMerger parses with, has no INI support
+        # jaq, which mkImpureConfigMerger parses with, has no INI support.
         ini = path: staticSettings: ''
           run mkdir --parents ${lib.escapeShellArg (dirOf path)}
           run touch ${lib.escapeShellArg path}

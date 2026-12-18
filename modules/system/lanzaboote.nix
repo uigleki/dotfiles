@@ -3,8 +3,8 @@ let
   nixos = config.nixos.modules;
 in
 {
-  # retuned often: pinned release tag
-  # no binary cache serves lzbt; pinned to a tag and on its own nixpkgs, it rebuilds only when the tag moves
+  # Retuned often: pinned release tag.
+  # No binary cache serves lzbt; pinned to a tag and on its own nixpkgs, it rebuilds only when the tag moves.
   flake-file.inputs.lanzaboote = {
     url = "github:nix-community/lanzaboote/v1.2.0";
     inputs.pre-commit.follows = "";
@@ -37,13 +37,13 @@ in
           pkiBundle = "/var/lib/sbctl";
         };
 
-        # lanzaboote replaces systemd-boot's installer but reads its settings
+        # Lanzaboote replaces systemd-boot's installer but reads its settings
         loader.systemd-boot.enable = lib.mkForce false;
       };
 
       environment.systemPackages = [ pkgs.sbctl ];
 
-      # a missing key directory makes lanzaboote generate keys the firmware has never enrolled
+      # A missing key directory makes lanzaboote generate keys the firmware has never enrolled.
       preservation.preserveAt."/persist".directories = [ config.boot.lanzaboote.pkiBundle ];
     };
 }

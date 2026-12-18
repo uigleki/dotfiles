@@ -1,5 +1,5 @@
 let
-  # fzf runs the widget commands through $SHELL, so fish itself unescapes the fish-escaped $dir; \$ defers it past hm-session-vars.sh
+  # fzf runs the widget commands through $SHELL, so fish itself unescapes the fish-escaped $dir; \$ defers it past hm-session-vars.sh.
   fdIn = type: "fish --no-config --command 'fd --type ${type} . (string unescape -- \\$dir)'";
 in
 {

@@ -13,7 +13,7 @@
           settings.general.renice = 10;
         };
 
-        # no capSysNice: it fails inside Heroic's and Steam's bwrap: "failed to inherit capabilities"
+        # No capSysNice: it fails inside Heroic's and Steam's bwrap: "failed to inherit capabilities".
         gamescope.enable = true;
       };
 
@@ -24,7 +24,7 @@
     home.preservation."/persist".directories = [
       ".config/unity3d" # Unity games save here
 
-      # saves of particular games, outside any engine's default
+      # Saves of particular games, outside any engine's default
       ".local/share/freebirdgames"
     ];
 

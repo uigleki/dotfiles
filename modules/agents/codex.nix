@@ -1,4 +1,4 @@
-# installed outside Nix: curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
+# Installed outside Nix: curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 {
   homeManager.modules.base =
     { pkgs, ... }:
@@ -22,7 +22,7 @@
         mutableSettings = true; # the same file holds project trust
 
         settings = {
-          # retuned often
+          # Retuned often
           model = "gpt-6-astra";
           model_reasoning_effort = "medium";
 

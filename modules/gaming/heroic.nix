@@ -7,7 +7,7 @@ in
     { pkgs, ... }:
     {
       home = {
-        # both files also hold store logins, the library and window geometry
+        # Both files also hold store logins, the library and window geometry.
         mutableSettings = {
           "${configDir}/config.json" = {
             format = "json";
@@ -22,7 +22,7 @@ in
             };
           };
 
-          # the frontend and Epic's --language read the language from here, not from config.json
+          # The frontend and Epic's --language read the language from here, not from config.json.
           "${configDir}/store/config.json" = {
             format = "json";
 

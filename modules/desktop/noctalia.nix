@@ -7,7 +7,7 @@ let
   lockscreenClock = rec {
     type = "clock";
     cx = placement_width / 2;
-    # cx and cy scale from this size to the actual output
+    # cx and cy scale from this size to the actual output.
     placement_width = 1920;
     placement_height = 1080;
     box_width = 800; # clocks have no font size; the content is scaled to fit this box
@@ -29,7 +29,7 @@ in
     {
       home = {
         packages = [ pkgs.adw-gtk3 ]; # the gtk templates select this theme
-        # settings, clipboard and notification history
+        # Settings, clipboard and notification history
         preservation."/persist".directories = [
           {
             directory = ".local/state/noctalia";
@@ -92,7 +92,7 @@ in
             };
 
             behavior_order = [
-              # the lock screen flashes before the display goes dark when lock runs first
+              # The lock screen flashes before the display goes dark when lock runs first.
               "screen-off"
               "lock"
             ];
@@ -105,7 +105,7 @@ in
             tint_intensity = 0;
           };
 
-          # noctalia saves this section into its state settings.toml, which overrides edits here until deleted
+          # Noctalia saves this section into its state settings.toml, which overrides edits here until deleted.
           lockscreen_widgets = {
             enabled = true;
 
@@ -197,7 +197,7 @@ in
         systemd.enable = true;
       };
 
-      # the qt template only writes the palette; qt6ct has to be pointed at it
+      # The qt template only writes the palette; qt6ct has to be pointed at it.
       qt.qt6ctSettings.Appearance = {
         color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/noctalia.conf";
         custom_palette = true;
@@ -205,7 +205,7 @@ in
       };
 
       wayland.windowManager.niri.settings = {
-        # written by the niri template, so missing until Noctalia first runs
+        # Written by the niri template, so missing until Noctalia first runs.
         include = {
           _args = [ "noctalia.kdl" ];
           _props.optional = true;
@@ -222,7 +222,7 @@ in
             layer-rule = {
               _children = [
                 { match._props.namespace = "^noctalia-notification$"; }
-                # the clipboard history and polkit prompt open as panels
+                # The clipboard history and polkit prompt open as panels.
                 { match._props.namespace = "^noctalia-(attached-)?panel$"; }
               ];
 

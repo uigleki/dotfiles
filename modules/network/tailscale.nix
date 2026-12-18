@@ -19,8 +19,7 @@
       };
 
     server = {
-      # tailscale's exit-node check wants both keys;
-      # a drop-in, as udev applies only the first matching .link
+      # Tailscale's exit-node check wants both keys; a drop-in, as udev applies only the first matching .link.
       environment.etc."systemd/network/99-default.link.d/udp-gro-forwarding.conf".text = ''
         [Link]
         GenericReceiveOffloadList=false

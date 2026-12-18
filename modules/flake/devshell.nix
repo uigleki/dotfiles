@@ -7,7 +7,7 @@
       ...
     }:
     {
-      # merged across modules into the default dev shell, so each module brings its own tools
+      # Merged across modules into the default dev shell, so each module brings its own tools.
       options.devshell = {
         inputsFrom = lib.mkOption {
           type = lib.types.listOf lib.types.package;

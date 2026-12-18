@@ -3,7 +3,7 @@ let
   hooks =
     { lib, pkgs, ... }:
     let
-      # the mode variables are set by deploy-rs's activate binary and specified only in its source
+      # The mode variables are set by deploy-rs's activate binary and specified only in its source.
       activate = pkgs.writeShellScript "deploy-rs-activate" ''
         if [[ ''${DRY_ACTIVATE:-} == 1 ]]; then
           action=dry-activate
@@ -19,7 +19,7 @@ let
       '';
     in
     {
-      # a deploy-rs rollback runs the previous generation's hook, and that generation may be the nightly upgrade's
+      # A deploy-rs rollback runs the previous generation's hook, and that generation may be the nightly upgrade's.
       system.systemBuilderCommands = ''
         ln --symbolic ${activate} $out/deploy-rs-activate
         ln --symbolic ${lib.getExe' pkgs.deploy-rs "activate"} $out/activate-rs

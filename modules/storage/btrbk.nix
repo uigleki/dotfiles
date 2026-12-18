@@ -4,7 +4,7 @@ let
 in
 {
   nixos.modules.snapshots = {
-    # btrbk reaches system state only through what preservation keeps in /persist
+    # btrbk reaches system state only through what preservation keeps in /persist.
     imports = [ nixos.preservation ];
 
     services.btrbk.instances.btrbk = {

@@ -4,7 +4,7 @@ let
 in
 {
   homeManager.modules.desktop = {
-    # the downloaded manifest of save locations
+    # The downloaded manifest of save locations
     home.preservation."/cache".directories = [ ".config/ludusavi" ];
 
     services.ludusavi = {

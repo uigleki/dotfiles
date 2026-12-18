@@ -4,7 +4,7 @@
     enable = true;
     allowReboot = true;
 
-    # only nixpkgs floats past the lock: the stable channel is where security fixes land
+    # Only nixpkgs floats past the lock: the stable channel is where security fixes land.
     flags = [
       "--override-input"
       "nixpkgs"

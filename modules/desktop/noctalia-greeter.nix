@@ -3,7 +3,7 @@
     { config, ... }:
     {
       preservation.preserveAt = {
-        # the shell's theme, copied again on every wallpaper change
+        # The shell's theme, copied again on every wallpaper change.
         "/cache".directories = [
           {
             directory = "/var/lib/noctalia-greeter";
@@ -24,7 +24,7 @@
       services.displayManager.noctalia-greeter = {
         enable = true;
 
-        # the shell copies its theme to the greeter on every wallpaper change, which would prompt each time
+        # The shell copies its theme to the greeter on every wallpaper change, which would prompt each time.
         passwordlessSyncUsers = [ config.user.username ];
       };
     };

@@ -10,14 +10,14 @@
       wayland.windowManager.niri = {
         enable = true;
         inherit (osConfig.programs.niri) package;
-        # the NixOS module already installs niri's units and portal config
+        # The NixOS module already installs niri's units and portal config.
         portalPackage = null;
         systemd.enable = false;
 
         settings = {
           cursor.hide-when-typing = { };
 
-          # apps such as Discord and Telegram activate themselves with an invalid serial when their tray icon or notification is clicked
+          # Apps such as Discord and Telegram activate themselves with an invalid serial when their tray icon or notification is clicked.
           debug.honor-xdg-activation-with-invalid-serial = { };
           gestures.hot-corners.off = { };
           hotkey-overlay.skip-at-startup = { };
@@ -37,9 +37,9 @@
             };
           };
 
-          # lets the backdrop wallpaper show through the workspaces
+          # Lets the backdrop wallpaper show through the workspaces
           layout.background-color = "transparent";
-          # hidden behind the wallpaper except while it fades in at login, so the fade starts from black
+          # Hidden behind the wallpaper except while it fades in at login, so the fade starts from black.
           overview.backdrop-color = "#000000";
           prefer-no-csd = { };
 
@@ -62,7 +62,7 @@
               };
             }
             {
-              # Steam's notifications skip the notification daemon and open as floating windows mid-screen
+              # Steam's notifications skip the notification daemon and open as floating windows mid-screen.
               window-rule = {
                 match._props = {
                   app-id = "steam";

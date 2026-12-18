@@ -29,7 +29,7 @@ in
       "/cache".directories = [
         "Downloads"
 
-        # launchers and icons that installers such as Steam and Wine write
+        # Launchers and icons that installers such as Steam and Wine write.
         ".local/share/applications"
         ".local/share/icons"
         {

@@ -13,7 +13,7 @@
     };
 
     desktop = {
-      # a locale subset is built locally; the full set comes from the binary cache, and steam-run already pulls it in
+      # A locale subset is built locally; the full set comes from the binary cache, and steam-run already pulls it in.
       i18n.extraLocales = "all";
 
       services.scx-loader = {
@@ -24,8 +24,7 @@
 
     systemd-boot = {
       boot = {
-        # boot counting falls back to the previous generation only on a reboot, and the root account is locked,
-        # so a failed boot reboots rather than waiting at an emergency shell nobody can enter
+        # Boot counting falls back to the previous generation only on a reboot, and the root account is locked, so a failed boot reboots rather than waiting at an emergency shell nobody can enter.
         kernelParams = [
           "boot.panic_on_fail" # stage 1 emergency mode panics
           "panic=1" # as nixpkgs' headless profile; on the command line so it holds in stage 1 too
@@ -42,7 +41,7 @@
         };
       };
 
-      # a failed stage 2 mount continues the boot instead
+      # A failed stage 2 mount continues the boot instead.
       systemd.enableEmergencyMode = false;
     };
   };

@@ -57,7 +57,7 @@ in
         bat.config.theme = theme; # bat --list-themes
         bottom.settings = lib.importTOML "${inputs.catppuccin-bottom}/themes/latte.toml";
         delta.options.syntax-theme = theme;
-        # every catppuccin theme bundled with fish uses Latte for light mode
+        # Every catppuccin theme bundled with fish uses Latte for light mode.
         fish.interactiveShellInit = "fish_config theme choose catppuccin-mocha --color-theme=light";
 
         # https://github.com/catppuccin/fzf/blob/main/themes/catppuccin-fzf-latte.sh

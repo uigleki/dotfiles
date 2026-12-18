@@ -2,7 +2,7 @@
   perSystem =
     { lib, pkgs, ... }:
     let
-      # the report may only say which hardware the machine is made of: identifiers, classes, and the kernel modules driving it
+      # The report may only say which hardware the machine is made of: identifiers, classes, and the kernel modules driving it.
       reduce = pkgs.writeTextFile {
         name = "facter-reduce.jq";
         text = builtins.readFile ./facter-reduce.jq;
@@ -20,7 +20,7 @@
           openssh
         ];
 
-        # a USB drive or dongle plugged in while it runs is reported like built-in hardware
+        # A USB drive or dongle plugged in while it runs is reported like built-in hardware.
         text = ''
           host=$1
           target=''${2:-$host}
@@ -39,9 +39,9 @@
 
   nixos.modules.base = {
     hardware.facter.detected = {
-      # it turns on DHCP for every detected NIC; hosts declare their own networking
+      # It turns on DHCP for every detected NIC; hosts declare their own networking.
       dhcp.enable = false;
-      # it loads GPU drivers into the initrd, and enables graphics for any monitor, a VPS's virtual one included
+      # It loads GPU drivers into the initrd, and enables graphics for any monitor, a VPS's virtual one included.
       graphics.enable = false;
     };
   };

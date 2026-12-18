@@ -1,4 +1,4 @@
-# installed outside Nix (package = null): curl -fsSL https://claude.ai/install.sh | bash
+# Installed outside Nix (package = null): curl -fsSL https://claude.ai/install.sh | bash
 {
   homeManager.modules.base =
     {
@@ -24,7 +24,7 @@
         '';
       };
 
-      # unset, Claude Code keeps .claude.json in ~, where a bind-mounted file would refuse its replace-by-rename
+      # Unset, Claude Code keeps .claude.json in ~, where a bind-mounted file would refuse its replace-by-rename.
       sessionVariables.CLAUDE_CONFIG_DIR = configDir;
 
       statuslineFilter = pkgs.writeTextFile {
@@ -48,9 +48,9 @@
           enable = true;
           package = null;
 
-          # cloud sessions read only the repo's .claude/settings.json; mirror behavior-changing keys there
+          # Cloud sessions read only the repo's .claude/settings.json; mirror behavior-changing keys there.
           settings = {
-            # retuned often; subagents get the model best at doing the work, since they otherwise inherit the session model, /model switches included
+            # Retuned often; subagents get the model best at doing the work, since they otherwise inherit the session model, /model switches included.
             model = "opus";
             env.CLAUDE_CODE_SUBAGENT_MODEL = "opus";
 
@@ -63,7 +63,7 @@
 
             env = {
               # keep-sorted start
-              # compacts at 300k (33k below the window): context rot degrades output long before 1M
+              # Compacts at 300k (33k below the window): context rot degrades output long before 1M.
               CLAUDE_CODE_AUTO_COMPACT_WINDOW = 333000;
               CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY = 1;
               CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS = 5;
@@ -83,7 +83,7 @@
                     linkPreCommitConfig
                     {
                       type = "command";
-                      # a Claude worktree's .envrc starts blocked
+                      # A Claude worktree's .envrc starts blocked
                       command = ''cd "''${CLAUDE_PROJECT_DIR%%/.claude/worktrees/*}" && direnv export bash > "$CLAUDE_ENV_FILE"'';
                     }
                   ];
@@ -103,19 +103,19 @@
             inputNeededNotifEnabled = true;
 
             permissions = {
-              # only claude --print needs this: interactive sessions already default to auto
+              # Only claude --print needs this: interactive sessions already default to auto.
               defaultMode = "auto";
 
               deny = [
                 # keep-sorted start
-                # denied rather than enableArtifact = false, which also drops the session scratchpad
+                # Denied rather than enableArtifact = false, which also drops the session scratchpad.
                 "Artifact"
-                # mid-turn questions either stall unattended runs or time out into a guess
+                # Mid-turn questions either stall unattended runs or time out into a guess.
                 "AskUserQuestion"
-                # auto mode replaces the plan-then-approve loop
+                # Auto mode replaces the plan-then-approve loop
                 "EnterPlanMode"
                 "ExitPlanMode"
-                # makes /code-review fork a fresh reviewer even when driven from the app or claude.ai
+                # Makes /code-review fork a fresh reviewer even when driven from the app or claude.ai.
                 "ReportFindings"
                 # keep-sorted end
               ];

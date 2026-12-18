@@ -24,8 +24,7 @@
     in
     {
       home = {
-        # herdr reads its integration versions from these paths and asks to reinstall when they lag the binary;
-        # its installer overwrites the paths with regular files
+        # herdr reads its integration versions from these paths and asks to reinstall when they lag the binary; its installer overwrites the paths with regular files.
         file = {
           ${claudeHook} = integration "claude";
           ${codexHook} = integration "codex";
@@ -38,7 +37,7 @@
       };
 
       programs = {
-        # what `herdr integration install claude` and `herdr integration install codex` would add
+        # What `herdr integration install claude` and `herdr integration install codex` would add.
         claude-code.settings.hooks.SessionStart = sessionStart claudeHook;
 
         codex = {

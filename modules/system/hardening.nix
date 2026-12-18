@@ -1,5 +1,5 @@
-# hardening options based on kernel-hardening-checker recommendations
-# excludes settings that impact normal usage or performance
+# Hardening options based on kernel-hardening-checker recommendations.
+# Excludes settings that impact normal usage or performance.
 {
   nixos.modules.hardening = {
     boot = {
@@ -48,7 +48,7 @@
 
     security.protectKernelImage = true;
 
-    # disabling systemd-coredump would make crashing services write core files into their cwd
+    # Disabling systemd-coredump would make crashing services write core files into their cwd.
     systemd.coredump.settings.Coredump = {
       ProcessSizeMax = 0;
       Storage = "none";

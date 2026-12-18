@@ -3,7 +3,7 @@
   homeManager.modules = {
     network = {
       home.preservation."/persist".directories = [
-        # device keys; a new identity re-pairs every device
+        # Device keys; a new identity re-pairs every device
         {
           directory = ".local/state/syncthing";
           mode = "0700";
@@ -14,7 +14,7 @@
       services.syncthing = {
         enable = true;
 
-        # devices and folders come from the introducer
+        # Devices and folders come from the introducer
         overrideDevices = false;
         overrideFolders = false;
 
@@ -27,7 +27,7 @@
 
     desktop = {
       home.preservation."/persist".files = [
-        # Qt replaces its settings by rename, which a bind-mounted file refuses
+        # Qt replaces its settings by rename, which a bind-mounted file refuses.
         {
           file = ".config/syncthingtray.ini";
           how = "symlink";

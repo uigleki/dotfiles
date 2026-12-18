@@ -1,8 +1,8 @@
 { inputs, ... }:
 let
   roots = [
-    # kept like /persist but never snapshotted, for paths whose history is worthless or costly: rebuilt by refetching or recomputing, or churning enough to pin a copy in every snapshot
-    # a churning path goes here whole when its irreplaceable part has no fixed subpath to nest in /persist, such as sources beside build outputs or saves inside game prefixes
+    # Kept like /persist but never snapshotted, for paths whose history is worthless or costly: rebuilt by refetching or recomputing, or churning enough to pin a copy in every snapshot.
+    # A churning path goes here whole when its irreplaceable part has no fixed subpath to nest in /persist, such as sources beside build outputs or saves inside game prefixes.
     "/cache"
 
     "/persist" # anything else worth keeping
@@ -17,7 +17,7 @@ in
       {
         imports = [ inputs.preservation.nixosModules.default ];
 
-        # a misspelt root is a new root
+        # A misspelt root is a new root
         assertions = [
           {
             assertion = lib.all (root: lib.elem root roots) (lib.attrNames config.preservation.preserveAt);
@@ -49,7 +49,7 @@ in
       in
       {
         boot.initrd.systemd = {
-          # script verbatim from the impermanence README; find -mtime ages an old root by its last change, so one untouched for 30 days is deleted the boot it retires
+          # Script verbatim from the impermanence README; find -mtime ages an old root by its last change, so one untouched for 30 days is deleted the boot it retires.
           services.wipe-root = {
             after = [
               deviceUnit
@@ -78,7 +78,7 @@ in
             '';
           };
 
-          # an uninitialized ID passes ConditionFirstBoot until systemd-machine-id-commit writes the real one
+          # An uninitialized ID passes ConditionFirstBoot until systemd-machine-id-commit writes the real one.
           tmpfiles.settings.preservation."/sysroot/persist/etc/machine-id".f.argument = "uninitialized";
         };
 
@@ -112,7 +112,7 @@ in
                 # keep-sorted start block=yes
                 "/var/lib/lastlog"
                 "/var/lib/logrotate"
-                # whole: systemd adds state here across releases, and creates credential.secret by rename and refuses it as a symlink
+                # Whole: systemd adds state here across releases, and creates credential.secret by rename and refuses it as a symlink.
                 "/var/lib/systemd"
                 "/var/lib/userborn"
                 {
@@ -139,14 +139,13 @@ in
         };
 
         services = {
-          # logrotate replaces its state file by rename, which a bind-mounted file cannot take
+          # logrotate replaces its state file by rename, which a bind-mounted file cannot take.
           logrotate.extraArgs = lib.mkAfter [
             "--state"
             "/var/lib/logrotate/logrotate.status"
           ];
 
-          # the previous files keep allocated IDs stable across the root wipe;
-          # userborn replaces them by rename, which a bind-mounted file refuses but its symlink allows
+          # The previous files keep allocated IDs stable across the root wipe; userborn replaces them by rename, which a bind-mounted file refuses but its symlink allows.
           userborn = {
             enable = true;
             passwordFilesLocation = "/persist/etc";
@@ -158,7 +157,7 @@ in
           nixos-init.enable = true;
         };
 
-        # PID 1 mounts the transient ID over the symlink's target, so the stock unit's /etc/machine-id is never a mount point
+        # PID 1 mounts the transient ID over the symlink's target, so the stock unit's /etc/machine-id is never a mount point.
         systemd.services.systemd-machine-id-commit = {
           unitConfig.ConditionPathIsMountPoint = [
             ""
@@ -171,7 +170,7 @@ in
           ];
         };
 
-        # otherwise /root is first made as a 0755 parent of a preserved path
+        # Otherwise /root is first made as a 0755 parent of a preserved path.
         users.users.root.createHome = true;
       };
   };
@@ -185,7 +184,7 @@ in
       };
     in
     {
-      # forwarded to preservation.preserveAt.<root>.users.<username>
+      # Forwarded to preservation.preserveAt.<root>.users.<username>
       options.home.preservation = lib.genAttrs roots (_: {
         directories = entries;
         files = entries;

@@ -1,7 +1,7 @@
 { config, lib, ... }:
 {
   options.user = {
-    # relative to home
+    # Relative to home
     dirs = lib.genAttrs [
       "flake"
       "sync"
@@ -13,7 +13,7 @@
 
     gitEmail = lib.mkOption { type = lib.types.singleLineStr; };
 
-    # relative to home
+    # Relative to home
     musicDirs = lib.mkOption { type = lib.types.attrsOf lib.types.singleLineStr; };
 
     sshKeys = lib.mkOption { type = lib.types.listOf lib.types.singleLineStr; };
@@ -28,8 +28,7 @@
   };
 
   config.user = {
-    # retuned often: bumped by hand after the nixpkgs and home-manager release inputs, once the defaults it gates change nothing here;
-    # no host runs services whose data depends on it
+    # Retuned often: bumped by hand after the nixpkgs and home-manager release inputs, once the defaults it gates change nothing here; no host runs services whose data depends on it.
     stateVersion = "26.11";
 
     dirs = rec {

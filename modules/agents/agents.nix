@@ -3,7 +3,7 @@
     { config, pkgs, ... }:
     {
       home = {
-        # used by coding agents
+        # Used by coding agents
         packages = with pkgs; [
           # keep-sorted start
           ffmpeg-headless
@@ -39,7 +39,7 @@
       };
 
       xdg = {
-        # pnpm ignores its default store when it can't hard link across bind mounts
+        # pnpm ignores its default store when it can't hard link across bind mounts.
         configFile."pnpm/config.yaml".text = ''
           storeDir: ${config.programs.pnpm.pnpmHome}/store
         '';

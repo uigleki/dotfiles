@@ -2,7 +2,7 @@
   nixos.modules.desktop =
     { pkgs, ... }:
     {
-      # GTK programs that nixpkgs does not wrap cannot load SVG icons without it
+      # GTK programs that nixpkgs does not wrap cannot load SVG icons without it.
       programs.gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
     };
 
@@ -22,7 +22,7 @@
         inherit iconTheme;
       };
 
-      # Qt replaces its settings by rename, which a bind-mounted file refuses
+      # Qt replaces its settings by rename, which a bind-mounted file refuses.
       home.preservation."/persist".files = [
         {
           file = ".config/QtProject.conf";
