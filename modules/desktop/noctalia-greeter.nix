@@ -23,7 +23,6 @@
 
       services.displayManager.noctalia-greeter = {
         enable = true;
-
         # The shell copies its theme to the greeter on every wallpaper change, which would prompt each time.
         passwordlessSyncUsers = [ config.user.username ];
       };

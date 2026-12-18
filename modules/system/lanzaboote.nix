@@ -42,7 +42,6 @@ in
       };
 
       environment.systemPackages = [ pkgs.sbctl ];
-
       # A missing key directory makes lanzaboote generate keys the firmware has never enrolled.
       preservation.preserveAt."/persist".directories = [ config.boot.lanzaboote.pkiBundle ];
     };

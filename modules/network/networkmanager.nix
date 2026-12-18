@@ -6,7 +6,6 @@
         # A NetworkManager hotspot serves DHCP and DNS to the devices that join it.
         firewall = {
           allowedUDPPorts = [ 67 ];
-
           # Only to NetworkManager's default shared subnet: libvirt's and podman's resolvers also listen on 53.
           extraInputRules = "ip daddr 10.42.0.0/16 meta l4proto { tcp, udp } th dport 53 accept";
         };

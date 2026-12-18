@@ -16,7 +16,6 @@
 
         settings = {
           cursor.hide-when-typing = { };
-
           # Apps such as Discord and Telegram activate themselves with an invalid serial when their tray icon or notification is clicked.
           debug.honor-xdg-activation-with-invalid-serial = { };
           gestures.hot-corners.off = { };
