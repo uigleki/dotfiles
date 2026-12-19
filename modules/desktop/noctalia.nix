@@ -233,7 +233,7 @@ in
             window-rule = {
               match._props.app-id = "dev.noctalia.Noctalia";
               default-column-width.fixed = 1080;
-              default-window-height.fixed = 920;
+              default-window-height.proportion = 0.9;
               open-floating = true;
             };
           }
