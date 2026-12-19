@@ -23,6 +23,15 @@ in
     disko.devices.disk.main.device = "/dev/nvme0n1";
     hardware.facter.reportPath = ./akira.facter.json;
 
+    home-manager.sharedModules = [
+      {
+        wayland.windowManager.niri.settings.output = {
+          _args = [ "eDP-1" ];
+          scale = 1.25;
+        };
+      }
+    ];
+
     hardware.nvidia = {
       powerManagement.finegrained = true;
 
