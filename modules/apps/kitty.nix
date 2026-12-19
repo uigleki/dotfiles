@@ -15,6 +15,10 @@
       };
 
       settings = {
+        # kitty finds the bold of Ubuntu Sans Mono 1.100 only through the family= form
+        bold_font = "family=monospace";
+        bold_italic_font = "family=monospace";
+
         copy_on_select = "yes";
         scrollback_lines = 10000;
         window_padding_width = 4;
