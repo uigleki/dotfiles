@@ -41,9 +41,11 @@ System updates cannot break your workflow.
 
 **Intelligent Defaults**: Works immediately out of the box, yet infinitely customizable when needed.
 
-## Usage
+## Installation
 
-### For server
+The commands use my repository and host names, so replace them with your own.
+
+### Server
 
 ```bash
 keys=$(mktemp --directory)
@@ -64,7 +66,7 @@ rm --recursive "$keys"
 tailscale up
 ```
 
-### For desktop (Secure Boot + TPM)
+### Desktop (Secure Boot + TPM)
 
 ```bash
 # Connect to WiFi (skip if using ethernet)
@@ -93,13 +95,16 @@ sudo tpm-enroll
 tailscale up
 ```
 
-### For WSL
+### WSL
 
 ```bash
 sudo nixos-rebuild switch --flake github:uigleki/dotfiles#inori
 ```
 
-## Essential Workflow
+## Usage
+
+Every host has the same commands.
+`u` and `uu` rebuild from `~/Projects/dotfiles`, so clone your fork there first.
 
 ### System Management
 
