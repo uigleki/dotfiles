@@ -43,8 +43,6 @@ System updates cannot break your workflow.
 
 ## Installation
 
-The commands use my repository and host names, so replace them with your own.
-
 ### Server
 
 ```bash
@@ -103,7 +101,6 @@ sudo nixos-rebuild switch --flake github:uigleki/dotfiles#inori
 
 ## Usage
 
-Every host has the same commands.
 `u` and `uu` rebuild from `~/Projects/dotfiles`, so clone your fork there first.
 
 ### System Management
