@@ -65,6 +65,11 @@ in
           ubuntu-sans-mono
         ];
       };
+
+      i18n.inputMethod.fcitx5.settings.addons.classicui.globalSection = {
+        Font = "Sans Serif ${toString size}";
+        MenuFont = "Sans Serif ${toString size}";
+      };
     };
 
   # Generic names leave the family to fontconfig above; sizes follow GNOME's defaults.
