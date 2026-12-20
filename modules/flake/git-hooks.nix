@@ -24,6 +24,7 @@
 
         shellHook = ''
           # git-hooks.nix sets core.hooksPath to .git/hooks, so linked worktrees skip every hook.
+          # TODO: remove once nixpkgs has prek 0.6.1, which keeps its hooks in Git's config.
           git config --local --unset-all core.hooksPath || true
         '';
       };
