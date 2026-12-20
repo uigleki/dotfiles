@@ -9,11 +9,8 @@
         silent = true;
       };
 
-      git.ignores = [
-        ".direnv/"
-        "/.pre-commit-config.yaml" # written by git-hooks.nix dev shells
-        ".rumdl_cache/" # every dev shell runs rumdl
-      ];
+      # Its own .gitignore doesn't gray out the folder in editors
+      git.ignores = [ ".rumdl_cache/" ];
     };
   };
 }
