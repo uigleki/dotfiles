@@ -8,7 +8,6 @@ in
       desktop
       disko-btrfs-luks
       nvidia
-      preservation
       snapshots
       tpm-unlock
 
