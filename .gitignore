@@ -1,2 +1,3 @@
-# For statix, which skips git's global excludes
+# Nix
 .direnv/
+/.pre-commit-config.yaml
