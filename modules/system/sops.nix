@@ -5,18 +5,6 @@
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  perSystem =
-    { pkgs, ... }:
-    {
-      devshell.packages = with pkgs; [
-        # keep-sorted start
-        age # age-keygen, for a new host's key
-        mkpasswd # the hashed login password in secrets/common.yaml
-        sops
-        # keep-sorted end
-      ];
-    };
-
   nixos.modules.secrets = {
     imports = [ inputs.sops-nix.nixosModules.sops ];
 

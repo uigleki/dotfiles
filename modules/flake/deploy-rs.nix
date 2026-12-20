@@ -34,12 +34,6 @@ in
   };
 
   config = {
-    perSystem =
-      { pkgs, ... }:
-      {
-        devshell.packages = [ pkgs.deploy-rs ];
-      };
-
     flake.deploy = {
       interactiveSudo = true;
       user = "root";
