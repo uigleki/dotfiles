@@ -80,7 +80,7 @@ nix-shell --packages age --run age-keygen | sudo install --mode=600 /dev/stdin /
 #   sops updatekeys secrets/common.yaml && git commit --all --message "chore(secrets): add akira" && git push
 
 # tarball-ttl 0: install the pushed commit, not the one Nix cached for disko
-sudo nixos-install --no-root-passwd --option tarball-ttl 0 --flake github:uigleki/dotfiles#akira
+sudo nixos-install --no-root-passwd --no-channel-copy --option tarball-ttl 0 --flake github:uigleki/dotfiles#akira
 
 # Reboot, enter BIOS, set Secure Boot to "Setup Mode", then boot
 # Lanzaboote will auto-enroll Secure Boot keys and reboot

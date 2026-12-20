@@ -35,7 +35,6 @@
 
     programs.nix-ld.enable = true;
     system.stateVersion = config.user.stateVersion;
-    systemd.tmpfiles.settings.remove-channels."/nix/var/nix/profiles/per-user/root/channels*".R = { };
   };
 
   # REPL history
