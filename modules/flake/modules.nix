@@ -8,6 +8,7 @@ let
     "desktop"
     "disko-btrfs"
     "disko-btrfs-luks"
+    "file-share"
     "hardening"
     "network"
     "nvidia"
