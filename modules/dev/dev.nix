@@ -12,6 +12,7 @@
     android.home.preservation."/cache".directories = [
       ".android"
       ".gradle"
+      "Android/Sdk"
     ];
 
     dart.home = {
@@ -22,6 +23,7 @@
         ".dart-tool" # the opt-out written by `dart --disable-analytics`
         ".dartServer"
         ".pub-cache"
+        "fvm"
       ];
     };
 
