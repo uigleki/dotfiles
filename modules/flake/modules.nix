@@ -5,6 +5,7 @@ let
     "auto-upgrade"
     "base"
     "btrfs"
+    "cloudflared"
     "desktop"
     "disko-btrfs"
     "disko-btrfs-luks"

@@ -1,13 +1,16 @@
 { config, ... }:
 let
   inherit (config) user;
-  tunnel = "e5cf891c-e4a0-49cd-882a-d1a35a09fc05";
+  nixos = config.nixos.modules;
+  tunnelId = "e5cf891c-e4a0-49cd-882a-d1a35a09fc05";
   port = 8080;
 in
 {
   nixos.modules.file-share =
     { config, ... }:
     {
+      imports = [ nixos.cloudflared ];
+
       sops = {
         secrets = {
           cloudflared-credentials.sopsFile = ../../secrets/${config.networking.hostName}.yaml;
@@ -25,13 +28,9 @@ in
         };
       };
 
-      services.cloudflared = {
-        enable = true;
-
-        tunnels.${tunnel} = {
-          credentialsFile = config.sops.secrets.cloudflared-credentials.path;
-          default = "http://127.0.0.1:${toString port}";
-        };
+      services.cloudflared.tunnels.${tunnelId} = {
+        credentialsFile = config.sops.secrets.cloudflared-credentials.path;
+        default = "http://127.0.0.1:${toString port}";
       };
 
       services.caddy = {
@@ -46,32 +45,6 @@ in
           root * /srv/sync
           file_server browse
         '';
-      };
-
-      systemd.services."cloudflared-tunnel-${tunnel}".serviceConfig = {
-        CapabilityBoundingSet = "";
-        LockPersonality = true;
-        MemoryDenyWriteExecute = true;
-        PrivateDevices = true;
-        PrivateUsers = true;
-        ProtectClock = true;
-        ProtectControlGroups = true;
-        ProtectHome = true;
-        ProtectHostname = true;
-        ProtectKernelLogs = true;
-        ProtectKernelModules = true;
-        ProtectKernelTunables = true;
-        ProtectProc = "invisible";
-        RestrictAddressFamilies = [
-          "AF_INET"
-          "AF_INET6"
-          "AF_NETLINK"
-          "AF_UNIX"
-        ];
-        RestrictNamespaces = true;
-        RestrictRealtime = true;
-        SystemCallArchitectures = "native";
-        SystemCallFilter = [ "@system-service" ];
       };
 
       systemd.services.caddy.serviceConfig = {
