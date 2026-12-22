@@ -3,63 +3,60 @@ let
   inherit (config) user;
   nixos = config.nixos.modules;
   tunnelId = "e5cf891c-e4a0-49cd-882a-d1a35a09fc05";
-  port = 8080;
 in
 {
   nixos.modules.file-share =
     { config, ... }:
+    let
+      inherit (config.users.users.${config.user.username}) home;
+    in
     {
       imports = [ nixos.cloudflared ];
 
       sops = {
         secrets = {
-          cloudflared-credentials.sopsFile = ../../secrets/${config.networking.hostName}.yaml;
           file-share-password-hash.sopsFile = ../../secrets/${config.networking.hostName}.yaml;
+          file-share-tunnel-credentials.sopsFile = ../../secrets/${config.networking.hostName}.yaml;
           file-share-username.sopsFile = ../../secrets/${config.networking.hostName}.yaml;
         };
 
-        templates."caddy.env" = {
+        templates."dufs.env" = {
+          # The password hash must be SHA-512 crypt
           content = ''
-            FILE_SHARE_USER=${config.sops.placeholder.file-share-username}
-            FILE_SHARE_HASH=${config.sops.placeholder.file-share-password-hash}
+            DUFS_AUTH=${config.sops.placeholder.file-share-username}:${config.sops.placeholder.file-share-password-hash}@/:ro
           '';
 
-          reloadUnits = [ "caddy.service" ];
+          restartUnits = [ "dufs.service" ];
         };
       };
 
-      services.cloudflared.tunnels.${tunnelId} = {
-        credentialsFile = config.sops.secrets.cloudflared-credentials.path;
-        default = "http://127.0.0.1:${toString port}";
+      services = {
+        cloudflared.tunnels.${tunnelId} = {
+          credentialsFile = config.sops.secrets.file-share-tunnel-credentials.path;
+          default = "http://127.0.0.1:${toString config.services.dufs.port}";
+        };
+
+        dufs = {
+          enable = true;
+          environmentFile = config.sops.templates."dufs.env".path;
+
+          settings = {
+            allow-archive = true;
+            allow-search = true;
+            compress = "none";
+            hidden = [ ".syncthing.*" ];
+            log-format = ''$log_level - $http_cf_connecting_ip $remote_user "$request" $status'';
+          };
+        };
       };
 
-      services.caddy = {
-        enable = true;
-        environmentFile = config.sops.templates."caddy.env".path;
-
-        virtualHosts.":${toString port}".extraConfig = ''
-          bind 127.0.0.1
-          basic_auth {
-            {$FILE_SHARE_USER} {$FILE_SHARE_HASH}
-          }
-          root * /srv/sync
-          file_server browse
-        '';
-      };
-
-      systemd.services.caddy.serviceConfig = {
-        # Mounted before privileges drop, so Caddy needs no way into the 0700 home.
-        BindReadOnlyPaths = [
-          "${config.users.users.${config.user.username}.home}/${user.dirs.sync}:/srv/sync"
-        ];
-        CapabilityBoundingSet = "";
+      systemd.services.dufs.serviceConfig = {
+        # The home is 0700, so dufs cannot read Sync directly
+        BindReadOnlyPaths = [ "${home}/${user.dirs.sync}:${config.services.dufs.servePath}" ];
         PrivateUsers = true;
-        ProtectSystem = "strict";
-        RestrictAddressFamilies = [
-          "AF_INET"
-          "AF_INET6"
-          "AF_UNIX"
-        ];
+        ProtectHome = true;
+        ProtectProc = "invisible";
+        SystemCallArchitectures = "native";
         SystemCallFilter = [ "@system-service" ];
       };
     };
