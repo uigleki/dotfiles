@@ -115,7 +115,7 @@
 
               deny = [
                 # keep-sorted start
-                # Mid-turn questions either stall unattended runs or time out into a guess.
+                # Questions stall unattended sessions.
                 "AskUserQuestion"
                 # Auto mode replaces the plan-then-approve loop
                 "EnterPlanMode"
