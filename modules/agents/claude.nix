@@ -117,8 +117,6 @@
 
               deny = [
                 # keep-sorted start
-                # Denied rather than enableArtifact = false, which also drops the session scratchpad.
-                "Artifact"
                 # Mid-turn questions either stall unattended runs or time out into a guess.
                 "AskUserQuestion"
                 # Auto mode replaces the plan-then-approve loop
