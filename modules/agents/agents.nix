@@ -18,19 +18,12 @@
           # keep-sorted end
         ];
 
-        preservation = {
-          "/cache".directories = [
-            ".local/bin" # coding agents update themselves and link their binaries here
-            ".local/share/pnpm"
-            ".local/share/uv"
-            ".local/state/pnpm"
-          ];
-
-          "/persist".directories = [
-            ".agents"
-            ".local/state/skills"
-          ];
-        };
+        preservation."/cache".directories = [
+          ".local/bin" # coding agents update themselves and link their binaries here
+          ".local/share/pnpm"
+          ".local/share/uv"
+          ".local/state/pnpm"
+        ];
       };
 
       programs = {
