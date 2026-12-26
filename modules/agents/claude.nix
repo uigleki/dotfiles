@@ -57,7 +57,6 @@
             - Gloss words, idioms, and sentences above my level inline in Chinese: idempotent (幂等).
           '';
 
-          # Cloud sessions read only the repo's .claude/settings.json; mirror behavior-changing keys there.
           settings = {
             # Retuned often; subagents get the model best at doing the work, since they otherwise inherit the session model, /model switches included.
             model = "opus";
