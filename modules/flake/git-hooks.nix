@@ -14,6 +14,8 @@
   perSystem =
     { lib, pkgs, ... }:
     {
+      pre-commit.check.enable = false; # the hooks are for local commits, not for CI
+
       pre-commit.settings = {
         excludes = [ "^secrets/" ]; # written by sops
 
