@@ -19,6 +19,8 @@
           "flakes"
         ];
 
+        substituters = [ "https://${config.user.cachix.name}.cachix.org" ];
+        trusted-public-keys = [ config.user.cachix.publicKey ];
         use-xdg-base-directories = true;
       };
     };

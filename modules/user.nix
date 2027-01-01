@@ -2,6 +2,11 @@
 {
   # Only values that would be wrong for anyone else, not preferences
   options.user = {
+    cachix = lib.genAttrs [
+      "name"
+      "publicKey"
+    ] (_: lib.mkOption { type = lib.types.singleLineStr; });
+
     # Relative to home
     dirs = lib.genAttrs [
       "flake"
@@ -31,6 +36,12 @@
   config.user = {
     # Retuned often: bumped by hand after the nixpkgs and home-manager release inputs, once the defaults it gates change nothing here; no host runs services whose data depends on it.
     stateVersion = "26.11";
+
+    # CI pushes to it with the CACHIX_AUTH_TOKEN secret.
+    cachix = {
+      name = "uigleki";
+      publicKey = "uigleki.cachix.org-1:nerJlMtMn8Te5pu4/80Ks4X4tbyosFrQ/IjPhleFHQw=";
+    };
 
     dirs = rec {
       flake = "Projects/dotfiles";

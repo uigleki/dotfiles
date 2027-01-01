@@ -4,7 +4,7 @@ let
 in
 {
   # Retuned often: pinned release tag.
-  # No binary cache serves lzbt; pinned to a tag and on its own nixpkgs, it rebuilds only when the tag moves.
+  # No official cache serves lzbt; pinned to a tag and on its own nixpkgs, it rebuilds only when the tag moves.
   flake-file.inputs.lanzaboote = {
     url = "github:nix-community/lanzaboote/v1.2.0";
     inputs.pre-commit.follows = "";
