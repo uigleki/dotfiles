@@ -31,9 +31,19 @@
       };
 
       # A generation that boots without sshd locks us out, so boot counting falls back from it.
-      systemd.services.sshd = {
+      # Requiring sshd itself would rerun systemd-bless-boot on every sshd restart, which fails once the booted entry is garbage-collected.
+      systemd.services.sshd-boot-check = {
+        description = "Check That sshd Came Up at Boot";
+        after = [ "sshd.service" ];
         before = [ "boot-complete.target" ];
         requiredBy = [ "boot-complete.target" ];
+        restartIfChanged = false;
+
+        serviceConfig = {
+          ExecStart = "${lib.getExe' config.systemd.package "systemctl"} is-active --quiet sshd.service";
+          RemainAfterExit = true;
+          Type = "oneshot";
+        };
       };
     };
 }
