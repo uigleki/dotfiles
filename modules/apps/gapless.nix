@@ -37,14 +37,12 @@ in
       };
 
       xdg = {
-        configFile."rsgain/presets/streaming.ini".text = lib.generators.toINI { } {
+        configFile."rsgain/presets/track.ini".text = lib.generators.toINI { } {
           Global = {
             Album = false;
-            ClipMode = "a";
+            ClipMode = "n"; # players prevent clipping themselves, from the peak tag
             DualMono = true;
             ID3v2Version = 4;
-            MaxPeakLevel = -1;
-            TargetLoudness = -14; # as loud as YouTube and Spotify, which the music alternates with
             TruePeak = true;
           };
         };
