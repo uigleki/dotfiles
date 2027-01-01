@@ -9,3 +9,19 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+
+  - package-ecosystem: nix # zizmor: ignore[dependabot-cooldown] -- the builds in CI gate each update
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "20 4 * * *" # daily skips weekends
+      timezone: Asia/Shanghai
+    groups:
+      flake:
+        patterns: ["*"]
+    ignore:
+      # Its tag is set in modules/, which Dependabot cannot edit. Ignoring only newer versions could pick an older tag.
+      - dependency-name: lanzaboote
+      # Release branches, e.g. 26.11
+      - dependency-name: "*"
+        versions: [">= 20"]
