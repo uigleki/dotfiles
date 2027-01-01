@@ -12,7 +12,7 @@ in
           runtimeInputs = [ pkgs.jq ];
 
           text = ''
-            host=.#nixosConfigurations.$1.config
+            host=.#nixosConfigurations.$1
             work=$(mktemp --directory)
 
             export NIX_CONFIG="
@@ -20,15 +20,15 @@ in
               extra-trusted-public-keys = ${cachix.publicKey}
             "
 
-            unfree=$(nix eval --json "$host.nixpkgs.config" --apply 'config: config.allowUnfreePackages or [ ]')
+            unfree=$(nix eval --json "$host.pkgs.config.allowUnfreePackages")
 
             # Only the derivations to build end in .drv, not the paths to fetch
-            nix build --dry-run "$host.system.build.toplevel" 2>&1 | tee >(cat >&2) |
+            nix build --dry-run "$host.config.system.build.toplevel" 2>&1 | tee >(cat >&2) |
               grep --only-matching '/nix/store/.*\.drv$' | nix derivation show --stdin |
               jq --argjson unfree "$unfree" --from-file ${./uncached.jq} > "$work/drvs"
 
             jq --raw-output '.unfree[]' "$work/drvs" > "$work/unfree"
-            jq --raw-output '.build[]' "$work/drvs" | tee >(cat >&2) > "$work/build"
+            jq --raw-output '.build[]' "$work/drvs" > "$work/build"
 
             # Without input, --stdin builds the flake's default package
             [[ -s $work/build ]] || exit 0
