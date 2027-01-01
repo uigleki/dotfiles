@@ -43,7 +43,6 @@ in
             ClipMode = "n"; # players prevent clipping themselves, from the peak tag
             DualMono = true;
             ID3v2Version = 4;
-            TargetLoudness = -18; # the ReplayGain 2.0 reference, which players assume
             TruePeak = true;
           };
         };
